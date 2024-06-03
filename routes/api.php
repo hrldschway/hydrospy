@@ -110,6 +110,7 @@ Route::prefix('v1')->group(function () {
   });
 
   Route::name('sensors.')->group(function () {
-    Route::get('sensors/{code}', [SensorController::class, 'show']);
+    Route::get('sensors/search/{code}', [SensorController::class, 'searchByCode'])->name('searchByCode');
+    Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
   });
 });
