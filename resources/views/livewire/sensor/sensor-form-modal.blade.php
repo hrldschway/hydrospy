@@ -39,19 +39,19 @@
 
             <!--begin::Input group-->
             <div class="form-group">
-                <div class="form-floating mb-7">
-                    <select wire:model.blur="type" class="form-select" id="type-select" aria-label="Type">
+                <label class="required fw-semibold fs-6 mb-2" for="type-select">Type</label>
+                <div class="input-group mb-5">
+                    <select wire:model.blur="type" class="form-select" aria-label="Type">
                         @foreach ($sensorTypes as $sensorType)
                             <option value="{{ $sensorType }}">{{ $sensorType }}</option>
                         @endforeach
                     </select>
-                    <label for="type-select">Type</label>
                 </div>
             </div>
             <!--end::Input group-->
 
             <div class="form-group">
-                <label class="required fw-semibold fs-6 mb-2">
+                <label class="fw-semibold fs-6 mb-2">
                     Owner
                 </label>
                 <div class="input-group has-validation mb-5">
