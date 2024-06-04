@@ -7,14 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Sensor extends Model
 {
-  use HasFactory;
+	use HasFactory;
 
-  protected $fillables = [
-    'code',
-    'type',
-    'municipality',
-    'owner',
-    'address',
-    'coordinates'
-  ];
+	protected $fillable = [
+		'code',
+		'type',
+		'municipality',
+		'owner',
+		'address',
+		'latitude',
+		'longitude'
+	];
 }

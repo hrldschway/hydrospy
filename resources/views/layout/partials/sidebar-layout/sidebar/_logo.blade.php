@@ -1,9 +1,10 @@
-<!--begin::Logo-->
 <div class="app-sidebar-logo px-6" id="kt_app_sidebar_logo">
-	<!--begin::Logo image-->
 	<a href="{{ route('dashboard') }}">
-		<img alt="Logo" src="{{ image('logos/default-dark.svg') }}" class="h-25px app-sidebar-logo-default" />
-		<img alt="Logo" src="{{ image('logos/default-small.svg') }}" class="h-20px app-sidebar-logo-minimize" />
+		<div class="flex items-center app-sidebar-logo-default">
+			<img alt="Logo" src="{{ asset('assets/images/logo/hydrospy-logo-small.png') }}" class="h-30px" />
+			<span class="text-white ms-3 fs-3 fw-bold">HydroSpy</span>
+		</div>
+		<img alt="Logo" src="{{ asset('assets/images/logo/hydrospy-logo-small.png') }}" class="h-30px app-sidebar-logo-minimize" />
 	</a>
 	<!--end::Logo image-->
 	<!--begin::Sidebar toggle-->
@@ -24,6 +25,4 @@
 			sidebar_toggle.classList.add("active");  // Add the 'active' class to the sidebar toggle button
 		@endif
 	</script>
-	<!--end::Sidebar toggle-->
 </div>
-<!--end::Logo-->
