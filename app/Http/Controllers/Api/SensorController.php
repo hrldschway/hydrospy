@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class SensorController extends Controller
 {
-  public function show(string $code)
+  public function searchByCode(string $code)
   {
     if ($sensor = Sensor::where('code', $code)->first()) {
       return response()->json([
@@ -17,6 +17,19 @@ class SensorController extends Controller
       ]);
     } else {
       return response()->json(['message' => 'Sensor doesn\'t exists.'], 404);
+    }
+  }
+
+  public function show(Sensor $sensor)
+  {
+    try {
+      return response()->json([
+        'data' => new SensorResource($sensor)
+      ]);
+    } catch (\Throwable $th) {
+      return response()->json([
+        'message' => $th
+      ], 500);
     }
   }
 }

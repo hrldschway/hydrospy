@@ -15,10 +15,10 @@ class SensorFormModal extends ModalComponent
     return [
       'code' => ['bail', 'required', 'unique:sensors,code'],
       'type' => ['bail', 'required'],
-      // 'municipality' => ['bail', 'required'],
-      // 'owner' => ['bail', 'nullable'],
-      // 'address' => ['bail', 'required'],
-      // 'coordinates' => ['bail', 'nullable']
+      'municipality' => ['bail', 'required'],
+      'owner' => ['bail', 'nullable'],
+      'address' => ['bail', 'required'],
+      'coordinates' => ['bail', 'nullable']
     ];
   }
 
