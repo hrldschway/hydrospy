@@ -23,13 +23,13 @@
                     Code
                 </label>
                 <div class="input-group mb-5">
-                    <span class="input-group-text" id="owner-input">
+                    <span class="input-group-text" id="code-input">
                         <i class="fas fa-barcode text-dark"></i>
                     </span>
-                    <input wire:model.blur="owner" type="text" placeholder="SPRINTY-ABCDE12345"
-                        class="form-control @if ($errors->has('owner')) is-invalid @endif" aria-label="Code"
-                        aria-describedby="owner-input" required />
-                    @error('owner')
+                    <input wire:model="code" type="text" placeholder="SPRINTY-ABCDE12345"
+                        class="form-control @if ($errors->has('code')) is-invalid @endif" aria-label="Code"
+                        aria-describedby="code-input" />
+                    @error('code')
                         <div class="invalid-feedback">
                             {{ $message }}
                         </div>
@@ -43,7 +43,7 @@
                     Type
                 </label>
                 <div class="input-group mb-5">
-                    <span class="input-group-text" id="code-input">
+                    <span class="input-group-text" id="type-input">
                         <i class="fa-solid fa-tag text-dark"></i>
                     </span>
                     <select wire:model.blur="type" class="form-select" aria-label="Type">
@@ -51,6 +51,11 @@
                             <option value="{{ $sensorType }}">{{ $sensorType }}</option>
                         @endforeach
                     </select>
+                    @error('type')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
                 </div>
             </div>
             <!--end::Input group-->
@@ -63,8 +68,8 @@
                     <span class="input-group-text">
                         <i class="fa-solid fa-building-columns text-dark"></i>
                     </span>
-                    <input wire:model.blur="code" type="text"
-                        class="form-control @if ($errors->has('code')) is-invalid @endif" required>
+                    <input wire:model.blur="owner" type="text"
+                        class="form-control @if ($errors->has('owner')) is-invalid @endif">
                     @error('owner')
                         <div id="validationServerUsernameFeedback" class="invalid-feedback">
                             {{ $message }}
@@ -82,7 +87,7 @@
                         <i class="fa-solid fa-map text-dark"></i>
                     </span>
                     <input wire:model.blur="municipality" type="text"
-                        class="form-control @if ($errors->has('municipality')) is-invalid @endif" required>
+                        class="form-control @if ($errors->has('municipality')) is-invalid @endif">
                     @error('municipality')
                         <div id="validationServerUsernameFeedback" class="invalid-feedback">
                             {{ $message }}
@@ -100,7 +105,7 @@
                         <i class="fa-solid fa-building-columns text-dark"></i>
                     </span>
                     <input wire:model.blur="address" type="text"
-                        class="form-control @if ($errors->has('address')) is-invalid @endif" required>
+                        class="form-control @if ($errors->has('address')) is-invalid @endif">
                     @error('address')
                         <div id="validationServerUsernameFeedback" class="invalid-feedback">
                             {{ $message }}
@@ -120,7 +125,7 @@
                                 Latitude
                             </span>
                             <input wire:model.blur="latitude" type="text"
-                                class="form-control @if ($errors->has('latitude')) is-invalid @endif" required>
+                                class="form-control @if ($errors->has('latitude')) is-invalid @endif">
                             @error('latitude')
                                 <div id="validationServerUsernameFeedback" class="invalid-feedback">
                                     {{ $message }}
@@ -134,7 +139,7 @@
                                 Longitude
                             </span>
                             <input wire:model.blur="longitude" type="text"
-                                class="form-control @if ($errors->has('longitude')) is-invalid @endif" required>
+                                class="form-control @if ($errors->has('longitude')) is-invalid @endif">
                             @error('longitude')
                                 <div id="validationServerUsernameFeedback" class="invalid-feedback">
                                     {{ $message }}
@@ -148,7 +153,7 @@
             <!--begin::Actions-->
             <div class="text-center pt-15">
                 <button type="reset" class="btn btn-light me-3" aria-label="Close"
-                    wire:loading.attr="disabled">Discard</button>
+                    wire:loading.attr="disabled">Reset</button>
                 <button type="submit" class="btn btn-primary">
                     <span class="indicator-label" wire:loading.remove wire:target="save">Save</span>
                     <span class="indicator-progress" wire:loading wire:target="save">
