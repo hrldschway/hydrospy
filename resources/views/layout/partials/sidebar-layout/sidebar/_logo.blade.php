@@ -2,8 +2,11 @@
 <div class="app-sidebar-logo px-6" id="kt_app_sidebar_logo">
 	<!--begin::Logo image-->
 	<a href="{{ route('dashboard') }}">
-		<img alt="Logo" src="{{ image('logos/default-dark.svg') }}" class="h-25px app-sidebar-logo-default" />
-		<img alt="Logo" src="{{ image('logos/default-small.svg') }}" class="h-20px app-sidebar-logo-minimize" />
+		<div class="flex items-center app-sidebar-logo-default">
+			<img alt="Logo" src="https://ucarecdn.com/869c5356-daf7-4500-8e89-cf21eeb3970f/" class="h-30px" />
+			<span class="text-white ms-3 fs-3 fw-bold">HydroSpy</span>
+		</div>
+		<img alt="Logo" src="https://ucarecdn.com/869c5356-daf7-4500-8e89-cf21eeb3970f/" class="h-30px app-sidebar-logo-minimize" />
 	</a>
 	<!--end::Logo image-->
 	<!--begin::Sidebar toggle-->
