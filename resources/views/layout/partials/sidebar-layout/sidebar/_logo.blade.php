@@ -1,6 +1,4 @@
-<!--begin::Logo-->
 <div class="app-sidebar-logo px-6" id="kt_app_sidebar_logo">
-	<!--begin::Logo image-->
 	<a href="{{ route('dashboard') }}">
 		<div class="flex items-center app-sidebar-logo-default">
 			<img alt="Logo" src="https://ucarecdn.com/869c5356-daf7-4500-8e89-cf21eeb3970f/" class="h-30px" />
@@ -27,6 +25,4 @@
 			sidebar_toggle.classList.add("active");  // Add the 'active' class to the sidebar toggle button
 		@endif
 	</script>
-	<!--end::Sidebar toggle-->
 </div>
-<!--end::Logo-->

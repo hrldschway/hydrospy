@@ -101,6 +101,8 @@
     @livewireScripts
 
     @livewire('wire-elements-modal')
+    <x-livewire-alert::scripts />
+    <x-livewire-alert::flash />
 
     <!--end::Custom Javascript-->
     @stack('scripts')

@@ -7,10 +7,7 @@ use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Illuminate\Support\Str;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Button;
 use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Html\Editor\Editor;
-use Yajra\DataTables\Html\Editor\Fields;
 use Yajra\DataTables\Services\DataTable;
 
 class SensorsDataTable extends DataTable
@@ -67,6 +64,7 @@ class SensorsDataTable extends DataTable
     return [
       Column::make('code')->addClass('d-flex align-items-center')->name('code'),
       Column::make('type'),
+      Column::make('municipality'),
       Column::computed('action')
         ->addClass('text-end text-nowrap')
         ->exportable(false)

@@ -1,0 +1,88 @@
+<x-default-layout>
+    @section('title')
+        Sensor Details
+    @endsection
+
+    @section('breadcrumbs')
+        {{ Breadcrumbs::render('sensor.show', $sensor) }}
+    @endsection
+        
+    <div class="card card-flush h-md-100">
+        <div class="card-header pt-7">
+            <h3 class="card-title align-items-start flex-column">			
+                <span class="card-label fw-bold text-gray-800">Sensor Details</span>
+            </h3>
+        </div>
+        <div class="card-body pt-6">
+            <div class="table-responsive">
+                <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
+                    <tbody>                           
+                        <tr>                       
+                            <td style="width: 25%">
+                                Code:
+                            </td>    
+
+                            <td>
+                                {{ $sensor->code }}
+                            </td>
+                        </tr>                           
+                        <tr>                       
+                            <td style="width: 25%">
+                                Type:
+                            </td>    
+
+                            <td>
+                                {{ $sensor->type }}
+                            </td>
+                        </tr>                              
+                        <tr>                       
+                            <td style="width: 25%">
+                                Owner:
+                            </td>    
+
+                            <td>
+                                {{ $sensor->owner }}
+                            </td>
+                        </tr>                              
+                        <tr>                       
+                            <td style="width: 25%">
+                                Municipality:
+                            </td>    
+
+                            <td>
+                                {{ $sensor->municipality }}
+                            </td>
+                        </tr>                              
+                        <tr>                       
+                            <td style="width: 25%">
+                                Address:
+                            </td>    
+
+                            <td>
+                                {{ $sensor->address }}
+                            </td>
+                        </tr>                              
+                        <tr>                       
+                            <td style="width: 25%">
+                                Latitude:
+                            </td>    
+
+                            <td>
+                                {{ $sensor->latitude }}
+                            </td>
+                        </tr>                               
+                        <tr>                       
+                            <td style="width: 25%">
+                                Longitude:
+                            </td>    
+
+                            <td>
+                                {{ $sensor->longitude }}
+                            </td>
+                        </tr>                  
+                    </tbody>
+                </table>
+            </div> 
+        </div>
+    </div>
+</x-default-layout>
