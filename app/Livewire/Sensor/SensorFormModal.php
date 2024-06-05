@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Sensor;
 
+use App\Enums\FeaturesType;
 use App\Enums\SensorTypeEnum;
 use App\Models\Sensor;
+use Carbon\Carbon;
 use Illuminate\Validation\Rule;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\WithPagination;
@@ -14,17 +16,21 @@ class SensorFormModal extends ModalComponent
 	use LivewireAlert, WithPagination;
 
 	public $sensorId;
-	public $code, $type, $municipality, $owner, $address, $latitude, $longitude;
+	public $code, $type, $municipality, $owner, $address,
+		$dateInstalled, $warranty, $features, $latitude, $longitude;
 
 	protected function rules()
 	{
 		return [
 			'code' => ['bail', 'required', Rule::unique('sensors', 'code')
-            ->ignore($this->sensorId ?? null)],
+            	->ignore($this->sensorId ?? null)],
 			'type' => ['bail', 'required'],
 			'municipality' => ['bail', 'required'],
 			'owner' => ['bail', 'required'],
 			'address' => ['bail', 'required'],
+			'dateInstalled' => ['bail', 'required', 'date'],
+			'warranty' => ['bail', 'required', 'numeric', 'gt:0'],
+			'features' => ['bail', 'required'],
 			'latitude' => ['bail', 'nullable', 'numeric', 'between:-90,90'],
 			'longitude' => ['bail', 'nullable', 'numeric', 'between:-180,180']
 		];
@@ -35,6 +41,20 @@ class SensorFormModal extends ModalComponent
 		return [
 			'refresh' => '$refresh'
 		];
+	}
+
+	public function updatedLatitude($value)
+	{
+		if ($value == '') {
+			$this->latitude = 0;
+		}
+	}
+
+	public function updatedLongitude($value)
+	{
+		if ($value == '') {
+			$this->longitude = 0;
+		}
 	}
 
 	public function save()
@@ -51,6 +71,9 @@ class SensorFormModal extends ModalComponent
 			'owner' => $validated['owner'],
 			'municipality' => $validated['municipality'],
 			'address' => $validated['address'],
+			'date_installed' => Carbon::parse($validated['dateInstalled'])->format('Y-m-d'),
+			'warranty' => $validated['warranty'],
+			'features' => $validated['features'],
 			'latitude' => $validated['latitude'],
 			'longitude' => $validated['longitude'],
 		]);
@@ -75,6 +98,9 @@ class SensorFormModal extends ModalComponent
 			$this->owner = $sensor->owner;
 			$this->municipality = $sensor->municipality;
 			$this->address = $sensor->address;
+			$this->dateInstalled = Carbon::parse($sensor->date_installed)->format('Y-m-d');
+			$this->warranty = $sensor->warranty;
+			$this->features = $sensor->features;
 			$this->latitude = $sensor->latitude;
 			$this->longitude = $sensor->longitude;
 		}
@@ -82,14 +108,19 @@ class SensorFormModal extends ModalComponent
 
 	public static function modalMaxWidth(): string
 	{
-		return '2xl';
+		return '4xl';
 	}
 
 	public function render()
 	{
 		$sensorTypes = SensorTypeEnum::getValues();
+		$featuresTypes = FeaturesType::getValues();
 
 		return view('livewire.sensor.sensor-form-modal', 
-			compact('sensorTypes'));
+			compact(
+				'sensorTypes',
+				'featuresTypes'
+			)
+		);
 	}
 }

@@ -15,6 +15,9 @@ class Sensor extends Model
 		'municipality',
 		'owner',
 		'address',
+		'date_installed',
+		'warranty',
+		'features',
 		'latitude',
 		'longitude'
 	];
