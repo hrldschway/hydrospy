@@ -43,6 +43,26 @@ class SensorFormModal extends ModalComponent
 		];
 	}
 
+	public function mount($sensorId = null)
+	{
+		$this->sensorId = $sensorId;
+		$this->latitude = 0;
+		$this->longitude = 0;
+		if ($this->sensorId) {
+			$sensor = Sensor::find($sensorId);
+			$this->code = $sensor->code;
+			$this->type = $sensor->type;
+			$this->owner = $sensor->owner;
+			$this->municipality = $sensor->municipality;
+			$this->address = $sensor->address;
+			$this->dateInstalled = Carbon::parse($sensor->date_installed)->format('Y-m-d');
+			$this->warranty = $sensor->warranty;
+			$this->features = $sensor->features;
+			$this->latitude = $sensor->latitude;
+			$this->longitude = $sensor->longitude;
+		}
+	}
+
 	public function updatedLatitude($value)
 	{
 		if ($value == '') {
@@ -86,24 +106,6 @@ class SensorFormModal extends ModalComponent
             'toast' => false,
             'text' => $statusMessage,
         ]);
-	}
-
-	public function mount($sensorId = null)
-	{
-		$this->sensorId = $sensorId;
-		if ($this->sensorId) {
-			$sensor = Sensor::find($sensorId);
-			$this->code = $sensor->code;
-			$this->type = $sensor->type;
-			$this->owner = $sensor->owner;
-			$this->municipality = $sensor->municipality;
-			$this->address = $sensor->address;
-			$this->dateInstalled = Carbon::parse($sensor->date_installed)->format('Y-m-d');
-			$this->warranty = $sensor->warranty;
-			$this->features = $sensor->features;
-			$this->latitude = $sensor->latitude;
-			$this->longitude = $sensor->longitude;
-		}
 	}
 
 	public static function modalMaxWidth(): string
