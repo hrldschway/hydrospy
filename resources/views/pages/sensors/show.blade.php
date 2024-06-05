@@ -116,5 +116,22 @@
             </div> 
         </div>
     </div>
-    @include('pages.sensors.sensor-logs.index')
+    <div class="row">
+        <div class="col-md-6">
+            @switch($sensor->features)
+                @case(App\Enums\FeaturesType::PACKAGE_1)
+                    @include('pages.sensors.features.package-1')
+                @break
+                @case(App\Enums\FeaturesType::PACKAGE_2)
+                    @include('pages.sensors.features.package-2')
+                @break
+                @case(App\Enums\FeaturesType::PACKAGE_3)
+                    @include('pages.sensors.features.package-3')
+                @break
+            @endswitch
+        </div>
+        <div class="col-md-6">
+            @include('pages.sensors.sensor-logs.index')
+        </div>
+    </div>
 </x-default-layout>
