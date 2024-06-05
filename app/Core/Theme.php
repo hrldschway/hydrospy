@@ -254,7 +254,7 @@ class Theme
      */
     function includeFavicon()
     {
-        return sprintf('<link rel="shortcut icon" href="%s" />', asset(config('settings.KT_THEME_ASSETS.favicon')));
+        return sprintf('<link rel="shortcut icon" href="https://ucarecdn.com/a36c1385-9c38-41a3-b3b4-376b4af4017b/" />');
     }
 
     /**
