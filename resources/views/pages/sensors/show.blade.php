@@ -61,14 +61,43 @@
                             <td>
                                 {{ $sensor->address }}
                             </td>
+                        </tr>                                  
+                        <tr>                       
+                            <td style="width: 25%">
+                                Date Installed:
+                            </td>    
+
+                            <td>
+                                {{ date('F j, Y', strtotime($sensor->date_installed)) }}
+                            </td>
                         </tr>                              
+                        <tr>                       
+                            <td style="width: 25%">
+                                Warranty:
+                            </td>    
+
+                            <td>
+                                {{ $sensor->warranty }}
+                            </td>
+                        </tr>                              
+                        <tr>                       
+                            <td style="width: 25%">
+                                Features:
+                            </td>    
+
+                            <td>
+                                {{ $sensor->features }}
+                            </td>
+                        </tr>                      
                         <tr>                       
                             <td style="width: 25%">
                                 Latitude:
                             </td>    
 
                             <td>
-                                {{ $sensor->latitude }}
+                                @if($sensor->latitude != 0)
+                                    {{ $sensor->latitude }}
+                                @endif
                             </td>
                         </tr>                               
                         <tr>                       
@@ -77,7 +106,9 @@
                             </td>    
 
                             <td>
-                                {{ $sensor->longitude }}
+                                @if($sensor->longitude != 0)
+                                    {{ $sensor->longitude }}
+                                @endif
                             </td>
                         </tr>                  
                     </tbody>
