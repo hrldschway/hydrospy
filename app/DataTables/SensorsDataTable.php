@@ -26,7 +26,7 @@ class SensorsDataTable extends DataTable
       ->editColumn('type', function (Sensor $sensor) {
         return Str::title($sensor->type);
       })
-      ->addColumn('action', function (Sensor $sensor) {
+      ->addColumn('', function (Sensor $sensor) {
         return view('pages/sensors.columns._actions', compact('sensor'));
       })
       ->setRowId('id');
@@ -65,7 +65,7 @@ class SensorsDataTable extends DataTable
       Column::make('code')->addClass('d-flex align-items-center')->name('code'),
       Column::make('type'),
       Column::make('municipality'),
-      Column::computed('action')
+      Column::computed('')
         ->addClass('text-end text-nowrap')
         ->exportable(false)
         ->printable(false)
