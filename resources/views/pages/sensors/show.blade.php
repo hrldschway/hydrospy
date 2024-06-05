@@ -7,13 +7,13 @@
         {{ Breadcrumbs::render('sensor.show', $sensor) }}
     @endsection
         
-    <div class="card card-flush h-md-100">
+    <div class="card card-flush h-md-100 mb-8">
         <div class="card-header pt-7">
             <h3 class="card-title align-items-start flex-column">			
                 <span class="card-label fw-bold text-gray-800">Sensor Details</span>
             </h3>
         </div>
-        <div class="card-body pt-6">
+        <div class="card-body pt-0">
             <div class="table-responsive">
                 <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
                     <tbody>                           
@@ -85,4 +85,5 @@
             </div> 
         </div>
     </div>
+    @include('pages.sensors.sensor-logs.index')
 </x-default-layout>
