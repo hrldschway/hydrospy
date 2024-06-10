@@ -29,8 +29,7 @@
                 <!--begin::Toolbar-->
                 <div class="d-flex justify-content-end" data-kt-user-table-toolbar="base">
                     <!--begin::Add user-->
-                    <button type="button" class="btn btn-light-primary" data-bs-toggle="modal"
-                        data-bs-target="#kt_modal_add_user">
+                    <button onclick="Livewire.dispatch('openModal', { component: 'user.form' })" class="btn btn-light-primary">
                         {!! getIcon('plus', 'fs-2', '', 'i') !!}
                         Add User
                     </button>
@@ -64,11 +63,8 @@
             document.getElementById('mySearchInput').addEventListener('keyup', function() {
                 window.LaravelDataTables['users-table'].search(this.value).draw();
             });
-            document.addEventListener('livewire:init', function() {
-                Livewire.on('success', function() {
-                    $('#kt_modal_add_user').modal('hide');
-                    window.LaravelDataTables['users-table'].ajax.reload();
-                });
+            document.addEventListener('user-saved', () => {
+                window.LaravelDataTables['users-table'].ajax.reload();
             });
             $('#kt_modal_add_user').on('hidden.bs.modal', function() {
                 Livewire.dispatch('new_user');
