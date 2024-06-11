@@ -48,6 +48,7 @@ class Actions extends Component
         if ($sensor = Sensor::find(Arr::get($data, 'sensor'))) {
             $sensor->delete();
 
+            $this->dispatch('sensor-saved');
             $this->alert('success', '', [
                 'position' => 'center',
                 'timer' => 3000,

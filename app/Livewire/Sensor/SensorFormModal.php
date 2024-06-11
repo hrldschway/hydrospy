@@ -98,7 +98,7 @@ class SensorFormModal extends ModalComponent
 			'longitude' => $validated['longitude'],
 		]);
 
-		$this->dispatch('refresh-datatable');
+		$this->dispatch('sensor-saved');
 		$this->closeModal();
 		$this->alert('success', '', [
             'position' => 'center',
