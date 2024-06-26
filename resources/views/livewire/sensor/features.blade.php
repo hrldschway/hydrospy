@@ -1,0 +1,13 @@
+<div>
+    @switch($sensor->features)
+        @case(App\Enums\FeaturesType::PACKAGE_1)
+            @include('pages.sensors.features.package-1')
+        @break
+        @case(App\Enums\FeaturesType::PACKAGE_2)
+            @include('pages.sensors.features.package-2')
+        @break
+        @case(App\Enums\FeaturesType::PACKAGE_3)
+            @include('pages.sensors.features.package-3')
+        @break
+    @endswitch
+</div>
