@@ -7,8 +7,8 @@
         {{ Breadcrumbs::render('sensor.show', $sensor) }}
     @endsection
         
-    <div class="card card-flush h-md-100 mb-8">
-        <div class="card-header pt-7">
+    <div class="card card-flush h-md-100 mb-6">
+        <div class="card-header pt-5">
             <h3 class="card-title align-items-start flex-column">			
                 <span class="card-label fw-bold text-gray-800">Sensor Details</span>
             </h3>
@@ -86,7 +86,11 @@
                             </td>    
 
                             <td>
-                                {{ $sensor->features }}
+                                <button onclick="Livewire.dispatch('openModal', { component: 'sensor.features', arguments: { sensorId: {{ $sensor->id }} }})">
+                                    <span data-kt-element="status" class="badge badge-primary text-uppercase cursor-pointer">
+                                        {{ $sensor->features }}
+                                    </span>
+                                </button>
                             </td>
                         </tr>                      
                         <tr>                       
@@ -116,22 +120,6 @@
             </div> 
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6">
-            @switch($sensor->features)
-                @case(App\Enums\FeaturesType::PACKAGE_1)
-                    @include('pages.sensors.features.package-1')
-                @break
-                @case(App\Enums\FeaturesType::PACKAGE_2)
-                    @include('pages.sensors.features.package-2')
-                @break
-                @case(App\Enums\FeaturesType::PACKAGE_3)
-                    @include('pages.sensors.features.package-3')
-                @break
-            @endswitch
-        </div>
-        <div class="col-md-6">
-            @include('pages.sensors.sensor-logs.index')
-        </div>
-    </div>
+    @include('pages.sensors.sensor-logs.index')
+    @livewire('sensor.graphs', ['sensorId' => $sensor->id])
 </x-default-layout>
