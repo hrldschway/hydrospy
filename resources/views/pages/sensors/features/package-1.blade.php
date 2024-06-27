@@ -1,12 +1,14 @@
 <div class="card h-xl-100">
     <div class="card-header border-0 pt-5">
         <h3 class="card-title align-items-start flex-column">
-			<span class="card-label fw-bold text-gray-900">Features</span>
+			<span class="card-label fw-bold text-gray-900">Package 1 Features</span>
 		</h3>
         <div class="card-toolbar">
-            <span data-kt-element="status" class="badge badge-light-primary">
-                {{ $sensor->features }}
-            </span>
+            <button onclick="Livewire.dispatch('closeModal')" class="btn btn-icon btn-sm btn-active-color-danger">
+                <i class="ki-duotone ki-cross fs-1 text-danger"><span class="path1">
+                    </span><span class="path2"></span>
+                </i>
+            </button>
         </div>
     </div>
     

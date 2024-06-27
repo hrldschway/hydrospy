@@ -1,4 +1,4 @@
-<div class="card">
+<div class="card mb-6">
     <div class="card-header border-0 pt-6">
         <div class="card-title">
             Sensor Logs
