@@ -103,20 +103,20 @@
                 <div class="card-header pt-5">
                     <h3 class="card-title text-gray-800 fw-bold">Recently Active Sensors</h3>
                 </div>
-                <div class="card-body pt-5">
-                    <div class="d-flex flex-stack">
-                        <a href="#" class="text-muted text-hover-primary fw-semibold fs-6 me-2">SPRINTY-ABCDE12350</a>
-                        <button type="button" class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">{!! getIcon('exit-right-corner', 'fs-2') !!}</button>
+                <div class="card-body pt-0">
+                    <div class="d-flex flex-column" style="line-height: 12px">
+                        <a href="#" class="text-muted text-hover-primary fw-semibold fs-6 me-2 text-nowrap">HYDSPY-000241</a>
+                        <span class="text-muted text-uppercase text-sm text-nowrap">{{ date('M-d-y h:m a') }}</span>
                     </div>
                     <div class="separator separator-dashed my-3"></div>
-                    <div class="d-flex flex-stack">
-                        <a href="#" class="text-muted text-hover-primary fw-semibold fs-6 me-2">SPRINTY-ABCDE12349</a>
-                        <button type="button" class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">{!! getIcon('exit-right-corner', 'fs-2') !!}</button>
+                    <div class="d-flex flex-column" style="line-height: 12px">
+                        <a href="#" class="text-muted text-hover-primary fw-semibold fs-6 me-2 text-nowrap">HYDSPY-000129</a>
+                        <span class="text-muted text-uppercase text-sm text-nowrap">{{ date('M-d-y h:m a') }}</span>
                     </div>
                     <div class="separator separator-dashed my-3"></div>
-                    <div class="d-flex flex-stack">
-                        <a href="#" class="text-muted text-hover-primary fw-semibold fs-6 me-2">SPRINTY-ABCDE12348</a>
-                        <button type="button" class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">{!! getIcon('exit-right-corner', 'fs-2') !!}</button>
+                    <div class="d-flex flex-column" style="line-height: 12px">
+                        <a href="#" class="text-muted text-hover-primary fw-semibold fs-6 me-2 text-nowrap">HYDSPY-000763</a>
+                        <span class="text-muted text-uppercase text-sm text-nowrap">{{ date('M-d-y h:m a') }}</span>
                     </div>
                 </div>
             </div>
