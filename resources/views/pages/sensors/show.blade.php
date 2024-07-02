@@ -7,7 +7,8 @@
         {{ Breadcrumbs::render('sensor.show', $sensor) }}
     @endsection
         
-    <div class="card card-flush h-md-100 mb-6">
+    @livewire('sensor.tabs', ['sensorId' => $sensor->id])
+    {{-- <div class="card card-flush h-md-100 mb-6">
         <div class="card-header pt-5">
             <h3 class="card-title align-items-start flex-column">			
                 <span class="card-label fw-bold text-gray-800">Sensor Details</span>
@@ -121,5 +122,5 @@
         </div>
     </div>
     @include('pages.sensors.sensor-logs.index')
-    @livewire('sensor.graphs', ['sensorId' => $sensor->id])
+    @livewire('sensor.graphs', ['sensorId' => $sensor->id]) --}}
 </x-default-layout>
