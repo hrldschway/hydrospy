@@ -30,7 +30,6 @@
                         <span class="bullet-custom position-absolute z-index-2 bottom-0 w-100 h-1px bg-primary rounded"></span>
                     </a>
                 </li>
-                <span class="position-absolute z-index-1 bottom-0 w-100 h-1px bg-gray-300 rounded"></span>
             </ul>
         </div>
         <div class="card-body pt-0">
