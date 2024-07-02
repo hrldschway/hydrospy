@@ -41,7 +41,7 @@
                 <div class="col-md-4">
                     <a href="#" class="card bg-body hoverable card-xl-stretch">
                         <div class="card-body">
-                            <i class="fa-solid fa-temperature-low fs-2hx" style="height: 35.50px"></i>    
+                            <i class="fa-solid fa-temperature-low text-warning fs-2hx" style="height: 35.50px"></i>    
                     
                             <div class="text-gray-900 fw-bold fs-2 mt-2">           
                                 23.7&deg;C                  
@@ -95,7 +95,7 @@
                 <div class="col-md-4">
                     <a href="#" class="card bg-body hoverable card-xl-stretch">
                         <div class="card-body">
-                            <i class="fas fa-wind text-dark-50 fs-2hx" style="height: 35.50px"></i>    
+                            <i class="fas fa-wind text-primary fs-2hx" style="height: 35.50px"></i>    
                     
                             <div class="text-gray-900 fw-bold fs-2 mt-2">           
                                 31.9                  
@@ -135,7 +135,7 @@
                 <div class="col-md-4">
                     <a href="#" class="card bg-body hoverable card-xl-stretch">
                         <div class="card-body">
-                            <i class="fas fa-fan fs-2hx" style="height: 35.50px"></i>
+                            <i class="fas fa-fan text-danger fs-2hx" style="height: 35.50px"></i>
                     
                             <div class="text-gray-900 fw-bold fs-2 mt-2">           
                                 1013.5            
