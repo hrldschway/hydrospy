@@ -21,4 +21,9 @@ class Sensor extends Model
 		'latitude',
 		'longitude'
 	];
+
+	public function sensorLogs()
+	{
+		return $this->hasMany(SensorLog::class);
+	}
 }

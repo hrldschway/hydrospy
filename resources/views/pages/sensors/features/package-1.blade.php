@@ -24,7 +24,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -37,7 +37,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -50,7 +50,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -63,7 +63,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -76,7 +76,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -89,7 +89,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -102,7 +102,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -115,7 +115,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -128,7 +128,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -141,7 +141,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -154,7 +154,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -167,7 +167,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -180,7 +180,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -193,7 +193,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -206,7 +206,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -219,7 +219,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -232,7 +232,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -245,7 +245,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -258,7 +258,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -271,7 +271,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -284,7 +284,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -297,7 +297,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -310,7 +310,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -323,7 +323,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -336,7 +336,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -349,7 +349,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -362,7 +362,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -375,7 +375,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">
@@ -388,7 +388,7 @@
             </div>
         </div>
             
-        <div class="separator separator-dashed my-4"></div> 
+        <div class="separator separator-dashed my-2"></div> 
 
         <div class="d-flex flex-stack">
             <div class="d-flex align-items-center flex-row-fluid flex-wrap">

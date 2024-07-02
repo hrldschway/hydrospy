@@ -1,90 +1,188 @@
 <div>
-    <div class="row mb-6">
-        <div class="col-md-4">
-            <div class="card card-flush h-md-100 mb-6">
-                <div class="card-header pt-5">
-                    <h3 class="card-title align-items-start flex-column">			
-                        <span class="card-label fw-bold text-gray-800">Level 1</span>
-                    </h3>
-                </div>
-                <div class="card-body pt-0 px-1 pb-1">
+    @switch($sensor->type)
+        @case(App\Enums\SensorTypeEnum::FLOOD_EARLY_WARNING_SYSTEM)
+            <div class="row mb-6">
+                <div class="col-md-4">
                     <div style="width:100%;">
-                        {!! $chartOne->render() !!}
+                        {!! $fewsOne->render() !!}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="width:100%;">
+                        {!! $fewsTwo->render() !!}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="width:100%;">
+                        {!! $fewsThree->render() !!}
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card card-flush h-md-100 mb-6">
-                <div class="card-header pt-5">
-                    <h3 class="card-title align-items-start flex-column">			
-                        <span class="card-label fw-bold text-gray-800">Level 2</span>
-                    </h3>
-                </div>
-                <div class="card-body pt-0 px-1 pb-1">
+            <div class="row mb-6">
+                <div class="col-md-4">
                     <div style="width:100%;">
-                        {!! $chartTwo->render() !!}
+                        {!! $fewsFour->render() !!}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="width:100%;">
+                        {!! $fewsFive->render() !!}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="width:100%;">
+                        {!! $fewsSix->render() !!}
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card card-flush h-md-100 mb-6">
-                <div class="card-header pt-5">
-                    <h3 class="card-title align-items-start flex-column">			
-                        <span class="card-label fw-bold text-gray-800">Level 3</span>
-                    </h3>
+            @break
+        @case(App\Enums\SensorTypeEnum::AUTOMATED_WEATHER_STATION)
+            <div class="row mb-6 mt-5">
+                <div class="col-md-4">
+                    <a href="#" class="card bg-body hoverable card-xl-stretch">
+                        <div class="card-body">
+                            <i class="fa-solid fa-temperature-low fs-2hx" style="height: 35.50px"></i>    
+                    
+                            <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                                23.7&deg;C                  
+                            </div>
+                    
+                            <div class="fw-semibold text-gray-400">
+                            Temperature     
+                            </div>
+                        </div>
+                    </a>
                 </div>
-                <div class="card-body pt-0 px-1 pb-1">
+                <div class="col-md-4">
+                    <a href="#" class="card bg-body hoverable card-xl-stretch">
+                        <div class="card-body">
+                            <i class="ki-duotone ki-send text-success fs-2hx">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>    
+                    
+                            <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                                349&deg;                  
+                            </div>
+                    
+                            <div class="fw-semibold text-gray-400">
+                            Wind Direction     
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#" class="card bg-body hoverable card-xl-stretch">
+                        <div class="card-body">
+                            <i class="ki-duotone ki-drop text-primary fs-2hx">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>    
+                    
+                            <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                                20.3mm               
+                            </div>
+                    
+                            <div class="fw-semibold text-gray-400">
+                            Rain Rate    
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="row mb-6">
+                <div class="col-md-4">
+                    <a href="#" class="card bg-body hoverable card-xl-stretch">
+                        <div class="card-body">
+                            <i class="fas fa-wind text-dark-50 fs-2hx" style="height: 35.50px"></i>    
+                    
+                            <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                                31.9                  
+                            </div>
+                    
+                            <div class="fw-semibold text-gray-400">
+                            Gust     
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#" class="card bg-body hoverable card-xl-stretch">
+                        <div class="card-body">
+                            <i class="ki-duotone ki-sun text-warning fs-2hx">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                                <span class="path4"></span>
+                                <span class="path5"></span>
+                                <span class="path6"></span>
+                                <span class="path7"></span>
+                                <span class="path8"></span>
+                                <span class="path9"></span>
+                            </i>
+                    
+                            <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                                30.9&deg;                  
+                            </div>
+                    
+                            <div class="fw-semibold text-gray-400">
+                            Heat Index    
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#" class="card bg-body hoverable card-xl-stretch">
+                        <div class="card-body">
+                            <i class="fas fa-fan fs-2hx" style="height: 35.50px"></i>
+                    
+                            <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                                1013.5            
+                            </div>
+                    
+                            <div class="fw-semibold text-gray-400">
+                            Wind Pressure  
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="row mb-6">
+                <div class="col-md-4">
                     <div style="width:100%;">
-                        {!! $chartThree->render() !!}
+                        {!! $awsOne->render() !!}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="width:100%;">
+                        {!! $awsTwo->render() !!}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="width:100%;">
+                        {!! $awsThree->render() !!}
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="row mb-6">
-        <div class="col-md-4">
-            <div class="card card-flush h-md-100 mb-6">
-                <div class="card-header pt-5">
-                    <h3 class="card-title align-items-start flex-column">			
-                        <span class="card-label fw-bold text-gray-800">Level 4</span>
-                    </h3>
-                </div>
-                <div class="card-body pt-0 px-1 pb-1">
+            <div class="row mb-6">
+                <div class="col-md-4">
                     <div style="width:100%;">
-                        {!! $chartFour->render() !!}
+                        {!! $awsFour->render() !!}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="width:100%;">
+                        {!! $awsFive->render() !!}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div style="width:100%;">
+                        {!! $awsSix->render() !!}
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card card-flush h-md-100 mb-6">
-                <div class="card-header pt-5">
-                    <h3 class="card-title align-items-start flex-column">			
-                        <span class="card-label fw-bold text-gray-800">Level 5</span>
-                    </h3>
-                </div>
-                <div class="card-body pt-0 px-1 pb-1">
-                    <div style="width:100%;">
-                        {!! $chartFive->render() !!}
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card card-flush h-md-100 mb-6">
-                <div class="card-header pt-5">
-                    <h3 class="card-title align-items-start flex-column">			
-                        <span class="card-label fw-bold text-gray-800">Level 6</span>
-                    </h3>
-                </div>
-                <div class="card-body pt-0 px-1 pb-1">
-                    <div style="width:100%;">
-                        {!! $chartSix->render() !!}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+            @break
+        @default
+    @endswitch
 </div>
