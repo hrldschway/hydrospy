@@ -80,14 +80,14 @@
                             <div class="fw-bolder text-gray-700 text-xxl-end">{{ $fewsSensorsCount }}</div>
                         </div>
                         <div class="d-flex fw-semibold align-items-center my-1">
-                            <div class="bullet w-8px h-3px rounded-2 bg-primary me-2"></div>
-                            <div class="text-gray-500 flex-grow-1 me-2">SSEWS</div>
-                            <div class="fw-bolder text-gray-700 text-xxl-end">{{ $ssewsSensorsCount }}</div>
-                        </div>
-                        <div class="d-flex fw-semibold align-items-center my-1">
                             <div class="bullet w-8px h-3px rounded-2 me-2 bg-warning"></div>
                             <div class="text-gray-500 flex-grow-1 me-2">AWS</div>
                             <div class="fw-bolder text-gray-700 text-xxl-end">{{ $awsSensorsCount }}</div>
+                        </div>
+                        <div class="d-flex fw-semibold align-items-center my-1">
+                            <div class="bullet w-8px h-3px rounded-2 bg-primary me-2"></div>
+                            <div class="text-gray-500 flex-grow-1 me-2">SSEWS</div>
+                            <div class="fw-bolder text-gray-700 text-xxl-end">{{ $ssewsSensorsCount }}</div>
                         </div>
                         <div class="d-flex fw-semibold align-items-center my-1">
                             <div class="bullet w-8px h-3px rounded-2 me-2 bg-info"></div>
@@ -127,69 +127,7 @@
                 </div>
             </div>
         </div>
-        <!--end::Col-->
     </div>
-    <!--end::Row-->
-
-    {{-- <!--begin::Row-->
-    <div class="row gx-5 gx-xl-10">
-        <!--begin::Col-->
-        <div class="col-xxl-6 mb-5 mb-xl-10">
-            @include('partials/widgets/charts/_widget-8')
-        </div>
-        <!--end::Col-->
-        <!--begin::Col-->
-        <div class="col-xl-6 mb-5 mb-xl-10">
-            @include('partials/widgets/tables/_widget-16')
-        </div>
-        <!--end::Col-->
-    </div>
-    <!--end::Row-->
-
-    <!--begin::Row-->
-    <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
-        <!--begin::Col-->
-        <div class="col-xxl-6">
-            @include('partials/widgets/cards/_widget-18')
-        </div>
-        <!--end::Col-->
-        <!--begin::Col-->
-        <div class="col-xl-6">
-            @include('partials/widgets/charts/_widget-36')
-        </div>
-        <!--end::Col-->
-    </div>
-    <!--end::Row-->
-
-    <!--begin::Row-->
-    <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
-        <!--begin::Col-->
-        <div class="col-xl-4">
-            @include('partials/widgets/charts/_widget-35')
-        </div>
-        <!--end::Col-->
-        <!--begin::Col-->
-        <div class="col-xl-8">
-            @include('partials/widgets/tables/_widget-14')
-        </div>
-        <!--end::Col-->
-    </div>
-    <!--end::Row-->
-
-    <!--begin::Row-->
-    <div class="row gx-5 gx-xl-10">
-        <!--begin::Col-->
-        <div class="col-xl-4">
-            @include('partials/widgets/charts/_widget-31')
-        </div>
-        <!--end::Col-->
-        <!--begin::Col-->
-        <div class="col-xl-8">
-            @include('partials/widgets/charts/_widget-24')
-        </div>
-        <!--end::Col-->
-    </div>
-    <!--end::Row--> --}}
 
     @push('scripts')
         <script>
