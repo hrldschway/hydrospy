@@ -21,7 +21,7 @@ Breadcrumbs::for('sensor.index', function (BreadcrumbTrail $trail) {
 Breadcrumbs::for('sensor.show', function (BreadcrumbTrail $trail, Sensor $sensor) {
   $trail->parent('home');
   $trail->push('Sensors', route('sensors.index'));
-  $trail->push('Sensor Details', route('sensors.show', $sensor));
+  $trail->push($sensor->type . ' Details', route('sensors.show', $sensor));
 });
 
 // Home > User Management
