@@ -4,8 +4,8 @@ use App\Actions\SamplePermissionApi;
 use App\Actions\SampleRoleApi;
 use App\Actions\SampleUserApi;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\SensorController;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -36,7 +36,21 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
   return $request->user();
 });
 
+
 Route::prefix('v1')->group(function () {
+  Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/send-notification', [NotificationController::class, 'sendPushNotification'])->name('sendPushNotification');
+
+    Route::name('sensors.')->group(function () {
+      Route::get('sensors/search/{code}', [SensorController::class, 'searchByCode'])->name('searchByCode');
+      Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
+    });
+
+    Route::name('notifications.')->group(function () {
+      Route::post('notifications/store-expo-push-token', [NotificationController::class, 'storeExpoPushToken'])->name('storeExpoPushToken');
+    });
+  });
+
 
   Route::get('/users', function (Request $request) {
     return app(SampleUserApi::class)->datatableList($request);
@@ -120,10 +134,5 @@ Route::prefix('v1')->group(function () {
 
   Route::delete('/permissions/{id}', function ($id) {
     return app(SamplePermissionApi::class)->delete($id);
-  });
-
-  Route::name('sensors.')->group(function () {
-    Route::get('sensors/search/{code}', [SensorController::class, 'searchByCode'])->name('searchByCode');
-    Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
   });
 });
