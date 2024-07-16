@@ -80,14 +80,14 @@
                             <div class="fw-bolder text-gray-700 text-xxl-end">{{ $fewsSensorsCount }}</div>
                         </div>
                         <div class="d-flex fw-semibold align-items-center my-1">
-                            <div class="bullet w-8px h-3px rounded-2 bg-primary me-2"></div>
-                            <div class="text-gray-500 flex-grow-1 me-2">SSEWS</div>
-                            <div class="fw-bolder text-gray-700 text-xxl-end">{{ $ssewsSensorsCount }}</div>
-                        </div>
-                        <div class="d-flex fw-semibold align-items-center my-1">
                             <div class="bullet w-8px h-3px rounded-2 me-2 bg-warning"></div>
                             <div class="text-gray-500 flex-grow-1 me-2">AWS</div>
                             <div class="fw-bolder text-gray-700 text-xxl-end">{{ $awsSensorsCount }}</div>
+                        </div>
+                        <div class="d-flex fw-semibold align-items-center my-1">
+                            <div class="bullet w-8px h-3px rounded-2 bg-primary me-2"></div>
+                            <div class="text-gray-500 flex-grow-1 me-2">SSEWS</div>
+                            <div class="fw-bolder text-gray-700 text-xxl-end">{{ $ssewsSensorsCount }}</div>
                         </div>
                         <div class="d-flex fw-semibold align-items-center my-1">
                             <div class="bullet w-8px h-3px rounded-2 me-2 bg-info"></div>

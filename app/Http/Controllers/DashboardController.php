@@ -43,7 +43,7 @@ class DashboardController extends Controller
         );
     }
 
-    public function installedSensors($fewsSensorsCount, $ssewsSensorsCount, $awsSensorsCount, $lewsSensorsCount)
+    public function installedSensors($fewsSensorsCount, $awsSensorsCount, $ssewsSensorsCount,  $lewsSensorsCount)
     {
         return app()->chartjs
             ->name('levelOne')
@@ -51,9 +51,9 @@ class DashboardController extends Controller
             ->size(['width' => 100, 'height' => 100])
             ->datasets([
                 [
-                  'backgroundColor' =>  ['#17C653', '#1B84FF', '#F6C000', '#7239EA'],
-                  'data' => [$fewsSensorsCount, $ssewsSensorsCount, $awsSensorsCount, $lewsSensorsCount],
-                  'fill' => true,
+                    'backgroundColor' =>  ['#17C653', '#1B84FF', '#F6C000', '#7239EA'],
+                    'data' => [$fewsSensorsCount, $awsSensorsCount, $ssewsSensorsCount, $lewsSensorsCount],
+                    'fill' => true,
                 ]
             ])->options([]);
     }

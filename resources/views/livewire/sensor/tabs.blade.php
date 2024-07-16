@@ -35,7 +35,7 @@
         <div class="card-body pt-0">
             @switch($tabDisplay)
                 @case('statistics')
-                    @livewire('sensor.graphs', ['sensorId' => $sensor->id])
+                    @livewire('sensor.statistics.index', ['sensorId' => $sensor->id])
                     @break
                 @case('details')
                     @livewire('sensor.details', ['sensorId' => $sensor->id])
