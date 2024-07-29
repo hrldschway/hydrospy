@@ -11,18 +11,8 @@ Breadcrumbs::for('home', function (BreadcrumbTrail $trail) {
   $trail->push('Home', route('dashboard'));
 });
 
-// Home > Sensors
-Breadcrumbs::for('sensor.index', function (BreadcrumbTrail $trail) {
-  $trail->parent('home');
-  $trail->push('Sensors', route('sensors.index'));
-});
-
-// Home > Sensors > Sensor Details
-Breadcrumbs::for('sensor.show', function (BreadcrumbTrail $trail, Sensor $sensor) {
-  $trail->parent('home');
-  $trail->push('Sensors', route('sensors.index'));
-  $trail->push('Sensor Details', route('sensors.show', $sensor));
-});
+include 'breadcrumbs/SensorBreadcrumb.php';
+include 'breadcrumbs/NotificationBreadcrumb.php';
 
 // Home > User Management
 Breadcrumbs::for('user-management.index', function (BreadcrumbTrail $trail) {
