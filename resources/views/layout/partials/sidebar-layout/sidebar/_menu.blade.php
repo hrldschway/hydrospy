@@ -27,6 +27,16 @@
                     <span class="menu-title">Sensors</span>
                 </a>
             </div>
+
+            <div class="menu-item">
+              <a class="menu-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}"
+                  href="{{ route('notifications.index') }}">
+                  <span class="menu-icon">
+                      <i class="fa-solid fa-tower-broadcast"></i>
+                  </span>
+                  <span class="menu-title">Notifications</span>
+              </a>
+          </div>
             
             <div class="menu-item pt-5">
                 <div class="menu-content">
