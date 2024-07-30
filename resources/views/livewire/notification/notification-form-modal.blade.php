@@ -49,7 +49,7 @@
                                 {{-- <i class="fa-solid fa-building-columns text-dark"></i> --}}
                             </span>
 
-                            <textarea wire:model.blur="message" placeholder="Enter message"
+                            <textarea wire:model.blur="message" placeholder="Enter message" rows="7"
                                 class="form-control @if ($errors->has('message')) is-invalid @endif" aria-label="With textarea"></textarea>
                         </div>
                         @error('message')
