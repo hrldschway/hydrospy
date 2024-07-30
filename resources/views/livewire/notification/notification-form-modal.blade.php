@@ -17,7 +17,7 @@
         </div>
     </div>
     <div class="card-body">
-        <form method="POST" wire:submit.prevent="save">
+        <form method="POST" wire:submit.prevent="save" wire:keydown.enter="save">
             <div class="row">
                 <div class="col-md-12">
                     <div class="form-group mb-5">
