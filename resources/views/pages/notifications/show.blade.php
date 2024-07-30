@@ -7,7 +7,7 @@
         {{ Breadcrumbs::render('notification.show', $notification) }}
     @endsection
 
-    @livewire('notification.show', ['notificationId' => $notification->id], key('notification-show'))
+    @livewire('notification.notification-details', ['notificationId' => $notification->id], key('notification-details'))
 
     <div class="container-fluid px-0">
         <div class="row no-gutters justify-content-between">
