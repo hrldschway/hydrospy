@@ -41,7 +41,7 @@ class NotificationFormModal extends ModalComponent
     ]);
     $notification->save();
 
-    $this->dispatch('refreshDatatable');
+    $this->dispatch('refreshDatatable')->to(NotificationDatatable::class);
 
     $this->closeModal();
     $this->alert(
