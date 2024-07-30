@@ -2,19 +2,19 @@
     <div class="card-header flex-wrap">
         <div class="card-title">
             <h3 class="card-label">
-                Item Details
+                Notification Details
             </h3>
         </div>
         <div class="card-toolbar">
             {{-- <button wire:click="$emit('openModal', 'item.sizes.form', {&quot;itemId&quot;:7239})"
-                        class="btn btn-sm btn-primary">
-                        Attach Size
-                    </button>
+                      class="btn btn-sm btn-primary">
+                      Attach Size
+                  </button>
 
-                    <a wire:click="$emit('openModal', 'item.forms.update', {&quot;itemId&quot;:7239})"
-                        class="btn btn-sm btn-primary font-weight-bolder ml-2 cursor-pointer">
-                        <i class="icon-md la la-pencil" text-success="" mr-5=""></i>
-                    </a> --}}
+                  <a wire:click="$emit('openModal', 'item.forms.update', {&quot;itemId&quot;:7239})"
+                      class="btn btn-sm btn-primary font-weight-bolder ml-2 cursor-pointer">
+                      <i class="icon-md la la-pencil" text-success="" mr-5=""></i>
+                  </a> --}}
         </div>
     </div>
 
