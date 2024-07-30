@@ -26,8 +26,8 @@ class NotificationFormModal extends ModalComponent
     $validated = $this->validate();
 
     $statusMessage = $this->notificationId
-      ? 'The notification was created.'
-      : 'The notifiication was updated.';
+      ? 'The notifiication was updated.'
+      : 'The notification was created.';
 
     $notification = Notification::updateOrCreate(['id' => $this->notificationId], [
       'title' => $this->title,
@@ -41,6 +41,8 @@ class NotificationFormModal extends ModalComponent
     ]);
     $notification->save();
 
+    $this->dispatch('refreshDatatable');
+
     $this->closeModal();
     $this->alert(
       'success',
@@ -52,6 +54,15 @@ class NotificationFormModal extends ModalComponent
         'text' => $statusMessage,
       ]
     );
+  }
+
+  public function mount($notificationId = null)
+  {
+    $this->notificationId = $notificationId;
+    if ($notification = Notification::find($this->notificationId)) {
+      $this->title = $notification->title;
+      $this->message = $notification->message;
+    }
   }
 
   public function render()
