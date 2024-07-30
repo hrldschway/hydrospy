@@ -5,7 +5,7 @@ namespace App\Livewire\Notification;
 use App\Models\Notification;
 use Livewire\Component;
 
-class Show extends Component
+class NotificationDetails extends Component
 {
   public $notification;
 
@@ -16,6 +16,6 @@ class Show extends Component
 
   public function render()
   {
-    return view('livewire.notification.show');
+    return view('livewire.notification.notification-details');
   }
 }
