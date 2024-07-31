@@ -5,21 +5,22 @@
                 {{ Str::title(Str::plural(class_basename($modelClass))) }}
             </h3>
         </div>
-        <div class="card-toolbar">
-            {{-- <button wire:click="$emit('openModal', 'item.sizes.form', {&quot;itemId&quot;:7239})"
-                      class="btn btn-sm btn-primary">
-                      Attach Size
-                  </button>
 
-                  <a wire:click="$emit('openModal', 'item.forms.update', {&quot;itemId&quot;:7239})"
-                      class="btn btn-sm btn-primary font-weight-bolder ml-2 cursor-pointer">
-                      <i class="icon-md la la-pencil" text-success="" mr-5=""></i>
-                  </a> --}}
+        <div class="card-toolbar">
+            @if ($hasRelatedModel)
+                <button
+                    wire:click="$dispatch('openModal', { component: 'components.attach-many', arguments: { 
+                    parentModel: {{ $notification->id }}, parentModelBasename: '{{ class_basename($notification) }}', 
+                    relatedModelBasename: '{{ class_basename($modelClass) }}', itemsSelectRoute: '{{ Str::plural(Str::lower(class_basename($modelClass))) . '.select' }}'
+                  } })"
+                    class="btn btn-sm text-center btn-primary" type="button">
+                    Attach {{ class_basename($modelClass) }}
+                </button>
+            @endif
         </div>
     </div>
 
     <div class="card-body">
-
         <ul class="list-group list-group-flush">
             @foreach ($notificationables as $notificationable)
                 <li class="list-group-item">
@@ -37,15 +38,22 @@
                     <i class="fa-duotone fa-solid fa-user fs-5x"></i>
                 </span>
                 <div class="text-center">
-                    <h4 class="lead">No {{ class_basename($modelClass) }} Associated with this Notification</h4>
+                    <h4 class="lead">
+                        No {{ class_basename($modelClass) }} Associated with this Notification
+                    </h4>
                     <p>
                         {{ Str::title(class_basename($modelClass)) }} you want to send
                         notification will appear here. Make sure to add one.
                     </p>
                 </div>
                 <div class="text-center">
-                    <button class="btn btn-sm text-center btn-primary" type="button">
-                        Add
+                    <button
+                        wire:click="$dispatch('openModal', { component: 'components.attach-many', arguments: { 
+                        parentModel: {{ $notification->id }}, parentModelBasename: '{{ class_basename($notification) }}', 
+                        relatedModelBasename: '{{ class_basename($modelClass) }}', itemsSelectRoute: '{{ Str::plural(Str::lower(class_basename($modelClass))) . '.select' }}'
+                      } })"
+                        class="btn btn-sm text-center btn-primary" type="button">
+                        Attach {{ class_basename($modelClass) }}
                     </button>
                 </div>
             </div>
