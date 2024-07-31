@@ -32,12 +32,12 @@ class Notification extends Model
 
   public function users()
   {
-    return $this->belongsToMany(User::class);
+    return $this->belongsToMany(User::class)->withTimestamps();
   }
 
   public function sensors()
   {
-    return $this->morphedByMany(Sensor::class, 'notificationable');
+    return $this->morphedByMany(Sensor::class, 'notificationable')->withTimestamps();
   }
 
   public function getCreationDateAttribute()
