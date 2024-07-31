@@ -56,7 +56,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
   public function notifications()
   {
-    return $this->belongsToMany(Notification::class);
+    return $this->belongsToMany(Notification::class)->withTimestamps();
   }
 
   protected function name(): Attribute
