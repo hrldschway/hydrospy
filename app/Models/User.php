@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
@@ -50,6 +49,16 @@ class User extends Authenticatable implements MustVerifyEmail
     'last_login_at' => 'datetime',
   ];
 
+  public function addresses()
+  {
+    return $this->hasMany(Address::class);
+  }
+
+  public function notifications()
+  {
+    return $this->belongsToMany(Notification::class);
+  }
+
   protected function name(): Attribute
   {
     return Attribute::make(
@@ -71,11 +80,6 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     return $this->profile_photo_path;
-  }
-
-  public function addresses()
-  {
-    return $this->hasMany(Address::class);
   }
 
   public function getDefaultAddressAttribute()

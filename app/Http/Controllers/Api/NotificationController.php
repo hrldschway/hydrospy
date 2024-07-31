@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\NotificationResource;
 use App\Models\ExpoPushToken;
+use App\Models\Notification;
 use ExpoSDK\Expo;
 use ExpoSDK\ExpoMessage;
 use Illuminate\Http\Request;
@@ -54,19 +56,20 @@ class NotificationController extends Controller
     }
   }
 
-  public function sendPushNotification(Request $request)
+  public function sendPushNotification(Notification $notification, Request $request)
   {
     try {
       $messages = [
         (new ExpoMessage([
-          'title' => 'You Got A Notification',
-          'body' => 'Here\'s the notification message.',
-          'data' => ['url' => 'sensors/1',]
+          'title' => $notification->title,
+          'body' => $notification->message,
+          'data' => collect($notification->data)
         ]))
       ];
 
       $to = [
         'ExponentPushToken[jCr3U0JnfW65xsVoglr7IO]',
+        // 'ExponentPushToken[rH3tiLMp2NcSp9KvHypyl6]'
       ];
 
       $response = (new Expo)->send($messages)->to($to)->push();
@@ -79,7 +82,16 @@ class NotificationController extends Controller
 
       throw new Exception('FCM V1 service account key is not configured.');
     } catch (\Throwable $th) {
-      return response()->json(['message' => 'Something went wrong.'], 500);
+      return response()->json(['message' => 'Something went wrong.', 'error' => $th], 500);
     }
+  }
+
+  public function index(Request $request)
+  {
+    $notifications = Notification::limit(5)->get();
+
+    return response()->json([
+      'data' => NotificationResource::collection($notifications)
+    ]);
   }
 }
