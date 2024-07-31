@@ -19,7 +19,7 @@
                         'modelClass' => App\Models\User::class,
                         'label' => 'name',
                     ],
-                    key('notificationable-notification')
+                    key('notificationable-notification-user')
                 )
             </div>
             <div class="col-sm-6">
@@ -30,7 +30,7 @@
                         'modelClass' => App\Models\Sensor::class,
                         'label' => 'code',
                     ],
-                    key('notificationable-notification')
+                    key('notificationable-notification-sensor')
                 )
             </div>
         </div>
