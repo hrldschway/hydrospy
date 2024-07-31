@@ -1,0 +1,61 @@
+.box {
+    width: 280px;
+    height: 280px;
+    border: 10px solid;
+    border-radius: 10px;
+    line-height: 200px;
+    text-align: center;
+    color: #ddd;
+    font-size: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.box::before {
+    top: 240px;
+    content: "";
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background-color: #00acee;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 40%;
+    animation: fill 7s ease-in-out infinite;
+}
+
+.level-1::before {
+    top: 240px !important;
+}
+
+.level-2::before {
+    top: 200px !important;
+}
+
+.level-3::before {
+    top: 160px !important;
+}
+
+.level-4::before {
+    top: 120px !important;
+}
+
+.level-5::before {
+    top: 80px !important;
+}
+
+.level-6::before {
+    top: 40px !important;
+}
+
+@keyframes fill {
+    from {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    to {
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
