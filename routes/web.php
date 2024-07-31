@@ -34,9 +34,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::name('sensors.')->group(function () {
     Route::get('sensors', [SensorController::class, 'index'])->name('index');
 
+    Route::get('sensors/select', [SensorController::class, 'select'])->name('select');
     Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
   });
 
+  Route::name('users.')->group(function () {
+    Route::get('users/select', [UserManagementController::class, 'select'])->name('select');
+  });
   Route::resource('users', UserManagementController::class);
 
   Route::name('user-management.')->group(function () {

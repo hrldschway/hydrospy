@@ -12,6 +12,18 @@ class Notificationable extends Component
 
   public $notification;
 
+  protected function getListeners()
+  {
+    return [
+      'refresh' => '$refresh'
+    ];
+  }
+
+  protected function getHasRelatedModel()
+  {
+    return $this->notification->{Str::lower(Str::plural(class_basename($this->modelClass)))}()->exists();
+  }
+
   protected function getPaginatedNotificationables()
   {
     $notificationables = $this->notification->{Str::lower(Str::plural(class_basename($this->modelClass)))}();
@@ -28,7 +40,8 @@ class Notificationable extends Component
 
   public function render()
   {
+    $hasRelatedModel = $this->getHasRelatedModel();
     $notificationables = $this->getPaginatedNotificationables();
-    return view('livewire.notification.notificationable', compact('notificationables'));
+    return view('livewire.notification.notificationable', compact('hasRelatedModel', 'notificationables'));
   }
 }

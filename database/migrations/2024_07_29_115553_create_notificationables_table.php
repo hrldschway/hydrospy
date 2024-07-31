@@ -16,6 +16,7 @@ return new class extends Migration
       $table->foreignId('notification_id');
       $table->foreignId('notificationable_id');
       $table->string('notificationable_type');
+      $table->timestamps();
     });
   }
 
