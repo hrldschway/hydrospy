@@ -23,7 +23,7 @@
             <table class="table table-rounded table-flush">
                 <tbody>
                     <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
-                        <td class="lead" style="width: 20%">
+                        <td class="lead align-middle" style="width: 20%">
                             Title
                         </td>
                         <td>
@@ -39,7 +39,52 @@
                         </td>
                     </tr>
                     <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
-                        <td class="lead" style="width: 20%">
+                        <td class="lead align-middle" style="width: 20%">
+                            Scheduled To Send
+                        </td>
+                        <td>
+                            @if ($notification->scheduled_date)
+                                {{ $notification->scheduled_date }}
+                            @else
+                                <button
+                                    wire:click="$dispatch('openModal', { component: 'components.input-field.date-input', arguments: {
+                                      modelName: 'Notification', modelId: {{ $notification->id }}, modelAttribute: 'schedule_at',
+                                      modelAttributeLabel: 'schedule date', inputLabel: 'Schedule Date', 'inputDateType': 'datetime'
+                                    } })"
+                                    class="btn btn-sm btn-icon btn-primary" data-bs-toggle="tooltip"
+                                    data-bs-placement="top" title="Add a Schedule">
+                                    <i class="ki-duotone ki-plus fs-1">
+                                        <span class="path1"></span><span class="path2"></span>
+                                        <span class="path3"></span><span class="path4"></span>
+                                    </i>
+                                </button>
+                            @endif
+                        </td>
+                    </tr>
+                    <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                        <td class="lead align-middle" style="width: 20%">
+                            Already Sent
+                        </td>
+                        <td>
+                            <div class="symbol symbol-30px">
+                                <div class="symbol-label fs-4x fw-semibold text-success">
+                                    @if ($notification->is_sent)
+                                        <i class="ki-duotone ki-check-circle fs-2x text-success">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                    @else
+                                        <i class="ki-duotone ki-cross-circle fs-2x text-danger">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                    @endif
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                        <td class="lead align-middle" style="width: 20%">
                             Creation Date
                         </td>
                         <td>
