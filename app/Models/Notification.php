@@ -14,7 +14,9 @@ class Notification extends Model
   protected $fillable = [
     'title',
     'message',
-    'data'
+    'data',
+    'schedule_at',
+    'is_sent'
   ];
 
   /**
@@ -43,5 +45,10 @@ class Notification extends Model
   public function getCreationDateAttribute()
   {
     return Carbon::parse($this->created_at)->format('F j, Y H:i:s A');
+  }
+
+  public function getScheduledDateAttribute()
+  {
+    return $this->schedule_at ? Carbon::parse($this->schedule_at)->format('F j, Y H:i:s A') : null;
   }
 }
