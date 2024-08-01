@@ -9,6 +9,13 @@ class NotificationDetails extends Component
 {
   public $notification;
 
+  protected function getListeners()
+  {
+    return [
+      'refresh' => '$refresh'
+    ];
+  }
+
   public function mount($notificationId)
   {
     $this->notification = Notification::find($notificationId);
