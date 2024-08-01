@@ -1,0 +1,84 @@
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">
+            {{ $inputLabel }}
+        </h3>
+    </div>
+    <div class="card-body">
+        <form method="POST" wire:submit.prevent="save">
+
+            <div class="form-group">
+                <div class="form-group">
+                    <div class="input-group" id="date-input-picker" data-td-target-input="nearest"
+                        data-td-target-toggle="nearest" @if ($errors->has('date')) is-invalid @endif>
+                        <input wire:model.blur="date" id="date-input-picker_input" type="text" class="form-control"
+                            data-td-target="#date-input-picker" />
+                        <span class="input-group-text" data-td-target="#date-input-picker"
+                            data-td-toggle="datetimepicker">
+                            <i class="ki-duotone ki-calendar fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                        </span>
+                    </div>
+
+                    @error('date')
+                        <strong class="text-danger">
+                            {{ $message }}
+                        </strong>
+                    @enderror
+                </div>
+            </div>
+
+            <!--begin::Actions-->
+            <div class="text-end pt-5">
+                <button type="reset" class="btn btn-light me-3" aria-label="Close" wire:loading.attr="disabled"
+                    wire:target="save">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                    <span class="indicator-label" wire:loading.remove wire:target="save">Save</span>
+                    <span class="indicator-progress" wire:loading wire:target="save">
+                        Saving...
+                        <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                    </span>
+                </button>
+            </div>
+            <!--end::Actions-->
+        </form>
+    </div>
+</div>
+
+@script
+    <script>
+        $(document).ready(function() {
+            const datepickerElement = $('#date-input-picker');
+            const picker = new tempusDominus.TempusDominus(document.getElementById("date-input-picker"));
+            picker.subscribe('hide.td', (e) => {
+                const selectedDate = formatDateForMySQL(e.date);
+                @this.set('date', selectedDate);
+                console.log('change event: ', selectedDate);
+            })
+
+        });
+
+        function formatDateForMySQL(dateString) {
+            // Parse the input string into a JavaScript Date object
+            const date = new Date(dateString);
+
+            // Extract components
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+            const day = String(date.getDate()).padStart(2, '0');
+            const
+                hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2,
+                '0');
+
+            // Format the date string
+            const formattedDate = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+
+            return formattedDate;
+
+        }
+    </script>
+@endscript
