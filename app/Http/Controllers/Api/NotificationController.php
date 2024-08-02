@@ -25,7 +25,9 @@ class NotificationController extends Controller
           'token' => [
             'bail', 'required', 'string', 'regex:/^ExponentPushToken\[([\w]{22})]$/',
             function (string $attribute, mixed $value, Closure $fail) use ($request) {
-              if ($hasExistingRecord = ExpoPushToken::where('user_id', object_get($request->user(), 'id'))->exists()) {
+              if ($hasExistingRecord = ExpoPushToken::where('user_id', object_get($request->user(), 'id'))
+                ->where('token', $value)->exists()
+              ) {
                 $fail('The expo push token is already being used by this user.');
               }
             }
