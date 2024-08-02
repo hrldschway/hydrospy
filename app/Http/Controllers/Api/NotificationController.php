@@ -23,7 +23,7 @@ class NotificationController extends Controller
         $request->all(),
         [
           'token' => [
-            'bail', 'required', 'string', 'regex:/^ExponentPushToken\[([\w]{22})]$/',
+            'bail', 'required', 'string', 'regex:/^ExponentPushToken\[([a-zA-Z0-9\S]{22})]$/',
             function (string $attribute, mixed $value, Closure $fail) use ($request) {
               if ($hasExistingRecord = ExpoPushToken::where('user_id', object_get($request->user(), 'id'))
                 ->where('token', $value)->exists()
