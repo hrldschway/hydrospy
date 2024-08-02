@@ -6,15 +6,13 @@
             </h3>
         </div>
         <div class="card-toolbar">
-            {{-- <button wire:click="$emit('openModal', 'item.sizes.form', {&quot;itemId&quot;:7239})"
-                      class="btn btn-sm btn-primary">
-                      Attach Size
-                  </button>
-
-                  <a wire:click="$emit('openModal', 'item.forms.update', {&quot;itemId&quot;:7239})"
-                      class="btn btn-sm btn-primary font-weight-bolder ml-2 cursor-pointer">
-                      <i class="icon-md la la-pencil" text-success="" mr-5=""></i>
-                  </a> --}}
+            <button wire:click="sendNotification" class="btn btn-sm btn-primary" data-bs-toggle="tooltip"
+                data-bs-placement="top" title="Send Notification" @if ($notification->is_sent) disabled @endif>
+                <i class="ki-duotone ki-send">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+            </button>
         </div>
     </div>
 

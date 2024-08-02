@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Nottification Details
+        Notification Details
     @endsection
 
     @section('breadcrumbs')
