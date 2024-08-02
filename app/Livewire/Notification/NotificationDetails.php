@@ -54,7 +54,7 @@ class NotificationDetails extends Component
         )->pluck('token');
 
       if ($expoTokens->isNotEmpty()) {
-        $response = (new Expo)->send($messages)->to($expoTokens->toArray());
+        $response = (new Expo)->send($messages)->to($expoTokens->toArray())->push();
         if ($response->getStatusCode() === 200) {
           $notification->is_sent = true;
           $notification->save();
