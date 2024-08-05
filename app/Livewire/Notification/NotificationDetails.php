@@ -4,6 +4,7 @@ namespace App\Livewire\Notification;
 
 use App\Models\ExpoPushToken;
 use App\Models\Notification;
+use Carbon\Carbon;
 use Exception;
 use ExpoSDK\Expo;
 use ExpoSDK\ExpoMessage;
@@ -57,6 +58,7 @@ class NotificationDetails extends Component
         $response = (new Expo)->send($messages)->to($expoTokens->toArray())->push();
         if ($response->getStatusCode() === 200) {
           $notification->is_sent = true;
+          $notification->schedule_at = Carbon::now();
           $notification->save();
 
           $this->alert('success', 'Notification Sent', [
@@ -69,6 +71,7 @@ class NotificationDetails extends Component
         return;
       } else {
         $notification->is_sent = true;
+        $notification->schedule_at = Carbon::now();
         $notification->save();
 
         $this->alert('warning', 'No Notification Sent', [
