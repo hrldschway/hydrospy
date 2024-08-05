@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\NotificationCollection;
 use App\Http\Resources\NotificationResource;
 use App\Models\ExpoPushToken;
 use App\Models\Notification;
@@ -90,10 +91,10 @@ class NotificationController extends Controller
 
   public function index(Request $request)
   {
-    $notifications = Notification::limit(5)->get();
+    $notifications = Notification::paginate();
 
     return response()->json([
-      'data' => NotificationResource::collection($notifications)
+      'results' => new NotificationCollection($notifications)
     ]);
   }
 }
