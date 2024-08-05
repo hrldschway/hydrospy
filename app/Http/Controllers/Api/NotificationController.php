@@ -93,8 +93,6 @@ class NotificationController extends Controller
   {
     $notifications = Notification::paginate();
 
-    return response()->json([
-      'results' => new NotificationCollection($notifications)
-    ]);
+    return response()->json(new NotificationCollection($notifications));
   }
 }
