@@ -91,7 +91,13 @@ class NotificationController extends Controller
 
   public function index(Request $request)
   {
-    $notifications = Notification::paginate();
+    $notifications = Notification::select('notifications.*')
+      ->join('notification_user', 'notifications.id', 'notification_user.notification_id')
+      ->join('users', 'users.id', 'notification_user.user_id')
+      ->where('users.id', object_get($request->user(), 'id'))
+      ->where('notifications.is_sent', true);
+
+    $notifications = $notifications->paginate();
 
     return response()->json(new NotificationCollection($notifications));
   }
