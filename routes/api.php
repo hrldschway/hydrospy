@@ -6,6 +6,7 @@ use App\Actions\SampleUserApi;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\SensorController;
+use App\Http\Controllers\Api\TextMessageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -53,6 +54,9 @@ Route::prefix('v1')->group(function () {
     });
   });
 
+  Route::name('text-messages.')->group(function () {
+    Route::post('text-messages/sync-messages', [TextMessageController::class, 'syncMessages']);
+  });
 
   Route::get('/users', function (Request $request) {
     return app(SampleUserApi::class)->datatableList($request);
