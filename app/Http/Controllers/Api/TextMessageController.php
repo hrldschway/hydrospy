@@ -16,15 +16,21 @@ class TextMessageController extends Controller
     try {
       DB::beginTransaction();
       $validator = Validator::make($request->all(), [
-        'messages' => ['bail', 'required', 'json']
+        'messages' => ['bail', 'required', 'array'],
+        'messages.*.message' => ['bail', 'required'],
+        'messages.*.sender' => ['bail', 'required'],
+        'messages.*.is_synced' => ['bail', 'required', 'boolean']
       ]);
 
-      $unsyncedMessages = json_decode(Arr::get($validator->validated(), 'messages'));
-      foreach ($unsyncedMessages as $unsyncedMessage) {
+      if ($validator->fails()) {
+        return response()->json($validator->errors(), 422);
+      }
+
+      foreach ($unsyncedMessages = $request->messages as $unsyncedMessage) {
         $textMessage = new TextMessage([
-          'message' => object_get($unsyncedMessage, 'message'),
-          'sender' => object_get($unsyncedMessage, 'sender'),
-          'is_synced' => object_get($unsyncedMessage, 'is_synced')
+          'message' => Arr::get($unsyncedMessage, 'message'),
+          'sender' => Arr::get($unsyncedMessage, 'sender'),
+          'is_synced' => Arr::get($unsyncedMessage, 'is_synced')
         ]);
         $textMessage->save();
       }
