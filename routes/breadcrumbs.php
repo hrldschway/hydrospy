@@ -1,18 +1,15 @@
 <?php
 
-use App\Models\Sensor;
 use App\Models\User;
 use Diglactic\Breadcrumbs\Breadcrumbs;
 use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
+use Illuminate\Support\Facades\File;
 use Spatie\Permission\Models\Role;
 
 // Home
 Breadcrumbs::for('home', function (BreadcrumbTrail $trail) {
   $trail->push('Home', route('dashboard'));
 });
-
-include 'breadcrumbs/SensorBreadcrumb.php';
-include 'breadcrumbs/NotificationBreadcrumb.php';
 
 // Home > User Management
 Breadcrumbs::for('user-management.index', function (BreadcrumbTrail $trail) {
@@ -49,3 +46,9 @@ Breadcrumbs::for('user-management.permissions.index', function (BreadcrumbTrail 
   $trail->parent('user-management.index');
   $trail->push('Permissions', route('user-management.permissions.index'));
 });
+
+// Get all files in the folder
+$routeFiles = collect(File::files(base_path('routes/breadcrumbs')))
+  ->each(function (SplFileInfo $routeFile) {
+    include $routeFile;
+  });
