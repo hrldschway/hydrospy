@@ -5,7 +5,9 @@ use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SensorController;
+use App\Http\Controllers\TextMessageController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,11 +27,27 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
   Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+  Route::name('notifications.')->group(function () {
+    Route::get('notifications', [NotificationController::class, 'index'])->name('index');
+    Route::get('notifications/{notification}', [NotificationController::class, 'show'])->name('show');
+  });
+
   Route::name('sensors.')->group(function () {
     Route::get('sensors', [SensorController::class, 'index'])->name('index');
 
+    Route::get('sensors/select', [SensorController::class, 'select'])->name('select');
     Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
   });
+
+  Route::name('text-messages.')->group(function () {
+    Route::get('text-messages', [TextMessageController::class, 'index'])->name('index');
+    Route::get('text-messages/{textMessage}', [TextMessageController::class, 'show'])->name('show');
+  });
+
+  Route::name('users.')->group(function () {
+    Route::get('users/select', [UserManagementController::class, 'select'])->name('select');
+  });
+  Route::resource('users', UserManagementController::class);
 
   Route::name('user-management.')->group(function () {
     Route::resource('/user-management/users', UserManagementController::class);

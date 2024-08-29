@@ -6,6 +6,7 @@ use App\Actions\SampleUserApi;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\SensorController;
+use App\Http\Controllers\Api\TextMessageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -41,7 +42,6 @@ Route::prefix('v1')->group(function () {
     Route::get('/sensors-test/{sensor}', [SensorController::class, 'show'])->name('show');
 
   Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/send-notification', [NotificationController::class, 'sendPushNotification'])->name('sendPushNotification');
 
     Route::name('sensors.')->group(function () {
       Route::get('sensors/search/{code}', [SensorController::class, 'searchByCode'])->name('searchByCode');
@@ -49,10 +49,16 @@ Route::prefix('v1')->group(function () {
     });
 
     Route::name('notifications.')->group(function () {
+      Route::get('notifications', [NotificationController::class, 'index'])->name('index');
+      Route::get('notifications/{notification}/send', [NotificationController::class, 'sendPushNotification'])->name('sendPushNotification');
+
       Route::post('notifications/store-expo-push-token', [NotificationController::class, 'storeExpoPushToken'])->name('storeExpoPushToken');
     });
   });
 
+  Route::name('text-messages.')->group(function () {
+    Route::post('text-messages/sync-messages', [TextMessageController::class, 'syncMessages']);
+  });
 
   Route::get('/users', function (Request $request) {
     return app(SampleUserApi::class)->datatableList($request);

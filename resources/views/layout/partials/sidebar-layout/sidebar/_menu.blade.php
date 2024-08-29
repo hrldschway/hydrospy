@@ -18,6 +18,7 @@
                     <span class="menu-heading fw-bold text-uppercase fs-7">Main Application</span>
                 </div>
             </div>
+
             <div class="menu-item">
                 <a class="menu-link {{ request()->routeIs('sensors.*') ? 'active' : '' }}"
                     href="{{ route('sensors.index') }}">
@@ -27,7 +28,27 @@
                     <span class="menu-title">Sensors</span>
                 </a>
             </div>
-            
+
+            <div class="menu-item">
+                <a class="menu-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}"
+                    href="{{ route('notifications.index') }}">
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                    </span>
+                    <span class="menu-title">Notifications</span>
+                </a>
+            </div>
+
+            <div class="menu-item">
+                <a class="menu-link {{ request()->routeIs('text-messages.*') ? 'active' : '' }}"
+                    href="{{ route('text-messages.index') }}">
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                    </span>
+                    <span class="menu-title">Text Messages</span>
+                </a>
+            </div>
+
             <div class="menu-item pt-5">
                 <div class="menu-content">
                     <span class="menu-heading fw-bold text-uppercase fs-7">Settings</span>
@@ -50,7 +71,7 @@
                             <span class="menu-title">Users</span>
                         </a>
                     </div>
-                    
+
                     <div class="menu-item">
                         <a class="menu-link {{ request()->routeIs('user-management.roles.*') ? 'active' : '' }}"
                             href="{{ route('user-management.roles.index') }}">
@@ -60,7 +81,7 @@
                             <span class="menu-title">Roles</span>
                         </a>
                     </div>
-                    
+
                     <div class="menu-item">
                         <a class="menu-link {{ request()->routeIs('user-management.permissions.*') ? 'active' : '' }}"
                             href="{{ route('user-management.permissions.index') }}">
@@ -72,7 +93,7 @@
                     </div>
                 </div>
             </div>
-            
+
         </div>
     </div>
 </div>
