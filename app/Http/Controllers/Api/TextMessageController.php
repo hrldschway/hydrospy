@@ -18,8 +18,7 @@ class TextMessageController extends Controller
       $validator = Validator::make($request->all(), [
         'messages' => ['bail', 'required', 'array'],
         'messages.*.message' => ['bail', 'required'],
-        'messages.*.sender' => ['bail', 'required'],
-        'messages.*.is_synced' => ['bail', 'required', 'boolean']
+        'messages.*.sender' => ['bail', 'required']
       ]);
 
       if ($validator->fails()) {
@@ -30,7 +29,7 @@ class TextMessageController extends Controller
         $textMessage = new TextMessage([
           'message' => Arr::get($unsyncedMessage, 'message'),
           'sender' => Arr::get($unsyncedMessage, 'sender'),
-          'is_synced' => Arr::get($unsyncedMessage, 'is_synced')
+          'is_synced' => Arr::get($unsyncedMessage, 'is_synced', false)
         ]);
         $textMessage->save();
       }
