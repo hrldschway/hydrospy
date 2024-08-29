@@ -38,12 +38,13 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 
 Route::prefix('v1')->group(function () {
+    Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
   Route::middleware('auth:sanctum')->group(function () {
     Route::get('/send-notification', [NotificationController::class, 'sendPushNotification'])->name('sendPushNotification');
 
     Route::name('sensors.')->group(function () {
       Route::get('sensors/search/{code}', [SensorController::class, 'searchByCode'])->name('searchByCode');
-      Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
+    //   Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
     });
 
     Route::name('notifications.')->group(function () {
