@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdvisoryController;
 use App\Http\Controllers\Apps\PermissionManagementController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
@@ -42,6 +43,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::name('text-messages.')->group(function () {
     Route::get('text-messages', [TextMessageController::class, 'index'])->name('index');
     Route::get('text-messages/{textMessage}', [TextMessageController::class, 'show'])->name('show');
+  });
+
+  Route::name('advisories.')->group(function () {
+    Route::get('advisories', [AdvisoryController::class, 'index'])->name('index');
+    Route::get('advisories/{advisory}', [AdvisoryController::class, 'show'])->name('show');
   });
 
   Route::name('users.')->group(function () {
