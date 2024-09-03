@@ -65,7 +65,7 @@ class DataTable extends DataTableComponent
         Column::make('ID', 'id')->hideIf(true),
         Column::make('Title', 'title')->searchable()->sortable(),
         Column::make('Details', 'details'),
-        DateColumn::make('Date Published', 'date_published')->outputFormat('F j, Y'),
+        DateColumn::make('Date Published', 'date_published')->outputFormat('F j, Y')->sortable(),
         Column::make('Action')
           ->label(function ($row, Column $column) {
             return view('livewire.advisory.data-table', ['advisory' => $row])->render();

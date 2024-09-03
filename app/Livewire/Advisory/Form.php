@@ -48,6 +48,8 @@ class Form extends ModalComponent
             'text' => $statusMessage,
             ]
         );
+
+        return redirect()->route('advisories.show', $advisory->id);
     }
 
     public function mount($advisoryId = null)
