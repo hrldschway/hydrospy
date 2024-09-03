@@ -3,6 +3,7 @@
 namespace App\Livewire\Advisory;
 
 use App\Models\Advisory;
+use App\Models\File;
 use Illuminate\Support\Arr;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
@@ -88,20 +89,22 @@ class AdvisoryDetails extends Component
     public function checkVisibility($data)
     {
       if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
-        $advisory->is_visible = true;
-        $advisory->save();
-  
-        $this->dispatch('refresh');
-        return $this->alert('success', 'Advisory visibility has been turned on.', [
-          'position' => 'center',
-          'timer' => 3000,
-          'toast' => false,
-        ]);
-      }
+            $advisory->is_visible = true;
+            $advisory->save();
+    
+            $this->dispatch('refresh');
+            return $this->alert('success', 'Advisory visibility has been turned on.', [
+                'position' => 'center',
+                'timer' => 3000,
+                'toast' => false,
+            ]);
+        }
     }
 
     public function render()
     {
-        return view('livewire.advisory.advisory-details');
+        $files = File::where('file_id', $this->advisory->id)->where('file_type', Advisory::class)->get();
+
+        return view('livewire.advisory.advisory-details', compact('files'));
     }
 }
