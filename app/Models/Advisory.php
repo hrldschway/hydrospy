@@ -17,7 +17,7 @@ class Advisory extends Model
         'is_visible'
     ];
 
-    public function scropeSearchAdvisories($query, $search = '')
+    public function scopeSearchAdvisories($query, $search = '')
     {
         return $query->where('title', 'LIKE', '%' . $search . '%');
     }
@@ -29,6 +29,6 @@ class Advisory extends Model
 
     public function files()
     {
-        return $this->morphMany(File::class, 'files');
+        return $this->morphMany(File::class, 'file');
     }
 }
