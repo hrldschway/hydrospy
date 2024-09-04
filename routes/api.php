@@ -42,6 +42,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::prefix('v1')->group(function () {
     Route::get('/sensors-test/{sensor}', [SensorController::class, 'show'])->name('show');
 
+    Route::name('advisories.')->group(function () {
+      Route::get('advisories', [AdvisoryController::class, 'index'])->name('index');
+    });
+
   Route::middleware('auth:sanctum')->group(function () {
 
     Route::name('sensors.')->group(function () {
@@ -54,10 +58,6 @@ Route::prefix('v1')->group(function () {
       Route::get('notifications/{notification}/send', [NotificationController::class, 'sendPushNotification'])->name('sendPushNotification');
 
       Route::post('notifications/store-expo-push-token', [NotificationController::class, 'storeExpoPushToken'])->name('storeExpoPushToken');
-    });
-
-    Route::name('advisories.')->group(function () {
-      Route::get('advisories', [AdvisoryController::class, 'index'])->name('index');
     });
   });
 
