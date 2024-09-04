@@ -6,8 +6,10 @@ use App\Actions\SampleUserApi;
 use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\PinnedSensorController;
 use App\Http\Controllers\Api\SensorController;
 use App\Http\Controllers\Api\TextMessageController;
+use App\Models\PinnedSensor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -58,6 +60,14 @@ Route::prefix('v1')->group(function () {
       Route::get('notifications/{notification}/send', [NotificationController::class, 'sendPushNotification'])->name('sendPushNotification');
 
       Route::post('notifications/store-expo-push-token', [NotificationController::class, 'storeExpoPushToken'])->name('storeExpoPushToken');
+    });
+
+    Route::name('pinned-sensors.')->group(function () {
+      Route::get('pinned-sensors', [PinnedSensorController::class, 'index'])->name('index');
+
+      Route::post('pinned-sensors/pin', [PinnedSensorController::class, 'pinSensor']);
+
+      Route::delete('pinned-sensors/{pinnedSensor}/unpin', [PinnedSensorController::class, 'unpinSensor'])->name('unpinSensor');
     });
   });
 
