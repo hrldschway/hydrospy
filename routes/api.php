@@ -46,6 +46,7 @@ Route::prefix('v1')->group(function () {
 
     Route::name('advisories.')->group(function () {
       Route::get('advisories', [AdvisoryController::class, 'index'])->name('index');
+      Route::get('advisories/{advisory}', [AdvisoryController::class, 'show'])->name('show');
     });
 
   Route::middleware('auth:sanctum')->group(function () {
