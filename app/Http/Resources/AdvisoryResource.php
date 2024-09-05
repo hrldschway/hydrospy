@@ -17,9 +17,9 @@ class AdvisoryResource extends JsonResource
         return [
             'user_id' => $this->user_id,
             'title' => $this->title,
-            'details' => $this->details,
+            'details' => $this->when($request->route()->getName() === 'advisories.show', $this->details),
             'date_published' => $this->date_published,
             'files' => $this->files()->select('url')->get()
-          ];
+        ];
     }
 }
