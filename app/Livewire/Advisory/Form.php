@@ -19,7 +19,7 @@ class Form extends ModalComponent
         return [
             'title' => ['bail', 'required'],
             'details' => ['bail', 'required'],
-            'datePublished' => ['bail', 'required', 'date']
+            'datePublished' => ['bail', 'required', 'date', 'before_or_equal:today']
         ];
     }
 
