@@ -14,10 +14,15 @@ class AdvisoryResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $details = $this->details;
+        $words = explode(" ", $details);
+        $results = array_slice($words, 0, 4);
+        $firstFourWords = implode(" ", $results);
+
         return [
             'user_id' => $this->user_id,
             'title' => $this->title,
-            'details' => $this->when($request->route()->getName() === 'advisories.show', $this->details),
+            'details' => $request->route()->getName() === 'advisories.show' ? $this->details : $firstFourWords,
             'date_published' => $this->date_published,
             'files' => $this->files()->select('url')->get()
         ];
