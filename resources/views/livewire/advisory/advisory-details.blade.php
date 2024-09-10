@@ -88,7 +88,9 @@
             <div class="row">
                 @foreach ($files as $file)
                     <div class="col-md-4 mb-6">
-                        <div class="advisory-images" style="background-image: url({{ $file->url }})"></div>
+                        <a href="{{ $file->url }}" target="_blank">
+                            <div class="advisory-images" style="background-image: url({{ $file->url }})"></div>
+                        </a>
                     </div>
                 @endforeach
             </div>
@@ -103,7 +105,8 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+            box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, 
+                        rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
         }
     </style>
 </div>
