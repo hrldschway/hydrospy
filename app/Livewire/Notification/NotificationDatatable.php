@@ -17,8 +17,8 @@ class NotificationDatatable extends DataTableComponent
   protected function getListeners()
   {
     return [
-      'deleteNotification',
-      'refreshDatatable' => '$refresh'
+      'refreshDatatable' => '$refresh',
+      'deleteNotification'
     ];
   }
 
@@ -41,6 +41,7 @@ class NotificationDatatable extends DataTableComponent
       'confirmButtonText' => 'Delete',
       'showCancelButton' => true,
       'onDismissed' => '',
+      'reverseButtons' => true,
       'data' => ['notification' => $notification->id]
     ]);
   }
