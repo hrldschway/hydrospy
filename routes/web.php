@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Apps\PermissionManagementController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
@@ -26,6 +27,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::get('/', [DashboardController::class, 'index'])->name('index');
 
   Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+  Route::name('provinces.')->group(function () {
+    Route::get('addresses/provinces', [AddressController::class, 'getProvinces'])->name('index');
+  });
+
+  Route::name('cities.')->group(function () {
+    Route::get('addresses/cities', [AddressController::class, 'getMunicipalities'])->name('index');
+  });
+
+  Route::name('barangays.')->group(function () {
+    Route::get('addresses/barangays', [AddressController::class, 'getBarangays'])->name('index');
+  });
 
   Route::name('notifications.')->group(function () {
     Route::get('notifications', [NotificationController::class, 'index'])->name('index');
