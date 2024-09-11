@@ -18,8 +18,8 @@ class DataTable extends DataTableComponent
     protected function getListeners()
     {
       return [
+        'refreshDatatable' => '$refresh',
         'deleteAdvisory',
-        'refreshDatatable' => '$refresh'
       ];
     }
   
@@ -42,6 +42,7 @@ class DataTable extends DataTableComponent
         'confirmButtonText' => 'Delete',
         'showCancelButton' => true,
         'onDismissed' => '',
+        'reverseButtons' => true,
         'data' => ['advisory' => $advisory->id]
       ]);
     }
@@ -66,7 +67,7 @@ class DataTable extends DataTableComponent
         Column::make('Title', 'title')->searchable()->sortable(),
         Column::make('Details', 'details'),
         DateColumn::make('Date Published', 'date_published')->outputFormat('F j, Y')->sortable(),
-        Column::make('Action')
+        Column::make('')
           ->label(function ($row, Column $column) {
             return view('livewire.advisory.data-table', ['advisory' => $row])->render();
           })->html()

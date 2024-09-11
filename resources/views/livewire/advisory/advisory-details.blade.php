@@ -65,7 +65,7 @@
         <div class="card-header">
             <div class="card-title">
                 <div class="card-label">
-                    Upload Image
+                    Images
                 </div>
             </div>
             <div class="card-toolbar">
