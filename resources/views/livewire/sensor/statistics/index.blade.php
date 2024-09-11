@@ -9,5 +9,8 @@
         @case(App\Enums\SensorTypeEnum::STORM_SURGE_EARLY_WARNING_SYSTEM)
                 @livewire('sensor.statistics.ssews', ['sensorId' => $sensor->id])
             @break
+        @case(App\Enums\SensorTypeEnum::LANDSLIDE_EARLY_WARNING_SYSTEM)
+                @livewire('sensor.statistics.lews', ['sensorId' => $sensor->id])
+            @break
     @endswitch
 </div>

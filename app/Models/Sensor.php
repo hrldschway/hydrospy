@@ -8,8 +8,7 @@ use Yajra\Address\HasAddress;
 
 class Sensor extends Model
 {
-  use HasFactory;
-  use HasAddress;
+  use HasAddress, HasFactory;
 
   protected $fillable = [
     'code',
@@ -34,5 +33,10 @@ class Sensor extends Model
   public function notifications()
   {
     return $this->morphToMany(Notification::class, 'notificationable');
+  }
+
+  public function pinnedSensors()
+  {
+    return $this->hasMany(PinnedSensor::class);
   }
 }

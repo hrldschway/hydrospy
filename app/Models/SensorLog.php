@@ -11,7 +11,17 @@ class SensorLog extends Model
 
     protected $fillable = [
         'sensor_id',
-        'message'
+        'message',
+        'log_at',
+        'wind_direction',
+        'wind_speed',
+        'rainfall_rate',
+        'soil_moisture',
+        'temperature',
+        'humidity',
+        'pressure',
+        'lightning_count',
+        'lightning_distance'
     ];
 
     public function sensor()

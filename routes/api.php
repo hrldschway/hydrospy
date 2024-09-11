@@ -3,10 +3,13 @@
 use App\Actions\SamplePermissionApi;
 use App\Actions\SampleRoleApi;
 use App\Actions\SampleUserApi;
+use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\PinnedSensorController;
 use App\Http\Controllers\Api\SensorController;
 use App\Http\Controllers\Api\TextMessageController;
+use App\Models\PinnedSensor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -41,6 +44,11 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::prefix('v1')->group(function () {
     Route::get('/sensors-test/{sensor}', [SensorController::class, 'show'])->name('show');
 
+    Route::name('advisories.')->group(function () {
+      Route::get('advisories', [AdvisoryController::class, 'index'])->name('index');
+      Route::get('advisories/{advisory}', [AdvisoryController::class, 'show'])->name('show');
+    });
+
   Route::middleware('auth:sanctum')->group(function () {
 
     Route::name('sensors.')->group(function () {
@@ -53,6 +61,14 @@ Route::prefix('v1')->group(function () {
       Route::get('notifications/{notification}/send', [NotificationController::class, 'sendPushNotification'])->name('sendPushNotification');
 
       Route::post('notifications/store-expo-push-token', [NotificationController::class, 'storeExpoPushToken'])->name('storeExpoPushToken');
+    });
+
+    Route::name('pinned-sensors.')->group(function () {
+      Route::get('pinned-sensors', [PinnedSensorController::class, 'index'])->name('index');
+
+      Route::post('pinned-sensors/pin', [PinnedSensorController::class, 'pinSensor']);
+
+      Route::delete('pinned-sensors/{pinnedSensor}/unpin', [PinnedSensorController::class, 'unpinSensor'])->name('unpinSensor');
     });
   });
 

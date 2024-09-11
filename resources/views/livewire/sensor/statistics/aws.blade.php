@@ -15,6 +15,34 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-6 d-flex flex-column">
+            <a href="#" class="card bg-body hoverable card-xl-stretch mb-6">
+                <div class="card-body">
+                    <img src="https://ucarecdn.com/49226c68-19c7-42f3-8efd-c93a5fed5501/" class="h-30px" alt="">
+            
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                        23.7%                  
+                    </div>
+            
+                    <div class="fw-semibold text-gray-400">
+                    Humidity     
+                    </div>
+                </div>
+            </a>
+            <a href="#" class="card bg-body hoverable card-xl-stretch">
+                <div class="card-body">
+                   <img src="https://ucarecdn.com/3e295545-fbe1-4c27-807d-c5166b8a03b6/" class="h-30px" alt="">
+            
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                        11%                  
+                    </div>
+            
+                    <div class="fw-semibold text-gray-400">
+                    Soil Moisture     
+                    </div>
+                </div>
+            </a>
+        </div>
     </div>
     <div class="row mb-6">
         <div class="col-md-4">
@@ -63,7 +91,7 @@
                     </div>
             
                     <div class="fw-semibold text-gray-400">
-                    Rain Rate    
+                    Rainfall Rate    
                     </div>
                 </div>
             </a>
@@ -81,7 +109,7 @@
                     </div>
             
                     <div class="fw-semibold text-gray-400">
-                    Gust     
+                    Wind Speed     
                     </div>
                 </div>
             </a>
@@ -122,6 +150,53 @@
             
                     <div class="fw-semibold text-gray-400">
                     Wind Pressure  
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="row mb-6">
+        <div class="col-md-4">
+            <a href="#" class="card bg-body hoverable card-xl-stretch">
+                <div class="card-body">
+                    <img src="https://ucarecdn.com/5a5e3665-3719-40bb-a9d4-be95a3469910/" class="h-30px" alt="Lightning distance image.">
+            
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                        2934         
+                    </div>
+            
+                    <div class="fw-semibold text-gray-400">
+                    Pressure
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="#" class="card bg-body hoverable card-xl-stretch">
+                <div class="card-body">
+                    <img src="https://ucarecdn.com/81d0f5cb-e5c3-4522-ab26-aca4662f7026/" class="h-30px" alt="Lightning count image.">
+            
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                        12           
+                    </div>
+            
+                    <div class="fw-semibold text-gray-400">
+                    Lightning Count
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="#" class="card bg-body hoverable card-xl-stretch">
+                <div class="card-body">
+                    <img src="https://ucarecdn.com/3cd3da31-debe-4acf-b9d6-63906cb36382/" class="h-30px" alt="Lightning distance image.">
+            
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
+                        4km         
+                    </div>
+            
+                    <div class="fw-semibold text-gray-400">
+                    Lightning Distance
                     </div>
                 </div>
             </a>
