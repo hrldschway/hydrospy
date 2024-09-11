@@ -4,17 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Yajra\Address\HasAddress;
 
 class Sensor extends Model
 {
   use HasFactory;
+  use HasAddress;
 
   protected $fillable = [
     'code',
     'type',
-    'municipality',
-    'owner',
+    'end_user',
     'address',
+    'barangay_id',
+    'city_id',
+    'province_id',
     'date_installed',
     'warranty',
     'features',
