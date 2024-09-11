@@ -1,4 +1,4 @@
-<div class="card shadow-sm">
+<div id="{{ $modalId }}" class="card shadow-sm">
     <div class="card-header">
         <h3 class="card-title">
             @if ($sensorId)
@@ -19,107 +19,120 @@
     <div class="card-body">
         <form method="POST" wire:submit.prevent="save">
             <div class="row">
-                <div class="col-md-6">
-                    <div class="form-group mb-5">
-                        <label class="required fw-semibold fs-6 mb-2">
-                            Code
-                        </label>
-                        <div class="input-group">
-                            <span class="input-group-text" id="code-input">
-                                <i class="fas fa-barcode text-dark"></i>
-                            </span>
-                            <input wire:model="code" type="text" placeholder="Enter code"
-                                class="form-control @if ($errors->has('code')) is-invalid @endif" aria-label="Code"
-                                aria-describedby="code-input" />
-                        </div>
-                        @error('code')
-                            <strong class="text-danger">
-                                {{ $message }}
-                            </strong>
-                        @enderror
+                <div class="col-lg-6 form-group mb-5">
+                    <label class="required fw-semibold fs-6 mb-2">
+                        Code
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text" id="code-input">
+                            <i class="fas fa-barcode text-dark"></i>
+                        </span>
+                        <input wire:model="code" type="text" placeholder="Enter code"
+                            class="form-control @if ($errors->has('code')) is-invalid @endif" aria-label="Code"
+                            aria-describedby="code-input" />
                     </div>
-        
-                    <!--begin::Input group-->
-                    <div class="form-group mb-5">
-                        <label class="required fw-semibold fs-6 mb-2" for="type-select">
-                            Type
-                        </label>
-                        <div class="input-group">
-                            <span class="input-group-text" id="type-input">
-                                <i class="fa-solid fa-tag text-dark"></i>
-                            </span>
-                            <select wire:model.blur="type" class="form-select @if ($errors->has('type')) is-invalid @endif" aria-label="Type">
-                                <option value="{{ null }}">Select sensor type</option>
-                                @foreach ($sensorTypes as $sensorType)
-                                    <option value="{{ $sensorType }}">{{ $sensorType }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        @error('type')
-                            <strong class="text-danger">
-                                {{ $message }}
-                            </strong>
-                        @enderror
+
+                    @error('code')
+                        <strong class="text-danger">
+                            {{ $message }}
+                        </strong>
+                    @enderror
+                </div>
+
+                <div class="col-lg-6 form-group mb-5">
+                    <label class="required fw-semibold fs-6 mb-2" for="type-select">
+                        Type
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text" id="type-input">
+                            <i class="fa-solid fa-tag text-dark"></i>
+                        </span>
+                        <select wire:model.blur="type"
+                            class="form-select @if ($errors->has('type')) is-invalid @endif" aria-label="Type">
+                            <option value="{{ null }}">Select sensor type</option>
+                            @foreach ($sensorTypes as $sensorType)
+                                <option value="{{ $sensorType }}">{{ $sensorType }}</option>
+                            @endforeach
+                        </select>
                     </div>
-                    <!--end::Input group-->
-        
-                    <div class="form-group mb-5">
+                    @error('type')
+                        <strong class="text-danger">
+                            {{ $message }}
+                        </strong>
+                    @enderror
+                </div>
+
+                @livewire(
+                    'components.select.select-province',
+                    [
+                        'dropdownParent' => $modalId,
+                        'dispatchParent' => $this::class,
+                        'rootClass' => 'col-lg-6 mb-5',
+                        'validator' => ['required', 'exists:provinces,id'],
+                    ],
+                    key('select-province')
+                )
+
+                @livewire(
+                    'components.select.select-municipality',
+                    [
+                        'provinceId' => $provinceId,
+                        'dropdownParent' => $modalId,
+                        'dispatchParent' => $this::class,
+                        'rootClass' => 'col-lg-6 mb-5',
+                    ],
+                    key('select-municipality')
+                )
+
+                @livewire(
+                    'components.select.select-barangay',
+                    [
+                        'cityId' => $cityId,
+                        'dropdownParent' => $modalId,
+                        'dispatchParent' => $this::class,
+                        'rootClass' => 'col-lg-6 mb-5',
+                    ],
+                    key('select-barangay')
+                )
+
+                <div class="col-lg-6 form-group mb-5">
+                    <label class="required fw-semibold fs-6 mb-2">
+                        Address
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-location-dot text-dark"></i>
+                        </span>
+                        <textarea wire:model.blur="address" type="text" rows="4" placeholder="Enter address"
+                            class="form-control @if ($errors->has('address')) is-invalid @endif"></textarea>
+                    </div>
+                    @error('address')
+                        <strong class="text-danger">
+                            {{ $message }}
+                        </strong>
+                    @enderror
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="form-group mb-2">
                         <label class="required fw-semibold fs-6 mb-2">
-                            Owner
+                            End User
                         </label>
                         <div class="input-group">
                             <span class="input-group-text">
                                 <i class="fa-solid fa-building-columns text-dark"></i>
                             </span>
-                            <input wire:model.blur="owner" type="text" placeholder="Enter owner"
-                                class="form-control @if ($errors->has('owner')) is-invalid @endif">
+                            <input wire:model.blur="endUser" type="text" placeholder="Enter end user"
+                                class="form-control @if ($errors->has('endUser')) is-invalid @endif">
                         </div>
-                        @error('owner')
+                        @error('endUser')
                             <strong class="text-danger">
                                 {{ $message }}
                             </strong>
                         @enderror
                     </div>
-        
-                    <div class="form-group mb-5">
-                        <label class="required fw-semibold fs-6 mb-2">
-                            Municipality
-                        </label>
-                        <div class="input-group">
-                            <span class="input-group-text">
-                                <i class="fa-solid fa-map text-dark"></i>
-                            </span>
-                            <input wire:model.blur="municipality" type="text" placeholder="Enter municipality"
-                                class="form-control @if ($errors->has('municipality')) is-invalid @endif">
-                        </div>
-                        @error('municipality')
-                            <strong class="text-danger">
-                                {{ $message }}
-                            </strong>
-                        @enderror
-                    </div>
-                </div>
-    
-                <div class="col-md-6">
-                    <div class="form-group mb-5">
-                        <label class="required fw-semibold fs-6 mb-2">
-                            Address
-                        </label>
-                        <div class="input-group">
-                            <span class="input-group-text">
-                                <i class="fa-solid fa-location-dot text-dark"></i>
-                            </span>
-                            <input wire:model.blur="address" type="text" placeholder="Enter address"
-                                class="form-control @if ($errors->has('address')) is-invalid @endif">
-                        </div>
-                        @error('address')
-                            <strong class="text-danger">
-                                {{ $message }}
-                            </strong>
-                        @enderror
-                    </div>
-        
-                    <div class="form-group mb-5">
+
+                    <div class="form-group mb-2">
                         <label class="required fw-semibold fs-6 mb-2">
                             Date
                         </label>
@@ -136,60 +149,61 @@
                             </strong>
                         @enderror
                     </div>
-        
-                    <div class="form-group mb-5">
-                        <label class="required fw-semibold fs-6 mb-2">
-                            Warranty
-                        </label>
-                        <div class="input-group">
-                            <span class="input-group-text">
-                                <i class="fa-solid fa-award text-dark"></i>
-                            </span>
-                            <input wire:model.blur="warranty" type="number" placeholder="Enter warranty"
-                                class="form-control @if ($errors->has('warranty')) is-invalid @endif">
-                        </div>
-                        @error('warranty')
-                            <strong class="text-danger">
-                                {{ $message }}
-                            </strong>
-                        @enderror
-                    </div>
-        
-                    <div class="form-group mb-5">
-                        <label class="required fw-semibold fs-6 mb-2" for="type-select">
-                            Features
-                        </label>
-                        <div class="input-group">
-                            <span class="input-group-text" id="type-input">
-                                <i class="fa-solid fa-list text-dark"></i>
-                            </span>
-                            <select wire:model.blur="features" class="form-select @if ($errors->has('features')) is-invalid @endif " aria-label="Type">
-                                <option value="{{ null }}">Select features type</option>
-                                @foreach ($featuresTypes as $featuresType)
-                                    <option value="{{ $featuresType }}">{{ $featuresType }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        @error('features')
-                            <strong class="text-danger">
-                                {{ $message }}
-                            </strong>
-                        @enderror
-                    </div>
                 </div>
-    
+
+                <div class="col-lg-6 form-group mb-5">
+                    <label class="required fw-semibold fs-6 mb-2" for="type-select">
+                        Features
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text" id="type-input">
+                            <i class="fa-solid fa-list text-dark"></i>
+                        </span>
+                        <select wire:model.blur="features"
+                            class="form-select @if ($errors->has('features')) is-invalid @endif " aria-label="Type">
+                            <option value="{{ null }}">Select features type</option>
+                            @foreach ($featuresTypes as $featuresType)
+                                <option value="{{ $featuresType }}">{{ $featuresType }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @error('features')
+                        <strong class="text-danger">
+                            {{ $message }}
+                        </strong>
+                    @enderror
+                </div>
+
+                <div class="col-lg-6 form-group mb-5">
+                    <label class="required fw-semibold fs-6 mb-2">
+                        Warranty
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-award text-dark"></i>
+                        </span>
+                        <input wire:model.blur="warranty" type="number" placeholder="Enter warranty"
+                            class="form-control @if ($errors->has('warranty')) is-invalid @endif">
+                    </div>
+                    @error('warranty')
+                        <strong class="text-danger">
+                            {{ $message }}
+                        </strong>
+                    @enderror
+                </div>
+
                 <div class="form-group mb-5">
                     <label class="fw-semibold fs-6 mb-2">
                         Coordinates
                     </label>
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-lg-6 mb-2">
                             <div class="input-group">
                                 <span class="input-group-text text-dark">
                                     Latitude
                                 </span>
                                 <input wire:model.blur="latitude" type="text" placeholder="Enter latitude"
-                                    class="form-control @if ($errors->has('latitude')) is-invalid @endif">
+                                    class="form-control text-end @if ($errors->has('latitude')) is-invalid @endif">
                             </div>
                             @error('latitude')
                                 <strong class="text-danger">
@@ -197,13 +211,14 @@
                                 </strong>
                             @enderror
                         </div>
-                        <div class="col-md-6">
+
+                        <div class="col-lg-6">
                             <div class="input-group">
                                 <span class="input-group-text text-dark">
                                     Longitude
                                 </span>
                                 <input wire:model.blur="longitude" type="text" placeholder="Enter longitude"
-                                    class="form-control @if ($errors->has('longitude')) is-invalid @endif">
+                                    class="form-control text-end @if ($errors->has('longitude')) is-invalid @endif">
                             </div>
                             @error('longitude')
                                 <strong class="text-danger">
