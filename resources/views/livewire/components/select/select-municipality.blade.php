@@ -58,6 +58,11 @@
                 $('#select-municipality').on('change', function(e) {
                     @this.set('selectedMunicipality', e.target.value);
                 });
+
+                let selected = $("<option selected='selected'></option>")
+                    .val(@this.get('selectedMunicipality'))
+                    .text(@this.get('selectedMunicipalityLabel'));
+                $("#select-municipality").append(selected).trigger('change');
             }
         });
     </script>
