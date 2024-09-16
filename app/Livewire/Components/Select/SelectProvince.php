@@ -3,11 +3,12 @@
 namespace App\Livewire\Components\Select;
 
 use Livewire\Component;
+use Yajra\Address\Entities\Province;
 
 class SelectProvince extends Component
 {
   public $dropdownParent, $dispatchParent, $rootClass, $validator;
-  public $selectedProvince;
+  public $selectedProvince, $selectedProvinceLabel;
 
   public function getListeners()
   {
@@ -25,8 +26,10 @@ class SelectProvince extends Component
   {
     $this->dropdownParent = $dropdownParent;
     $this->dispatchParent = $dispatchParent;
-    $this->selectedProvince = $selectedProvince;
     $this->rootClass = $rootClass;
+    $this->selectedProvince = $selectedProvince;
+    $this->selectedProvinceLabel = Province::select('name')
+      ->where('id', $selectedProvince)->pluck('name')->first();
   }
 
   public function render()
