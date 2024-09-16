@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Livewire\Sensor;
+
+use App\Models\Sensor;
+use Illuminate\Support\Arr;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
+use Rappasoft\LaravelLivewireTables\DataTableComponent;
+use Rappasoft\LaravelLivewireTables\Views\Column;
+
+class SensorDatatable extends DataTableComponent
+{
+  use LivewireAlert;
+
+  protected $model = Sensor::class;
+
+  protected $queryString = [
+    'table-search' => ['except' => ''],
+    'page' => ['except' => 1],
+  ];
+
+  protected function getListeners()
+  {
+    return [
+      'refreshDatatable' => '$refresh',
+      'deleteSensor'
+    ];
+  }
+
+  public function configure(): void
+  {
+    $this->setPrimaryKey('id');
+    $this->setSearchDebounce(1000);
+    $this->setEmptyMessage('No Sensors Found');
+    $this->setTdAttributes(function (Column $column, $row, $columnIndex, $rowIndex) {
+      if ($column->isHtml() && $columnIndex === 4) {
+        return [
+          'default' => true,
+          'class' => 'd-flex d-inline-block justify-content-end',
+        ];
+      }
+      return ['default' => true];
+    });
+  }
+
+  public function confirmDelete(Sensor $sensor)
+  {
+    $this->alert('warning', 'Delete Sensor', [
+      'position' => 'center',
+      'timer' => '',
+      'toast' => false,
+      'text' => 'This sensor will be removed from your list.',
+      'showConfirmButton' => true,
+      'onConfirmed' => 'deleteSensor',
+      'confirmButtonText' => 'Delete',
+      'showCancelButton' => true,
+      'onDismissed' => '',
+      'reverseButtons' => true,
+      'data' => ['sensor' => $sensor->id]
+    ]);
+  }
+
+  public function deleteSensor($data)
+  {
+    if ($sensor = Sensor::find(Arr::get($data, 'sensor'))) {
+      $sensor->delete();
+
+      return $this->alert('success', 'Sensor Deleted', [
+        'position' => 'center',
+        'timer' => 3000,
+        'toast' => false,
+      ]);
+    }
+  }
+
+  public function columns(): array
+  {
+    return [
+      Column::make('ID', 'id')->hideIf(true),
+      Column::make('Code', 'code')->searchable()->sortable(),
+      Column::make('Type', 'type'),
+      Column::make('Municipality', 'city.name'),
+      Column::make('Action')
+        ->label(function ($row, Column $column) {
+          return view('livewire.sensor.sensor-datatable', ['sensor' => $row])->render();
+        })->html()
+    ];
+  }
+}
