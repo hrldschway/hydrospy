@@ -59,6 +59,11 @@
                 $('#select-barangay').on('change', function(e) {
                     @this.set('selectedBarangay', e.target.value);
                 });
+
+                let selected = $("<option selected='selected'></option>")
+                    .val(@this.get('selectedBarangay'))
+                    .text(@this.get('selectedBarangayLabel'));
+                $("#select-barangay").append(selected).trigger('change');
             }
         });
     </script>
