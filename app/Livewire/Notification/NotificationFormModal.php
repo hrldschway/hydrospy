@@ -37,7 +37,7 @@ class NotificationFormModal extends ModalComponent
 
     $notification->data = json_encode([
       'id' => $notification->id,
-      'url' => 'notifications/1'
+      'url' => 'notifications/' . $notification->id
     ]);
     $notification->save();
 
