@@ -52,6 +52,11 @@
                 $('#select-province').on('change', function(e) {
                     @this.set('selectedProvince', e.target.value);
                 });
+
+                let selected = $("<option selected='selected'></option>")
+                    .val(@this.get('selectedProvince'))
+                    .text(@this.get('selectedProvinceLabel'));
+                $("#select-province").append(selected).trigger('change');
             }
         });
     </script>
