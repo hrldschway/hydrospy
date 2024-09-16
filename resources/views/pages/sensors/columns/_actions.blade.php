@@ -1,1 +1,0 @@
-@livewire('sensor.columns.actions', ['sensorId' => $sensor->id])
