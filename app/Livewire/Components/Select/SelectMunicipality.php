@@ -4,11 +4,12 @@ namespace App\Livewire\Components\Select;
 
 use Illuminate\Support\Arr;
 use Livewire\Component;
+use Yajra\Address\Entities\City;
 
 class SelectMunicipality extends Component
 {
   public $dropdownParent, $dispatchParent, $rootClass, $validator, $provinceId;
-  public $selectedMunicipality;
+  public $selectedMunicipality, $selectedMunicipalityLabel;
 
   public function getListeners()
   {
@@ -36,12 +37,15 @@ class SelectMunicipality extends Component
     $this->dispatch('selectedCityChanged', ['selectedCity' => $value])->to($this->dispatchParent);
   }
 
-  public function mount($dropdownParent, $dispatchParent, $rootClass, $provinceId = null)
+  public function mount($dropdownParent, $dispatchParent, $rootClass, $provinceId = null, $selectedMunicipality = null)
   {
     $this->dropdownParent = $dropdownParent;
     $this->dispatchParent = $dispatchParent;
     $this->rootClass = $rootClass;
     $this->provinceId = $provinceId;
+    $this->selectedMunicipality = $selectedMunicipality;
+    $this->selectedMunicipalityLabel = City::select('name')
+      ->where('id', $selectedMunicipality)->pluck('name')->first();
   }
 
   public function render()
