@@ -12,7 +12,7 @@ class AddressController extends Controller
 {
   public function getProvinces(Request $request)
   {
-    $provinces = Province::select('province_id as id', 'name as text');
+    $provinces = Province::select('id', 'name as text');
     if ($request->search) {
       $provinces = $provinces->where('name', 'LIKE', '%' . $request->search . '%');
     }
@@ -25,8 +25,9 @@ class AddressController extends Controller
 
   public function getMunicipalities(Request $request)
   {
-    $provinceId =  $request->province ? Str::padLeft($request->province, 4, '0') : null;
-    $municipalities = City::select('city_id as id', 'name as text');
+    $provinceId = Province::selectRaw("LPAD(province_id, 4, '0') as province_id")
+      ->where('id', $request->province)->pluck('province_id')->first();
+    $municipalities = City::select('id', 'name as text');
     if ($request->search) {
       $municipalities = $municipalities->where('name', 'LIKE', '%' . $request->search . '%');
     }
@@ -45,7 +46,8 @@ class AddressController extends Controller
 
   public function getBarangays(Request $request)
   {
-    $cityId = $request->city ? Str::padLeft($request->city, 6, '0') : null;
+    $cityId = City::selectRaw('LPAD(city_id, 6, 0) AS city_id')
+      ->where('id', $request->city)->pluck('city_id')->first();
     $barangays = Barangay::select('id', 'name as text');
     if ($request->search) {
       $barangays = $barangays->where('name', 'LIKE', '%' . $request->search . '%');
