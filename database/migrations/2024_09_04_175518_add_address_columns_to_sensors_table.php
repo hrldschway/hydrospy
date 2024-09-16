@@ -12,18 +12,11 @@ return new class extends Migration
   public function up(): void
   {
     Schema::table('sensors', function (Blueprint $table) {
-      $table->dropColumn('municipality');
+      $table->dropColumn('municipality', 'address');
       $table->renameColumn('owner', 'end_user');
-      $table->foreignId('barangay_id')->nullable()->after('address');
-      $table->foreignId('city_id')->nullable()->after('barangay_id');
-      $table->foreignId('province_id')->nullable()->after('city_id');
-
-      $table->foreign('barangay_id')->references('id')
-        ->on('barangays')->onDelete('cascade');
-      $table->foreign('city_id')->references('id')
-        ->on('cities')->onDelete('cascade');
-      $table->foreign('province_id')->references('id')
-        ->on('provinces')->onDelete('cascade');
+      $table->after('type', function (Blueprint $table) {
+        $table->address();
+      });
     });
   }
 
@@ -33,14 +26,10 @@ return new class extends Migration
   public function down(): void
   {
     Schema::table('sensors', function (Blueprint $table) {
-      $table->string('municipality')->after('type');
+      $table->dropAddress();
+      $table->string('address')->after('type');
+      $table->string('municipality')->after('address');
       $table->renameColumn('end_user', 'owner');
-      $table->dropForeign(['barangay_id']);
-      $table->dropForeign(['city_id']);
-      $table->dropForeign(['province_id']);
-      $table->dropColumn('barangay_id');
-      $table->dropColumn('city_id');
-      $table->dropColumn('province_id');
     });
   }
 };
