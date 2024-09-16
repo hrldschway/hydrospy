@@ -65,6 +65,7 @@
                 @livewire(
                     'components.select.select-province',
                     [
+                        'selectedProvince' => $provinceId,
                         'dropdownParent' => $modalId,
                         'dispatchParent' => $this::class,
                         'rootClass' => 'col-lg-6 mb-5',
@@ -77,6 +78,7 @@
                     'components.select.select-municipality',
                     [
                         'provinceId' => $provinceId,
+                        'selectedMunicipality' => $cityId,
                         'dropdownParent' => $modalId,
                         'dispatchParent' => $this::class,
                         'rootClass' => 'col-lg-6 mb-5',
@@ -88,6 +90,7 @@
                     'components.select.select-barangay',
                     [
                         'cityId' => $cityId,
+                        'selectedBarangay' => $barangayId,
                         'dropdownParent' => $modalId,
                         'dispatchParent' => $this::class,
                         'rootClass' => 'col-lg-6 mb-5',
@@ -97,16 +100,16 @@
 
                 <div class="col-lg-6 form-group mb-5">
                     <label class="required fw-semibold fs-6 mb-2">
-                        Address
+                        Street
                     </label>
                     <div class="input-group">
                         <span class="input-group-text">
                             <i class="fa-solid fa-location-dot text-dark"></i>
                         </span>
-                        <textarea wire:model.blur="address" type="text" rows="4" placeholder="Enter address"
-                            class="form-control @if ($errors->has('address')) is-invalid @endif"></textarea>
+                        <textarea wire:model.blur="street" type="text" rows="4" placeholder="Enter street"
+                            class="form-control @if ($errors->has('street')) is-invalid @endif"></textarea>
                     </div>
-                    @error('address')
+                    @error('street')
                         <strong class="text-danger">
                             {{ $message }}
                         </strong>
