@@ -13,8 +13,6 @@ use Illuminate\Validation\Rule;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\WithPagination;
 use LivewireUI\Modal\ModalComponent;
-use Yajra\Address\Entities\City;
-use Yajra\Address\Entities\Province;
 
 class SensorFormModal extends ModalComponent
 {
@@ -22,16 +20,16 @@ class SensorFormModal extends ModalComponent
 
   public $sensorId, $modalId = 'sensor-form-modal';
   public $code, $type, $provinceId, $cityId, $barangayId, $endUser,
-    $address, $dateInstalled, $warranty, $features, $latitude, $longitude;
+    $street, $dateInstalled, $warranty, $features, $latitude, $longitude;
 
   protected function rules()
   {
     return [
       'code' => ['bail', 'required', Rule::unique('sensors', 'code')
-        ->ignore($this->sensor->id ?? null)],
+        ->ignore($this->sensorId ?? null)],
       'type' => ['bail', 'required'],
       'endUser' => ['bail', 'required'],
-      'address' => ['bail', 'required'],
+      'street' => ['bail', 'required'],
       'dateInstalled' => ['bail', 'required', 'date'],
       'warranty' => ['bail', 'required', 'numeric', 'gt:0'],
       'features' => ['bail', 'required'],
@@ -48,6 +46,11 @@ class SensorFormModal extends ModalComponent
       'selectedCityChanged' => 'getSelectedCity',
       'selectedBarangayChanged' => 'getSelectedBarangay'
     ];
+  }
+
+  public static function modalMaxWidth(): string
+  {
+    return '4xl';
   }
 
   public function getSelectedProvince($value)
@@ -67,11 +70,6 @@ class SensorFormModal extends ModalComponent
   public function getSelectedBarangay($value)
   {
     $this->barangayId = Arr::get($value, 'selectedBarangay');
-  }
-
-  public function mount($sensorId = null)
-  {
-    $this->sensorId = $sensorId;
   }
 
   public function updatedLatitude($value)
@@ -100,10 +98,10 @@ class SensorFormModal extends ModalComponent
       'code' => $validated['code'],
       'type' => $validated['type'],
       'end_user' => $validated['endUser'],
-      'province_id' => Province::select('id')->where('province_id', $this->provinceId)->pluck('id')->first(),
-      'city_id' => City::select('id')->where('city_id', $this->cityId)->pluck('id')->first(),
+      'province_id' => $this->provinceId,
+      'city_id' => $this->cityId,
       'barangay_id' => (int) $this->barangayId,
-      'address' => $validated['address'],
+      'street' => $validated['street'],
       'date_installed' => Carbon::parse($validated['dateInstalled'])->format('Y-m-d'),
       'warranty' => $validated['warranty'],
       'features' => $validated['features'],
@@ -111,7 +109,7 @@ class SensorFormModal extends ModalComponent
       'longitude' => $validated['longitude'],
     ]);
 
-    $this->dispatch('sensor-saved');
+    $this->dispatch('refreshDatatable')->to(SensorDatatable::class);
     $this->closeModal();
     $this->alert('success', '', [
       'position' => 'center',
@@ -121,9 +119,23 @@ class SensorFormModal extends ModalComponent
     ]);
   }
 
-  public static function modalMaxWidth(): string
+  public function mount($sensorId = null)
   {
-    return '4xl';
+    $this->sensorId = $sensorId;
+    if ($sensor = Sensor::find($this->sensorId)) {
+      $this->code = $sensor->code;
+      $this->type = $sensor->type;
+      $this->provinceId = $sensor->province_id;
+      $this->cityId = $sensor->city_id;
+      $this->barangayId = $sensor->barangay_id;
+      $this->endUser = $sensor->end_user;
+      $this->street = $sensor->street;
+      $this->dateInstalled = $sensor->date_installed;
+      $this->warranty = $sensor->warranty;
+      $this->features = $sensor->features;
+      $this->latitude = $sensor->latitude;
+      $this->longitude = $sensor->longitude;
+    }
   }
 
   public function render()
