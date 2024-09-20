@@ -7,7 +7,7 @@
                 </h3>
             </div>
         </div>
-    
+
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-rounded table-flush">
@@ -25,7 +25,7 @@
                                 Details
                             </td>
                             <td>
-                                {{ $advisory->details }}
+                                {!! nl2br($advisory->details) !!}
                             </td>
                         </tr>
                         <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
@@ -42,13 +42,15 @@
                             </td>
                             <td>
                                 @if ($advisory->is_visible)
-                                    <i wire:click="uncheck({{ $advisory->id }})" data-title="Turn off visibility" data-toggle="tooltip"
+                                    <i wire:click="uncheck({{ $advisory->id }})" data-title="Turn off visibility"
+                                        data-toggle="tooltip"
                                         class="ki-duotone ki-check-square cursor-pointer fs-2x text-success">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                 @else
-                                    <i wire:click="check({{ $advisory->id }})" data-title="Turn on visibility" data-toggle="tooltip" 
+                                    <i wire:click="check({{ $advisory->id }})" data-title="Turn on visibility"
+                                        data-toggle="tooltip"
                                         class="ki-duotone ki-cross-square cursor-pointer fs-2x text-danger">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -69,9 +71,9 @@
                 </div>
             </div>
             <div class="card-toolbar">
-                @if($files->count() < 5)
+                @if ($files->count() < 5)
                     @livewire(
-                    'uploads.upload-photo',
+                        'uploads.upload-photo',
                         [
                             'fileId' => $advisory->id,
                             'fileType' => get_class($advisory),
@@ -79,7 +81,7 @@
                             'parentListener' => 'refresh',
                             'buttonLabel' => 'Upload Photo',
                         ],
-                        key('advisory-image-' . $advisory->id),
+                        key('advisory-image-' . $advisory->id)
                     )
                 @endif
             </div>
@@ -95,7 +97,7 @@
                 @endforeach
             </div>
         </div>
-    </div>    
+    </div>
     <style>
         .advisory-images {
             width: 100%;
@@ -105,8 +107,8 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, 
-                        rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+            box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+                rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
         }
     </style>
 </div>
