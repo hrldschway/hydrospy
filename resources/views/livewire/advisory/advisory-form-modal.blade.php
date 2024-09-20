@@ -17,7 +17,7 @@
         </div>
     </div>
     <div class="card-body">
-        <form method="POST" wire:submit.prevent="save" wire:keydown.enter="save">
+        <form method="POST" wire:submit.prevent="save">
             <div class="row">
                 <div class="col-md-12">
                     <div class="form-group mb-5">
@@ -41,17 +41,12 @@
 
                     <div class="form-group mb-5">
                         <label class="required fw-semibold fs-6 mb-2">
-                            Details
+                            Details ng Advisory
                         </label>
-                        <div class="input-group">
-                            <span class="input-group-text">
-                                <i class="fa-solid fa-message text-dark"></i>
-                                {{-- <i class="fa-solid fa-building-columns text-dark"></i> --}}
-                            </span>
 
-                            <textarea wire:model.blur="details" placeholder="Enter details" rows="7"
-                                class="form-control @if ($errors->has('message')) is-invalid @endif" aria-label="With textarea"></textarea>
-                        </div>
+                        <div id="advisory_details_text_editor_toolbar" wire:ignore></div>
+                        <div id="advisory_details_text_editor" wire:ignore></div>
+
                         @error('details')
                             <strong class="text-danger">
                                 {{ $message }}
@@ -60,11 +55,14 @@
                     </div>
 
                     <div class="form-group">
+                        <label class="required fw-semibold fs-6 mb-2">
+                            Publish Date
+                        </label>
                         <div class="form-group">
                             <div class="input-group" id="date-input-picker" data-td-target-input="nearest"
                                 data-td-target-toggle="nearest" @if ($errors->has('datePublished')) is-invalid @endif>
-                                <input wire:model.blur="datePublished" id="date-input-picker_input" type="text" class="form-control"
-                                    data-td-target="#date-input-picker" />
+                                <input wire:model.blur="datePublished" id="date-input-picker_input" type="text"
+                                    class="form-control" data-td-target="#date-input-picker" />
                                 <span class="input-group-text" data-td-target="#date-input-picker"
                                     data-td-toggle="datetimepicker">
                                     <i class="ki-duotone ki-calendar fs-2">
@@ -73,7 +71,7 @@
                                     </i>
                                 </span>
                             </div>
-        
+
                             @error('datePublished')
                                 <strong class="text-danger">
                                     {{ $message }}
@@ -106,12 +104,14 @@
         $(document).ready(function() {
             const datepickerElement = $('#date-input-picker');
             const picker = new tempusDominus.TempusDominus(document.getElementById("date-input-picker"));
+            const publishedDate = moment(@this.get('datePublished'), 'MM/DD/YYYY HH:mm').toDate();
+            picker.dates.setValue(tempusDominus.DateTime.convert(publishedDate));
             picker.subscribe('hide.td', (e) => {
                 const selectedDate = formatDateForMySQL(e.date);
                 @this.set('datePublished', selectedDate);
-                console.log('change event: ', selectedDate);
             })
 
+            renderDetailsEditor();
         });
 
         function formatDateForMySQL(dateString) {
@@ -120,19 +120,29 @@
 
             // Extract components
             const year = date.getFullYear();
-            const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+            const month = String(date.getMonth() + 1).padStart(2, '0');
             const day = String(date.getDate()).padStart(2, '0');
-            const
-                hours = String(date.getHours()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
             const minutes = String(date.getMinutes()).padStart(2, '0');
-            const seconds = String(date.getSeconds()).padStart(2,
-                '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
 
             // Format the date string
-            const formattedDate = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+            const formattedDate = `${month}/${day}/${year} ${hours}:${minutes}:${seconds}`;
 
             return formattedDate;
 
+        }
+
+        function renderDetailsEditor() {
+            DecoupledEditor
+                .create(document.querySelector('#advisory_details_text_editor'))
+                .then(editor => {
+                    const toolbarContainer = document.querySelector('#advisory_details_text_editor_toolbar');
+                    toolbarContainer.appendChild(editor.ui.view.toolbar.element);
+                    editor.setData(@this.get('details') || '');
+                    editor.model.document.on('change:data', () => @this.set('details', editor.getData()))
+                })
+                .catch(error => console.error(error));
         }
     </script>
 @endscript

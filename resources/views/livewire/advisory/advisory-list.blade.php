@@ -6,7 +6,7 @@
 
         <div class="card-toolbar">
             <div class="d-flex justify-content-end" data-kt-user-table-toolbar="base">
-                <button onclick="Livewire.dispatch('openModal', { component: 'advisory.form' })"
+                <button onclick="Livewire.dispatch('openModal', { component: 'advisory.advisory-form-modal' })"
                     class="btn btn-light-primary">
                     {!! getIcon('plus', 'fs-2', '', 'i') !!}
                     Add Advisory
@@ -16,6 +16,6 @@
     </div>
 
     <div class="card-body">
-        @livewire('advisory.data-table', key('advisories-datatable'))
+        @livewire('advisory.advisory-datatable', key('advisories-datatable'))
     </div>
 </div>

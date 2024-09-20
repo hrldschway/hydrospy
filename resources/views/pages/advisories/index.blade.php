@@ -7,5 +7,5 @@
         {{ Breadcrumbs::render('advisories.index') }}
     @endsection
 
-    @livewire('advisory.index', key('advisory-datatable'))
+    @livewire('advisory.advisory-list', key('advisory-datatable'))
 </x-default-layout>
