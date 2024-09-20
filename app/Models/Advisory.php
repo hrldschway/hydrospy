@@ -7,28 +7,32 @@ use Illuminate\Database\Eloquent\Model;
 
 class Advisory extends Model
 {
-    use HasFactory;
+  use HasFactory;
 
-    protected $fillable = [
-        'user_id',
-        'title',
-        'details',
-        'date_published',
-        'is_visible'
-    ];
+  protected $fillable = [
+    'user_id',
+    'title',
+    'details',
+    'date_published',
+    'is_visible'
+  ];
 
-    public function scopeSearchAdvisories($query, $search = '')
-    {
-        return $query->where('title', 'LIKE', '%' . $search . '%');
-    }
+  protected $casts = [
+    'date_published' => 'datetime'
+  ];
 
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
+  public function scopeSearchAdvisories($query, $search = '')
+  {
+    return $query->where('title', 'LIKE', '%' . $search . '%');
+  }
 
-    public function files()
-    {
-        return $this->morphMany(File::class, 'file');
-    }
+  public function user()
+  {
+    return $this->belongsTo(User::class);
+  }
+
+  public function files()
+  {
+    return $this->morphMany(File::class, 'file');
+  }
 }
