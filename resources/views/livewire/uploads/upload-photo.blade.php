@@ -1,8 +1,5 @@
 <div>
     @if ($uploadCarePublicKey)
-        {{-- <button class="btn btn-sm btn-primary uploadcare--widget__button_type_open">
-            Upload Image
-        </button> --}}
         <div wire:ignore>
             <input type="hidden" role="uploadcare-uploader" data-public-key="{{ $uploadCarePublicKey }}"
                 data-tabs="file camera url facebook gdrive gphotos" data-btn-text="{{ $buttonLabel }}" />
