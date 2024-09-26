@@ -9,10 +9,14 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
+use Yajra\Address\Entities\Barangay;
+use Yajra\Address\Entities\City;
+use Yajra\Address\Entities\Province;
+use Yajra\Address\HasAddress;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasAddress, HasApiTokens, HasFactory, Notifiable;
     use HasRoles;
 
     /**
@@ -21,6 +25,9 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array<int, string>
      */
     protected $fillable = [
+        'barangay_id',
+        'city_id',
+        'province_id',
         'name',
         'email',
         'password',
@@ -52,6 +59,21 @@ class User extends Authenticatable implements MustVerifyEmail
     public function addresses()
     {
         return $this->hasMany(Address::class);
+    }
+
+    public function barangay()
+    {
+      return $this->belongsTo(Barangay::class);
+    }
+  
+    public function city()
+    {
+      return $this->belongsTo(City::class);
+    }
+  
+    public function province()
+    {
+      return $this->belongsTo(Province::class);
     }
 
     public function notifications()

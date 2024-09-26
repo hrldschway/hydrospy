@@ -22,11 +22,11 @@
                 </tr>                              
                 <tr>                       
                     <td style="width: 25%">
-                        Owner:
+                        End User:
                     </td>    
 
                     <td>
-                        {{ $sensor->owner }}
+                        {{ $sensor->end_user }}
                     </td>
                 </tr>                              
                 <tr>                       
@@ -35,7 +35,7 @@
                     </td>    
 
                     <td>
-                        {{ $sensor->municipality }}
+                        {{ $sensor->city->name }}
                     </td>
                 </tr>                              
                 <tr>                       
