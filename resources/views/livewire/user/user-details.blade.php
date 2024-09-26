@@ -25,30 +25,30 @@
                                 </a>
                             </div>
                             @else
-                            <div class="d-flex flex-column align-items-center">
-                                <div class="symbol symbol-150px symbol-circle mb-2 {{ app(\App\Actions\GetThemeType::class)->handle('bg-light-? text-?', $user->name) }}">
-                                    <span class="symbol-label text-primary fs-3">{{ getNameInitials($user->name) }}</span>
-                                </div>
+                                <div class="d-flex flex-column align-items-center">
+                                    <div class="symbol symbol-150px symbol-circle mb-2 {{ app(\App\Actions\GetThemeType::class)->handle('bg-light-? text-?', $user->name) }}">
+                                        <span class="symbol-label text-primary fs-3">{{ getNameInitials($user->name) }}</span>
+                                    </div>
 
-                                @livewire(
-                                'uploads.upload-url',
-                                [
-                                'model' => $user,
-                                'sourceClass' => get_class($user),
-                                'parentLivewireComponent' => 'user.user-details',
-                                'parentListener' => 'refresh',
-                                'buttonLabel' => 'Upload Image',
-                                ],
-                                key('profile-photo-' . $user->id),
-                                )
-                            </div>
+                                    @livewire(
+                                            'uploads.upload-url',
+                                        [
+                                            'model' => $user,
+                                            'sourceClass' => get_class($user),
+                                            'parentLivewireComponent' => 'user.user-details',
+                                            'parentListener' => 'refresh',
+                                            'buttonLabel' => 'Upload Image',
+                                        ],
+                                        key('profile-photo-' . $user->id),
+                                    )
+                                </div>
                             @endif
                         </div>
                         <span class="fs-3 text-gray-800 fw-bold">{{ $user->name }}</span>
                         <span class="fs-5 text-gray-500 mb-3">{{ $user->email }}</span>
                         <div class="mb-9">
                             @foreach($user->roles as $role)
-                            <div class="badge badge-lg badge-light-primary d-inline">{{ ucwords($role->name) }}</div>
+                                <div class="badge badge-lg badge-light-primary d-inline">{{ ucwords($role->name) }}</div>
                             @endforeach
                         </div>
                     </div>
@@ -61,9 +61,7 @@
                                             Address:
                                         </td>
                                         <td class="align-top">
-                                            @if($user->address != null)
-                                                {{ $user->address }}
-                                            @endif
+                                            {{ $user->address }}
                                         </td>
                                         <td class="text-end" style="width: 10%">
                                             <button wire:click="$dispatch('openModal', { component: 'user.address-form', arguments: { userId: {{ $user->id }} } })" href="#" class="">
