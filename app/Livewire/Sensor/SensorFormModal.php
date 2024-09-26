@@ -69,6 +69,9 @@ class SensorFormModal extends ModalComponent
 
   public function getSelectedBarangay($value)
   {
+    if ($this->barangayId !== Arr::get($value, 'selectedBarangay')) {
+      $this->reset(['street']);
+    }
     $this->barangayId = Arr::get($value, 'selectedBarangay');
   }
 
