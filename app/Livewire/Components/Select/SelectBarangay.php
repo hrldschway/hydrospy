@@ -28,6 +28,9 @@ class SelectBarangay extends Component
 
   public function updateCityId($value)
   {
+    if ($this->cityId !== Arr::get($value, 'cityId')) {
+      $this->reset(['selectedBarangay', 'selectedBarangayLabel']);
+    }
     $this->cityId = Arr::get($value, 'cityId');
     $this->dispatch('rerender-select-barangay');
   }
