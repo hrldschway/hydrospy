@@ -28,6 +28,9 @@ class SelectMunicipality extends Component
 
   public function updateProvinceId($eventParams)
   {
+    if ($this->provinceId !== Arr::get($eventParams, 'provinceId')) {
+      $this->reset(['selectedMunicipality', 'selectedMunicipalityLabel']);
+    }
     $this->provinceId = Arr::get($eventParams, 'provinceId');
     $this->dispatch('rerender-select-city');
   }
