@@ -14,7 +14,8 @@
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Makatangina mo" />
     <link rel="canonical" href="{{ url()->current() }}" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
     {!! includeFavicon() !!}
 
@@ -99,6 +100,8 @@
         });
     </script>
     <script src="{{ asset('assets/plugins/custom/leaflet/leaflet.bundle.js') }}"></script>
+    <!--CKEditor Build Bundles:: Only include the relevant bundles accordingly-->
+    <script src="{{ asset('assets/plugins/custom/ckeditor/ckeditor-document.bundle.js') }}"></script>
 
     @livewireScripts
 
