@@ -61,7 +61,9 @@
                                             Address:
                                         </td>
                                         <td class="align-top">
-                                            {{ $user->address }}
+                                            @if($user->address != null)
+                                                {{ $user->address }}
+                                            @endif
                                         </td>
                                         <td class="text-end" style="width: 10%">
                                             <button wire:click="$dispatch('openModal', { component: 'user.address-form', arguments: { userId: {{ $user->id }} } })" href="#" class="">
