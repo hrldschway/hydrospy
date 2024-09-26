@@ -18,10 +18,13 @@ class SensorResource extends JsonResource
       'id' => $this->id,
       'code' => $this->code,
       'type' => $this->type,
-      'municipality' => $this->municipality,
-      'owner' => $this->owner,
+      'municipality' => $this->city()->select('name')->pluck('name')->first(),
       'address' => $this->address,
-      'coordinates' => $this->coordinates
+      'end_user' => $this->end_user,
+      'coordinates' => ($this->latitude && $this->longitude) ? `(` . $this->latitude .  ', ' . $this->longitude . `)` : null,
+      'date_installed' => $this->date_installed->format('F j, Y'),
+      'warranty' => $this->warranty,
+      'features' => $this->features
     ];
   }
 }
