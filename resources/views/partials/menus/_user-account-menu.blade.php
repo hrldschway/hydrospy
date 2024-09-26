@@ -2,8 +2,8 @@
     <div class="menu-item px-3">
         <div class="menu-content d-flex align-items-center px-3">
             <div class="symbol symbol-50px me-5">
-                @if(Auth::user()->profile_photo_url)
-                    <img alt="Logo" src="{{ Auth::user()->profile_photo_url }}"/>
+                @if(Auth::user()->profile_photo_path)
+                    <img alt="Logo" src="{{ Auth::user()->profile_photo_path }}"/>
                 @else
                     <div class="symbol-label fs-3 {{ app(\App\Actions\GetThemeType::class)->handle('bg-light-? text-?', Auth::user()->name) }}">
                         {{ substr(Auth::user()->name, 0, 1) }}
@@ -15,7 +15,6 @@
                 <span class="fw-bold d-flex align-items-center fs-5">{{ Auth::user()->name}}</span>
                 <span class="fw-semibold text-muted fs-7">{{ Auth::user()->email }}</span>
             </div>
-
         </div>
     </div>
 

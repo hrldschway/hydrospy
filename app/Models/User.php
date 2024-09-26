@@ -91,4 +91,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(PinnedSensor::class);
     }
+
+    public function file()
+    {
+        return $this->morphOne(File::class, 'file');
+    }
 }

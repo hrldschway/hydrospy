@@ -44,9 +44,17 @@
                                 $random_index = $key % count($colors);
                                 $randomColor = $colors[$random_index];
                             @endphp
-                            <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{ $user->name }}">
-                                <span class="symbol-label bg-{{ $randomColor }} text-inverse-{{ $randomColor }} fw-bold text-uppercase">{{ Str::substr($user->name, 0, 1) }}</span>
-                            </div>
+                            <a href="{{ route('user-management.users.show', $user->id) }}">
+                                @if ($user->profile_photo_path)
+                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{ $user->name }}">
+                                        <img src="{{ $user->profile_photo_path }}" alt="Logo">
+                                    </div>
+                                @else
+                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{ $user->name }}">
+                                        <span class="symbol-label bg-{{ $randomColor }} text-inverse-{{ $randomColor }} fw-bold text-uppercase">{{ Str::substr($user->name, 0, 1) }}</span>
+                                    </div>
+                                @endif
+                            </a>
                         @endforeach
                         @if ($usersCount > 6)
                             <a href="{{ route('user-management.users.index') }}" class="symbol symbol-35px symbol-circle">
