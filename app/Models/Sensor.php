@@ -3,12 +3,12 @@
 namespace App\Models;
 
 use App\Models\Scopes\AddressScope;
+use App\Traits\HasAddress;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Yajra\Address\Entities\Barangay;
 use Yajra\Address\Entities\City;
 use Yajra\Address\Entities\Province;
-use Yajra\Address\HasAddress;
 
 class Sensor extends Model
 {
