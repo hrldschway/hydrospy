@@ -1,4 +1,4 @@
-<div class="card shadow-sm">
+<div id="{{ $modalId }}" class="card shadow-sm">
     <div class="card-header">
         <h3 class="card-title">
             @if ($userId)
@@ -54,7 +54,7 @@
                 </div>
             </div>
 
-            <div class="form-group">
+            <div class="form-group mb-5">
                 <label class="required fw-semibold fs-6 mb-2">
                     Password
                 </label>
@@ -71,6 +71,42 @@
                     @enderror
                 </div>
             </div>
+
+            @livewire(
+                'components.select.select-province',
+                [
+                    'selectedProvince' => $provinceId,
+                    'dropdownParent' => $modalId,
+                    'dispatchParent' => $this::class,
+                    'rootClass' => 'col-lg-12 mb-5',
+                    'validator' => ['required', 'exists:provinces,id'],
+                ],
+                key('select-province')
+            )
+
+            @livewire(
+                'components.select.select-municipality',
+                [
+                    'provinceId' => $provinceId,
+                    'selectedMunicipality' => $cityId,
+                    'dropdownParent' => $modalId,
+                    'dispatchParent' => $this::class,
+                    'rootClass' => 'col-lg-12 mb-5',
+                ],
+                key('select-municipality')
+            )
+
+            @livewire(
+                'components.select.select-barangay',
+                [
+                    'cityId' => $cityId,
+                    'selectedBarangay' => $barangayId,
+                    'dropdownParent' => $modalId,
+                    'dispatchParent' => $this::class,
+                    'rootClass' => 'col-lg-12 mb-5',
+                ],
+                key('select-barangay')
+            )
 
             <!--begin::Actions-->
             <div class="text-end pt-5">
