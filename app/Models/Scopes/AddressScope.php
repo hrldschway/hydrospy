@@ -15,16 +15,19 @@ class AddressScope implements Scope
     public function apply(Builder $builder, Model $model): void
     {
         if ($user = Auth::user()) {
-            switch (!null) {
-                case $user->barangay_id:
-                    $builder->where('barangay_id', $user->barangay_id);
-                    break;
-                case $user->city_id:
-                    $builder->where('city_id', $user->city_id);
-                    break;
-                case $user->province_id:
-                    $builder->where('province_id', $user->province_id);
-                    break;
+            if ($user->barangay_id != null) {
+                $builder->where('barangay_id', $user->barangay_id)
+                    ->where('city_id', $user->city_id)
+                    ->where('province_id', $user->province_id);
+            }
+
+            if ($user->city_id != null && $user->barangay_id == null) {
+                $builder->where('city_id', $user->city_id)
+                    ->where('province_id', $user->province_id);
+            }
+
+            if ($user->province_id != null && $user->city_id == null && $user->barangay_id == null) {
+                $builder->where('province_id', $user->province_id);
             }
         }
     }
