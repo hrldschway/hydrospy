@@ -68,11 +68,11 @@ class AddressForm extends ModalComponent
         $statusMessage = $this->user->address != null ?
             'The user address was successfully updated.' :
             'The user address was successfully added.';
-    
+
         User::updateOrCreate(['id' => $this->user->id], [
-            'province_id' => $this->provinceId,
-            'city_id' => $this->cityId,
-            'barangay_id' => (int) $this->barangayId
+            'province_id' => $this->provinceId != null ? $this->provinceId : null,
+            'city_id' => $this->cityId != null ? $this->cityId : null,
+            'barangay_id' => $this->barangayId != null  ? $this->barangayId : null
         ]);
     
         $this->dispatch('refresh');
