@@ -79,7 +79,7 @@ class SensorDatatable extends DataTableComponent
       Column::make('ID', 'id')->hideIf(true),
       Column::make('Code', 'code')->searchable()->sortable(),
       Column::make('Type', 'type'),
-      Column::make('Action')
+      Column::make('')
         ->label(function ($row, Column $column) {
           return view('livewire.sensor.sensor-datatable', ['sensor' => $row])->render();
         })->html()
