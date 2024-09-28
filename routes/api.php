@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PinnedSensorController;
 use App\Http\Controllers\Api\SensorController;
+use App\Http\Controllers\Api\SensorLogController;
 use App\Http\Controllers\Api\TextMessageController;
 use App\Models\PinnedSensor;
 use Illuminate\Http\Request;
@@ -42,18 +43,23 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 
 Route::prefix('v1')->group(function () {
-    Route::get('/sensors-test/{sensor}', [SensorController::class, 'show'])->name('show');
+  Route::get('/sensors-test/{sensor}', [SensorController::class, 'show'])->name('show');
 
-    Route::name('advisories.')->group(function () {
-      Route::get('advisories', [AdvisoryController::class, 'index'])->name('index');
-      Route::get('advisories/{advisory}', [AdvisoryController::class, 'show'])->name('show');
-    });
+  Route::name('advisories.')->group(function () {
+    Route::get('advisories', [AdvisoryController::class, 'index'])->name('index');
+    Route::get('advisories/{advisory}', [AdvisoryController::class, 'show'])->name('show');
+  });
 
   Route::middleware('auth:sanctum')->group(function () {
 
     Route::name('sensors.')->group(function () {
       Route::get('sensors/search/{code}', [SensorController::class, 'searchByCode'])->name('searchByCode');
-    //   Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
+      Route::get('sensors/{sensor}/sensor-logs', [SensorController::class, 'sensorLogs'])->name('sensorLogs');
+      //   Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
+    });
+
+    Route::name('sensor-logs.')->group(function () {
+      Route::post('sensor-logs', [SensorLogController::class, 'create'])->name('create');
     });
 
     Route::name('notifications.')->group(function () {
