@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\SensorLogCollection;
 use App\Http\Resources\SensorResource;
 use App\Models\Sensor;
+use App\Models\SensorLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class SensorController extends Controller
 {
@@ -29,6 +32,25 @@ class SensorController extends Controller
     } catch (\Throwable $th) {
       return response()->json([
         'message' => $th
+      ], 500);
+    }
+  }
+
+  public function sensorLogs(Request $request, Sensor $sensor)
+  {
+    try {
+      $sensorLogs = SensorLog::where('sensor_id', $sensor->id);
+      if ($request->date) {
+        $sensorLogs = $sensorLogs->whereDate('created_at', Carbon::parse($request->date)->foramt('Y-m-d'));
+      }
+      $sensorLogs = $sensorLogs->paginate();
+
+      return response()->json([
+        'data' => new SensorLogCollection($sensorLogs)
+      ]);
+    } catch (\Throwable $th) {
+      return response()->json([
+        'message' => 'Something went wrong. Please try again later.'
       ], 500);
     }
   }
