@@ -1,21 +1,19 @@
 <?php
 
 namespace App\Livewire\Auth;
-
-use App\Http\Requests\Auth\LoginRequest;
-use App\Providers\RouteServiceProvider;
 use Livewire\Component;
 
 class Login extends Component
 {
   public $dashboardRoute, $loginRoute;
-  public $email, $password;
+  public $email, $password, $remember = false;
 
   protected function rules()
   {
     return [
       'email' => ['bail', 'required', 'string', 'email', 'exists:users,email'],
-      'password' => ['bail', 'required', 'string']
+      'password' => ['bail', 'required', 'string'],
+      'remember' => ['bail', 'boolean']
     ];
   }
 
