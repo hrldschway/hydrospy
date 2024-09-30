@@ -27,6 +27,13 @@
             @enderror
         </div>
 
+        <div class="form-check">
+            <input wire:model="remember" name="remember" class="form-check-input" type="checkbox" value="" id="flexCheckChecked" />
+            <label class="form-check-label" for="flexCheckChecked">
+                Remember me
+            </label>
+        </div>
+
         <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-8">
             <div></div>
         </div>
