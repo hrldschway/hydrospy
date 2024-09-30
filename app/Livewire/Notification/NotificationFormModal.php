@@ -2,7 +2,10 @@
 
 namespace App\Livewire\Notification;
 
+use App\Livewire\Components\Select\SelectBarangay;
+use App\Livewire\Components\Select\SelectMunicipality;
 use App\Models\Notification;
+use Illuminate\Support\Arr;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use LivewireUI\Modal\ModalComponent;
 
@@ -12,6 +15,18 @@ class NotificationFormModal extends ModalComponent
 
   public $notificationId;
   public $title, $message;
+  public $modalId = 'notification-form-modal';
+  public $provinceId, $cityId, $barangayId;
+
+  protected function getListeners()
+  {
+    return [
+      'refresh' => '$refresh',
+      'selectedProvinceChanged' => 'getSelectedProvince',
+      'selectedCityChanged' => 'getSelectedCity',
+      'selectedBarangayChanged' => 'getSelectedBarangay'
+    ];
+  }
 
   protected function rules()
   {
@@ -19,6 +34,25 @@ class NotificationFormModal extends ModalComponent
       'title' => ['bail', 'required'],
       'message' => ['bail', 'required']
     ];
+  }
+
+  public function getSelectedProvince($value)
+  {
+    $this->provinceId = Arr::get($value, 'selectedProvince');
+    $this->dispatch('updateProvinceId', ['provinceId' => Arr::get($value, 'selectedProvince')])
+      ->to(SelectMunicipality::class);
+  }
+
+  public function getSelectedCity($value)
+  {
+    $this->cityId = Arr::get($value, 'selectedCity');
+    $this->dispatch('updateCityId', ['cityId' => Arr::get($value, 'selectedCity')])
+      ->to(SelectBarangay::class);
+  }
+
+  public function getSelectedBarangay($value)
+  {
+    $this->barangayId = Arr::get($value, 'selectedBarangay');
   }
 
   public function save()
@@ -32,7 +66,10 @@ class NotificationFormModal extends ModalComponent
     $notification = Notification::updateOrCreate(['id' => $this->notificationId], [
       'title' => $this->title,
       'message' => $this->message,
-      'url' => ''
+      'url' => '',
+      'province_id' => $this->provinceId,
+      'city_id' => $this->cityId != null ? $this->cityId : null,
+      'barangay_id' => $this->barangayId != null ? $this->barangayId : null
     ]);
 
     $notification->data = json_encode([
@@ -62,6 +99,18 @@ class NotificationFormModal extends ModalComponent
     if ($notification = Notification::find($this->notificationId)) {
       $this->title = $notification->title;
       $this->message = $notification->message;
+
+      if ($notification->province_id != null) {
+        $this->provinceId = $notification->province_id;
+      }
+
+      if ($notification->city_id != null) {
+        $this->cityId = $notification->city_id;
+      }
+
+      if ($notification->barangay_id != null) {
+        $this->barangayId = $notification->barangay_id;
+      }
     }
   }
 
