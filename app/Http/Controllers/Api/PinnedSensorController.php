@@ -6,28 +6,96 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\PinnedSensorCollection;
 use App\Models\PinnedSensor;
 use App\Models\User;
+use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class PinnedSensorController extends Controller
 {
-    public function pinSensor(Request $request)
-    {
-        $pinnedSensor = new PinnedSensor();
-        $pinnedSensor->user_id = $request->user()->id;
-        $pinnedSensor->sensor_id = $request->sensor_id;
-        $pinnedSensor->save();
-    }
+  public function pinSensor(Request $request)
+  {
+    try {
+      $validator = Validator::make($request->all(), [
+        'sensor_id' => ['bail', 'required', 'exists:sensors,id', function (string $attribute, mixed $value, Closure $fail) {
+          if ($alreadyPinned = PinnedSensor::where('sensor_id', $value)->exists()) {
+            $fail('Sensor is already pinned.');
+          }
+        }]
+      ], [
+        'sensor_id.required' => 'Provide the sensor you want to pin.',
+        'sensor_id.exists' => 'Provide a valid sensor.'
+      ]);
 
-    public function unpinSensor(PinnedSensor $pinnedSensor)
-    {
-        $pinnedSensor->delete();
-    }
+      if ($validator->fails()) {
+        return response()->json(['errors' => $validator->errors()], 400);
+      }
 
-    public function index()
-    {
-        $user = User::find(auth()->user()->id);
-        $pinnedSensors = $user->pinnedSensors()->orderByDesc('created_at')->paginate();
+      DB::beginTransaction();
+      $pinnedSensor = new PinnedSensor();
+      $pinnedSensor->user_id = $request->user()->id;
+      $pinnedSensor->sensor_id = $request->sensor_id;
+      $pinnedSensor->save();
+      DB::commit();
 
-        return response()->json(new PinnedSensorCollection($pinnedSensors));
+      return response()->json([
+        'message' => 'The sensor has been pinned.'
+      ]);
+    } catch (\Throwable $th) {
+      DB::rollBack();
+      return response()->json([
+        'message' => 'Something went wrong. Please try again.'
+      ], 500);
     }
+  }
+
+  public function unpinSensor(Request $request)
+  {
+
+    try {
+      $pinnedSensor = PinnedSensor::where('sensor_id', $request->pinnedSensor)->first();
+
+      if (!$pinnedSensor) {
+        return response()->json([
+          'message' => 'Selected sensor does not exist.'
+        ], 500);
+      }
+
+      DB::beginTransaction();
+      $pinnedSensor->delete();
+      DB::commit();
+
+      return response()->json([
+        'message' => 'The sensor is no longer pinned.'
+      ]);
+    } catch (\Throwable $th) {
+      DB::rollBack();
+      return response()->json([
+        'message' => 'Something went wrong. Please try again.'
+      ], 500);
+    }
+  }
+
+  public function index()
+  {
+    try {
+      $sensors = DB::table('sensors')
+        ->selectRaw('COUNT(sensors.id) as pinned_count')
+        ->selectRaw('sensors.type as type')
+        ->join('pinned_sensors', 'pinned_sensors.sensor_id', 'sensors.id')
+        ->groupBy('sensors.type')->get();
+
+      return response()->json([
+        'data' => $sensors
+      ]);
+    } catch (\Throwable $th) {
+      return response()->json([
+        'message' => 'Something went wrong. Please try again.'
+      ], 500);
+    }
+    $user = User::find(auth()->user()->id);
+    $pinnedSensors = $user->pinnedSensors()->orderByDesc('created_at')->paginate();
+
+    return response()->json(new PinnedSensorCollection($pinnedSensors));
+  }
 }
