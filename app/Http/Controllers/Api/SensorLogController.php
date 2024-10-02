@@ -38,7 +38,7 @@ class SensorLogController extends Controller
       $sensorLog = new SensorLog($validator->validated());
       $sensorLog->sensor_id = Sensor::select('id')->where('code', $request->sensor_code)->pluck('id')->first();
       $sensorLog->message = json_encode($request->message);
-      $sensorLog->log_at = Carbon::parse($request->log_at)->format('Y-m-d H:i:s');
+      $sensorLog->log_at = strtotime($request->log_at) ? $request->log_at : Carbon::now();
       $sensorLog->save();
       DB::commit();
 
