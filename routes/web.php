@@ -51,6 +51,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::name('sensorGroups.')->group(function () {
     Route::get('sensor-groups', [SensorGroupController::class, 'index'])->name('index');
     Route::get('sensor-groups/{sensorGroup}', [SensorGroupController::class, 'show'])->name('show');
+    Route::get('sensor-groups/{sensorGroup}/dashboard', [SensorGroupController::class, 'dashboard'])->name('dashboard');
   });
 
   Route::name('sensors.')->group(function () {
