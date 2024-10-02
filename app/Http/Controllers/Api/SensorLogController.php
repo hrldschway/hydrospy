@@ -19,15 +19,18 @@ class SensorLogController extends Controller
         'sensor_code' => ['required', 'exists:sensors,code'],
         'message' => ['required'],
         'log_at' => ['nullable'],
-        'wind_direction' => ['nullable', 'numeric'],
-        'wind_speed' => ['nullable', 'numeric'],
-        'rainfall_rate' => ['nullable', 'numeric'],
+        'wind_direction_degrees' => ['nullable', 'numeric'],
+        'wind_direction_label' => ['nullable', 'string'],
+        'wind_speed_kph' => ['nullable', 'numeric'],
+        'wind_speed_label' => ['nullable', 'string'],
+        'rainfall_mm' => ['nullable', 'numeric'],
+        'rainfall_label' => ['nullable', 'string'],
         'soil_moisture' => ['nullable', 'numeric'],
         'temperature' => ['nullable', 'numeric'],
         'humidity' => ['nullable', 'numeric'],
         'pressure' => ['nullable', 'numeric'],
-        'lightning_count' => ['nullable', 'numeric'],
-        'lightning_distance' => ['nullable', 'numeric'],
+        'lightning_distance_km' => ['nullable', 'numeric'],
+        'lightning_event_count' => ['nullable', 'numeric'],
       ]);
 
       if ($validator->fails()) {
