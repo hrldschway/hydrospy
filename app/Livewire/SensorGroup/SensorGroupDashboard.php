@@ -155,6 +155,10 @@ class SensorGroupDashboard extends Component
         }
     }
 
+    public function refresh() {
+        $this->getFloodLevelColor();
+    }
+
     public function render()
     {
         $sensorIds = Sensor::select('id')
