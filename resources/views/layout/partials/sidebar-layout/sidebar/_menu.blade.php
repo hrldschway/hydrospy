@@ -19,14 +19,35 @@
                 </div>
             </div>
 
-            <div class="menu-item">
-                <a class="menu-link {{ request()->routeIs('sensors.*') ? 'active' : '' }}"
-                    href="{{ route('sensors.index') }}">
+            <div data-kt-menu-trigger="click"
+                class="menu-item menu-accordion {{ request()->routeIs('sensors.*', 'sensorGroups.*') ? 'here show' : '' }}">
+                <span class="menu-link">
                     <span class="menu-icon">
                         <i class="fa-solid fa-tower-broadcast"></i>
                     </span>
                     <span class="menu-title">Sensors</span>
-                </a>
+                    <span class="menu-arrow"></span>
+                </span>
+                <div class="menu-sub menu-sub-accordion">
+                    <div class="menu-item">
+                        <a class="menu-link {{ request()->routeIs('sensors.*') ? 'active' : '' }}"
+                            href="{{ route('sensors.index') }}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Overview</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link {{ request()->routeIs('sensorGroups.*') ? 'active' : '' }}"
+                            href="{{ route('sensorGroups.index') }}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Sensor Groups</span>
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <div class="menu-item">
