@@ -21,4 +21,9 @@ class SensorGroupController extends Controller
     {
         return view('pages.sensor-groups.show', compact('sensorGroup'));
     }
+
+    public function dashboard(SensorGroup $sensorGroup)
+    {
+        return view('pages.sensor-groups.sensor-group-dashboard', compact('sensorGroup'));
+    }
 }
