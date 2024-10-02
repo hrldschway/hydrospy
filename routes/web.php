@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SensorController;
+use App\Http\Controllers\SensorGroupController;
 use App\Http\Controllers\TextMessageController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,6 +46,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::name('notifications.')->group(function () {
     Route::get('notifications', [NotificationController::class, 'index'])->name('index');
     Route::get('notifications/{notification}', [NotificationController::class, 'show'])->name('show');
+  });
+
+  Route::name('sensorGroups.')->group(function () {
+    Route::get('sensor-groups', [SensorGroupController::class, 'index'])->name('index');
+    Route::get('sensor-groups/{sensorGroup}', [SensorGroupController::class, 'show'])->name('show');
   });
 
   Route::name('sensors.')->group(function () {
