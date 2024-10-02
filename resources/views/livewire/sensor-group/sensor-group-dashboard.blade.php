@@ -1,4 +1,4 @@
-<div wire:poll.15s>
+<div wire:poll="refresh">
     <div class="row">
         <div class="col-md-3">
             <div class="card card-custom mb-6">
@@ -32,15 +32,15 @@
             <a href="#" class="card bg-body hoverable card-xl-stretch">
                 <div class="card-body">
                     <img src="https://ucarecdn.com/81d0f5cb-e5c3-4522-ab26-aca4662f7026/" class="h-30px" alt="Lightning count image.">
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">  
-                        @if($recentlyActiveWeatherStation)         
-                            {{ formattedNumber($recentlyActiveWeatherStation->lightning_count) }} 
+
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">
+                        @if($recentlyActiveWeatherStation)
+                        {{ formattedNumber($recentlyActiveWeatherStation->lightning_count) }}
                         @else
-                            No data
+                        No data
                         @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
                         Lightning Count
                     </div>
@@ -52,34 +52,34 @@
             <a href="#" class="card bg-body hoverable card-xl-stretch mb-6">
                 <div class="card-body">
                     <img src="https://ucarecdn.com/49226c68-19c7-42f3-8efd-c93a5fed5501/" class="h-30px" alt="">
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">         
-                        @if($recentlyActiveWeatherStation)         
-                            {{ formattedNumber($recentlyActiveWeatherStation->humidity) }}<span class="text-muted">%</span> 
+
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">
+                        @if($recentlyActiveWeatherStation)
+                        {{ formattedNumber($recentlyActiveWeatherStation->humidity) }}<span class="text-muted">%</span>
                         @else
-                            No data
-                        @endif                    
+                        No data
+                        @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
-                        Humidity     
+                        Humidity
                     </div>
                 </div>
             </a>
             <a href="#" class="card bg-body hoverable card-xl-stretch mb-6">
                 <div class="card-body">
                     <img src="https://ucarecdn.com/3e295545-fbe1-4c27-807d-c5166b8a03b6/" class="h-30px" alt="">
-            
+
                     <div class="text-gray-900 fw-bold fs-2 mt-2">
-                        @if($recentlyActiveWeatherStation)         
-                            {{ formattedNumber($recentlyActiveWeatherStation->soil_moisture) }}<span class="text-muted">%</span>
+                        @if($recentlyActiveWeatherStation)
+                        {{ formattedNumber($recentlyActiveWeatherStation->soil_moisture) }}<span class="text-muted">%</span>
                         @else
-                            No data
-                        @endif                        
+                        No data
+                        @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
-                        Soil Moisture     
+                        Soil Moisture
                     </div>
                 </div>
             </a>
@@ -96,30 +96,30 @@
                         <span class="path8"></span>
                         <span class="path9"></span>
                     </i>
-            
+
                     <div class="text-gray-900 fw-bold fs-2 mt-2">
                         @if($recentlyActiveWeatherStation)
-                            30.9<span class="text-muted">&deg;</span>
+                        30.9<span class="text-muted">&deg;</span>
                         @else
-                            No data
-                        @endif                  
+                        No data
+                        @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
-                        Heat Index    
+                        Heat Index
                     </div>
                 </div>
             </a>
             <a href="#" class="card bg-body hoverable card-xl-stretch">
                 <div class="card-body">
                     <img src="https://ucarecdn.com/3cd3da31-debe-4acf-b9d6-63906cb36382/" class="h-30px" alt="Lightning distance image.">
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">    
-                        @if($recentlyActiveWeatherStation)         
-                            {{ formattedNumber($recentlyActiveWeatherStation->lightning_distance) }}<span class="text-muted">km</span>
+
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">
+                        @if($recentlyActiveWeatherStation)
+                        {{ formattedNumber($recentlyActiveWeatherStation->lightning_distance) }}<span class="text-muted">km</span>
                         @else
-                            No data
-                        @endif                    
+                        No data
+                        @endif
                     </div>
 
                     <div class="fw-semibold text-gray-400">
@@ -131,18 +131,18 @@
         <div class="col-md-3 d-flex flex-column">
             <a href="#" class="card bg-body hoverable card-xl-stretch mb-6">
                 <div class="card-body">
-                    <i class="fa-solid fa-temperature-low text-warning fs-2hx" style="height: 30px"></i>    
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">    
+                    <i class="fa-solid fa-temperature-low text-warning fs-2hx" style="height: 30px"></i>
+
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">
                         @if($recentlyActiveWeatherStation)
-                            {{ formattedNumber($recentlyActiveWeatherStation->temperature) }}<span class="text-muted">&deg;C</span>  
+                        {{ formattedNumber($recentlyActiveWeatherStation->temperature) }}<span class="text-muted">&deg;C</span>
                         @else
-                            No data
+                        No data
                         @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
-                        Temperature     
+                        Temperature
                     </div>
                 </div>
             </a>
@@ -151,35 +151,35 @@
                     <i class="ki-duotone ki-send text-success fs-2hx" style="height: 30px">
                         <span class="path1"></span>
                         <span class="path2"></span>
-                    </i>    
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">  
-                        @if($recentlyActiveWeatherStation)         
-                            {{ formattedNumber($recentlyActiveWeatherStation->wind_direction) }}<span class="text-muted">&deg;</span> 
+                    </i>
+
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">
+                        @if($recentlyActiveWeatherStation)
+                        {{ formattedNumber($recentlyActiveWeatherStation->wind_direction) }}<span class="text-muted">&deg;</span>
                         @else
-                            No data
-                        @endif          
+                        No data
+                        @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
-                        Wind Direction     
+                        Wind Direction
                     </div>
                 </div>
             </a>
             <a href="#" class="card bg-body hoverable card-xl-stretch">
                 <div class="card-body">
                     <i class="fas fa-fan text-danger fs-2hx" style="height: 35.50px"></i>
-            
+
                     <div class="text-gray-900 fw-bold fs-2 mt-2">
-                        @if($recentlyActiveWeatherStation)         
-                            {{ formattedNumber(1013.2) }}<span class="text-muted">mbar</span>   
+                        @if($recentlyActiveWeatherStation)
+                        {{ formattedNumber(1013.2) }}<span class="text-muted">mbar</span>
                         @else
-                            No data
-                        @endif                              
+                        No data
+                        @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
-                        Wind Pressure  
+                        Wind Pressure
                     </div>
                 </div>
             </a>
@@ -190,50 +190,50 @@
                     <i class="ki-duotone ki-drop text-primary fs-2hx" style="height: 30px">
                         <span class="path1"></span>
                         <span class="path2"></span>
-                    </i>    
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">  
-                        @if($recentlyActiveWeatherStation)         
-                            {{ formattedNumber($recentlyActiveWeatherStation->rainfall_rate) }}<span class="text-muted">%</span>   
+                    </i>
+
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">
+                        @if($recentlyActiveWeatherStation)
+                        {{ formattedNumber($recentlyActiveWeatherStation->rainfall_rate) }}<span class="text-muted">%</span>
                         @else
-                            No data
-                        @endif                             
+                        No data
+                        @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
-                        Rainfall Rate    
+                        Rainfall Rate
                     </div>
                 </div>
             </a>
             <a href="#" class="card bg-body hoverable card-xl-stretch mb-6">
                 <div class="card-body">
-                    <i class="fas fa-wind text-primary fs-2hx" style="height: 35.50px"></i>    
-            
+                    <i class="fas fa-wind text-primary fs-2hx" style="height: 35.50px"></i>
+
                     <div class="text-gray-900 fw-bold fs-2 mt-2">
-                        @if($recentlyActiveWeatherStation)         
-                            {{ formattedNumber($recentlyActiveWeatherStation->wind_speed) }} 
+                        @if($recentlyActiveWeatherStation)
+                        {{ formattedNumber($recentlyActiveWeatherStation->wind_speed) }}
                         @else
-                            No data
-                        @endif                              
+                        No data
+                        @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
-                        Wind Speed     
+                        Wind Speed
                     </div>
                 </div>
             </a>
             <a href="#" class="card bg-body hoverable card-xl-stretch">
                 <div class="card-body">
                     <img src="https://ucarecdn.com/5a5e3665-3719-40bb-a9d4-be95a3469910/" class="h-30px" alt="Lightning distance image.">
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2"> 
-                        @if($recentlyActiveWeatherStation)         
-                            {{ $recentlyActiveWeatherStation->pressure }}<span class="text-muted">Pa</span>  
+
+                    <div class="text-gray-900 fw-bold fs-2 mt-2">
+                        @if($recentlyActiveWeatherStation)
+                        {{ $recentlyActiveWeatherStation->pressure }}<span class="text-muted">Pa</span>
                         @else
-                            No data
-                        @endif               
+                        No data
+                        @endif
                     </div>
-            
+
                     <div class="fw-semibold text-gray-400">
                         Pressure
                     </div>
