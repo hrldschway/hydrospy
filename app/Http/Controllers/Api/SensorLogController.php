@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Sensor;
 use App\Models\SensorLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,8 +15,8 @@ class SensorLogController extends Controller
   {
     try {
       $validator = Validator::make($request->all(), [
-        'sensor_id' => ['required', 'exists:sensors,id'],
-        'message' => ['required', 'string'],
+        'sensor_code' => ['required', 'exists:sensors,code'],
+        'message' => ['required'],
         'log_at' => ['required', 'date'],
         'wind_direction' => ['nullable', 'numeric'],
         'wind_speed' => ['nullable', 'numeric'],
@@ -34,6 +35,8 @@ class SensorLogController extends Controller
 
       DB::beginTransaction();
       $sensorLog = new SensorLog($validator->validated());
+      $sensorLog->sensor_id = Sensor::select('id')->where('code', $request->sensor_code)->pluck('id')->first();
+      $sensorLog->message = json_encode($request->message);
       $sensorLog->save();
       DB::commit();
 
