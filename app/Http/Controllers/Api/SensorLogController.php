@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Sensor;
 use App\Models\SensorLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -17,7 +18,7 @@ class SensorLogController extends Controller
       $validator = Validator::make($request->all(), [
         'sensor_code' => ['required', 'exists:sensors,code'],
         'message' => ['required'],
-        'log_at' => ['required', 'date'],
+        'log_at' => ['nullable'],
         'wind_direction' => ['nullable', 'numeric'],
         'wind_speed' => ['nullable', 'numeric'],
         'rainfall_rate' => ['nullable', 'numeric'],
@@ -37,6 +38,7 @@ class SensorLogController extends Controller
       $sensorLog = new SensorLog($validator->validated());
       $sensorLog->sensor_id = Sensor::select('id')->where('code', $request->sensor_code)->pluck('id')->first();
       $sensorLog->message = json_encode($request->message);
+      $sensorLog->log_at = Carbon::parse($request->log_at)->format('Y-m-d H:i:s');
       $sensorLog->save();
       DB::commit();
 
