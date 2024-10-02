@@ -48,6 +48,7 @@ class SensorGroupFormModal extends ModalComponent
         ]);
 
         $this->dispatch('refreshDatatable')->to(SensorGroupDatatable::class);
+        $this->dispatch('refresh')->to(SensorGroupDetails::class);
 
         $this->closeModal();
         $this->alert('success', '', 

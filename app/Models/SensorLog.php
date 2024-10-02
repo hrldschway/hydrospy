@@ -13,6 +13,7 @@ class SensorLog extends Model
     'sensor_id',
     'message',
     'log_at',
+    'water_level',
     'wind_direction',
     'wind_speed',
     'rainfall_rate',
