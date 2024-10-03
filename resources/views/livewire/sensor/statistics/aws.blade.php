@@ -8,7 +8,7 @@
                             <div class="aws-stats-item-details-title">
                                 <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->wind_direction_degrees != null)
-                                        {{ formattedNumber($sensorLog->wind_direction_degrees) }}<span class="text-muted">%</span>
+                                        {{ formattedNumber($sensorLog->wind_direction_degrees) }}<span class="text-muted">&deg;</span>
                                     @else
                                         No data
                                     @endif

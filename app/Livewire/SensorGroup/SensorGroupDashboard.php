@@ -20,6 +20,11 @@ class SensorGroupDashboard extends Component
         $this->getSensors();
     }
 
+    public function getSensorLogs($sensorId)
+    {
+        return SensorLog::where('sensor_id', $sensorId);
+    }
+
     public function refresh() {
         $this->getSensors();
     }
@@ -30,17 +35,19 @@ class SensorGroupDashboard extends Component
             ->where('sensor_group_id', $this->sensorGroup->id)
             ->pluck('id');
 
-        return SensorLog::whereIn('sensor_id', $sensorIds)
-            ->orderByDesc('created_at');
+        return Sensor::whereIn('id', $sensorIds)
+            ->whereHas('sensorLogs', function ($query) {
+                $query->orderByDesc('created_at');
+            });
     }
 
     public function render()
     {
-        $sensorLogs = $this->getSensors()->get();
+        $sensors = $this->getSensors()->get();
 
         return view('livewire.sensor-group.sensor-group-dashboard', 
             compact(
-                'sensorLogs'
+                'sensors'
             )
         );
     }
