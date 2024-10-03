@@ -1,4 +1,4 @@
-<div>
+<div wire:poll.60s="refresh">
     <div class="card card-flush h-md-100 mb-6">
         <div class="card-header pt-5">
             <ul class="nav nav-pills nav-pills-custom position-relative mb-4 gap-5" role="tablist">
@@ -31,6 +31,14 @@
                     </a>
                 </li>
             </ul>
+            <div class="card-toolbar">
+                <span class="fs-4">
+                    <span class="text-muted fw-bold fs-5">UPDATED AT:</span>
+                    <span class="text-dark fw-bold">
+                        {{ date('h:i:s A', strtotime($sensorLog->created_at)) }}
+                    </span>
+                </span>
+            </div>
         </div>
         <div class="card-body pt-0">
             @switch($tabDisplay)
