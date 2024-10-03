@@ -74,7 +74,7 @@ Route::prefix('v1')->group(function () {
 
       Route::post('pinned-sensors/pin', [PinnedSensorController::class, 'pinSensor']);
 
-      Route::delete('pinned-sensors/{pinnedSensor}/unpin', [PinnedSensorController::class, 'unpinSensor'])->name('unpinSensor');
+      Route::delete('pinned-sensors/unpin', [PinnedSensorController::class, 'unpinSensor'])->name('unpinSensor');
     });
   });
 
