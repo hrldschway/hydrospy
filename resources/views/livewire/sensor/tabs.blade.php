@@ -34,8 +34,8 @@
             <div class="card-toolbar">
                 <span class="fs-4">
                     <span class="text-muted fw-bold fs-5">UPDATED AT:</span>
-                    <span class="text-dark fw-bold">
-                        {{ date('h:i:s A', strtotime($sensorLog->created_at)) }}
+                    <span class="text-dark fw-bold text-uppercase">
+                        {{ date('M j, Y h:i:s A', strtotime($sensorLog->created_at)) }}
                     </span>
                 </span>
             </div>
