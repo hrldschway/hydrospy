@@ -1,205 +1,268 @@
-<div>
-    <div class="row mb-6 mt-5">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-body mx-auto">
-                    <div class="d-flex justify-content-center align-items-center mb-2">
-                        @if($rainLevel > 2)
-                            <i class="fa-solid fa-triangle-exclamation text-{{ $color }} me-1"></i>
-                        @endif
-                        <span class="text-dark-75 fw-bold">Precipitation Level:</span>
-                        <span class="text-{{ $color }} fw-bolder level ms-1">{{ $precipitationLevel }}mm</span>
+<div wire:poll="refresh">
+    <div class="row mb-6">
+        <div class="aws">
+            <div class="aws-stats">
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->wind_direction_degrees != null)
+                                    {{ formattedNumber($sensorLog->wind_direction_degrees) }}<span class="text-muted">%</span>
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                            <span class="aws-stats-item-details-title-sub">
+                                {{ $sensorLog->wind_direction_label }}
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/bcaa9f3c-6446-47e0-9cab-9b1ac402a2db/" alt="">
                     </div>
-                    <div class="box level-{{ $rainLevel }} border-muted">
+                    <span class="aws-stats-item-label">
+                        Wind Direction
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->wind_speed_kph != null)
+                                    {{ formattedNumber($sensorLog->wind_speed_kph) }}<span class="text-muted">kph</span>
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                            <span class="aws-stats-item-details-title-sub">
+                                {{ $sensorLog->wind_speed_label }}
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5c555ad0-b003-4f49-8f49-c639193b3476/" alt="">
                     </div>
+                    <span class="aws-stats-item-label">
+                        Wind Speed
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->gust_kph != null)
+                                    {{ formattedNumber($sensorLog->gust_kph) }}<span class="text-muted">kph</span>
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5b82db0c-f272-4b23-9a06-bf74169f5f02/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Gust
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->rainfall_mm != null)
+                                    {{ formattedNumber($sensorLog->rainfall_mm) }}<span class="text-muted">mm</span>
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                            <span class="aws-stats-item-details-title-sub">
+                                {{ $sensorLog->rainfall_label }}
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/e37c8f9e-d56b-4a7f-ae5a-b3b3f7711cbc/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Rainfall
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->soil_moisture != null)
+                                    {{ formattedNumber($sensorLog->soil_moisture) }}
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/da319abd-4cff-400c-bdef-640753e674f9/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Soil Moisture
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->temperature != null)
+                                    {{ formattedNumber($sensorLog->temperature) }}<span class="text-muted">&deg;C</span>
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b8809796-f623-44ab-9a65-f3a83f6e3de5/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Temperature
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->humidity != null)
+                                    {{ formattedNumber($sensorLog->humidity) }}
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/d39f0e37-f77b-4310-816f-a9c62b6152f2/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Humidity
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->barometric_pressure != null)
+                                    {{ formattedNumber($sensorLog->barometric_pressure) }}
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/9db71a54-1a47-43b5-ad9a-ad7877b5b410/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Barometric Pressure
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->sea_level_pressure != null)
+                                    {{ formattedNumber($sensorLog->sea_level_pressure) }}
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/21a001c2-5f8a-4d86-8b43-2019c2929855/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Sea Level Pressure
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->vapor_pressure != null)
+                                    {{ formattedNumber($sensorLog->vapor_pressure) }}
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/7f8352ee-4727-439c-87a1-891ee90bd86e/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Vapor Pressure
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->vapor_pressure != null)
+                                    {{ formattedNumber($sensorLog->vapor_pressure) }}
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5d15c5df-cb1d-49af-b604-1ce9a000b625/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Pressure Trend
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->lightning_distance_km != null)
+                                    {{ formattedNumber($sensorLog->lightning_distance_km) }}
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/0d825905-d6ec-48ac-905d-2b8423f77446/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Lightning Distance
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->lightning_event_count != null)
+                                    {{ formattedNumber($sensorLog->lightning_event_count) }}
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5d15c5df-cb1d-49af-b604-1ce9a000b625/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Lightning Event Count
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                @if($sensorLog && $sensorLog->solar_radiation != null)
+                                    {{ formattedNumber($sensorLog->solar_radiation) }}
+                                @else
+                                    No data
+                                @endif
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b35cdce1-f8a8-4a59-a5d2-84cce372f8b9/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Solar Radiation
+                    </span>
+                </div>
+                <div class="aws-stats-item">
+                    <div class="aws-stats-item-details">
+                        <div class="aws-stats-item-details-title">
+                            <span class="aws-stats-item-details-title-main">
+                                0
+                            </span>
+                        </div>
+                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/75bac159-fa7e-4998-8737-22cbdbf31ef8/" alt="">
+                    </div>
+                    <span class="aws-stats-item-label">
+                        Heat Index
+                    </span>
                 </div>
             </div>
-        </div>
-        <div class="col-md-6 d-flex flex-column">
-            <a href="#" class="card bg-body hoverable card-xl-stretch mb-6">
-                <div class="card-body">
-                    <img src="https://ucarecdn.com/49226c68-19c7-42f3-8efd-c93a5fed5501/" class="h-30px" alt="">
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        23.7%                  
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Humidity     
-                    </div>
-                </div>
-            </a>
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                   <img src="https://ucarecdn.com/3e295545-fbe1-4c27-807d-c5166b8a03b6/" class="h-30px" alt="">
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        11%                  
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Soil Moisture     
-                    </div>
-                </div>
-            </a>
-        </div>
-    </div>
-    <div class="row mb-6">
-        <div class="col-md-4">
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                    <i class="fa-solid fa-temperature-low text-warning fs-2hx" style="height: 35.50px"></i>    
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        23.7&deg;C                  
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Temperature     
-                    </div>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                    <i class="ki-duotone ki-send text-success fs-2hx">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>    
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        349&deg;                  
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Wind Direction     
-                    </div>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                    <i class="ki-duotone ki-drop text-primary fs-2hx">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>    
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        20.3mm               
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Rainfall Rate    
-                    </div>
-                </div>
-            </a>
-        </div>
-    </div>
-
-    <div class="row mb-6">
-        <div class="col-md-4">
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                    <i class="fas fa-wind text-primary fs-2hx" style="height: 35.50px"></i>    
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        31.9                  
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Wind Speed     
-                    </div>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                    <i class="ki-duotone ki-sun text-warning fs-2hx">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                        <span class="path3"></span>
-                        <span class="path4"></span>
-                        <span class="path5"></span>
-                        <span class="path6"></span>
-                        <span class="path7"></span>
-                        <span class="path8"></span>
-                        <span class="path9"></span>
-                    </i>
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        30.9&deg;                  
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Heat Index    
-                    </div>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                    <i class="fas fa-fan text-danger fs-2hx" style="height: 35.50px"></i>
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        1013.5            
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Wind Pressure  
-                    </div>
-                </div>
-            </a>
-        </div>
-    </div>
-    <div class="row mb-6">
-        <div class="col-md-4">
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                    <img src="https://ucarecdn.com/5a5e3665-3719-40bb-a9d4-be95a3469910/" class="h-30px" alt="Lightning distance image.">
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        2934         
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Pressure
-                    </div>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                    <img src="https://ucarecdn.com/81d0f5cb-e5c3-4522-ab26-aca4662f7026/" class="h-30px" alt="Lightning count image.">
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        12           
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Lightning Count
-                    </div>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="#" class="card bg-body hoverable card-xl-stretch">
-                <div class="card-body">
-                    <img src="https://ucarecdn.com/3cd3da31-debe-4acf-b9d6-63906cb36382/" class="h-30px" alt="Lightning distance image.">
-            
-                    <div class="text-gray-900 fw-bold fs-2 mt-2">           
-                        4km         
-                    </div>
-            
-                    <div class="fw-semibold text-gray-400">
-                    Lightning Distance
-                    </div>
-                </div>
-            </a>
         </div>
     </div>
     <div class="row mb-6">
