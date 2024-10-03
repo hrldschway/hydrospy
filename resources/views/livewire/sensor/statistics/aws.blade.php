@@ -1,4 +1,4 @@
-<div>
+<div wire:poll.60s="refresh">
     @if($sensorLog)
         <div class="row mb-6">
             <div class="aws">
@@ -227,7 +227,7 @@
                                     @endif
                                 </span>
                             </div>
-                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5d15c5df-cb1d-49af-b604-1ce9a000b625/" alt="">
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b7e53c75-b24b-40c8-9ad7-4f53d3baf6dd/" alt="">
                         </div>
                         <span class="aws-stats-item-label">
                             Lightning Event Count
@@ -301,4 +301,66 @@
             </div>
         </div>
     </div>
+
+    <style>
+        .aws {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .aws-stats {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            -moz-columns: 5 20%;
+                columns: 5 20%;
+            gap: 10px;
+        }
+        .aws-stats-item {
+            width: 19%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            background-color: #fff;
+            border-radius: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+        }
+        .aws-stats-item-details {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .aws-stats-item-details-title {
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            line-height: 20px;
+        }
+        .aws-stats-item-details-title-main {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .aws-stats-item-details-title-sub {
+            font-size: 13px;
+            color: #777777;
+        }
+        .aws-stats-item-details-icon {
+            width: 30px;
+            height: 30px;
+        }
+        .aws-stats-item-label {
+            font-size: 13px;
+            color: #808080;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
 </div>
