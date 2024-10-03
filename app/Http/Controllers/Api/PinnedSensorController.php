@@ -76,14 +76,16 @@ class PinnedSensorController extends Controller
     }
   }
 
-  public function index()
+  public function index(Request $request)
   {
     try {
       $sensors = DB::table('sensors')
-        ->selectRaw('COUNT(sensors.id) as pinned_count')
-        ->selectRaw('sensors.type as type')
+        ->selectRaw('COUNT(sensors.id) as stat')
+        ->selectRaw('sensors.type as label')
         ->join('pinned_sensors', 'pinned_sensors.sensor_id', 'sensors.id')
-        ->groupBy('sensors.type')->get();
+        ->where('pinned_sensors.user_id', object_get($request->user(), 'id'))
+        ->groupBy('sensors.type')
+        ->get();
 
       return response()->json([
         'data' => $sensors
