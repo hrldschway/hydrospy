@@ -28,7 +28,7 @@ class PinnedSensorController extends Controller
       ]);
 
       if ($validator->fails()) {
-        return response()->json(['errors' => $validator->errors()], 400);
+        return response()->json(['errors' => $validator->errors()], 422);
       }
 
       DB::beginTransaction();
@@ -51,13 +51,12 @@ class PinnedSensorController extends Controller
 
   public function unpinSensor(Request $request)
   {
-
     try {
-      $pinnedSensor = PinnedSensor::where('sensor_id', $request->pinnedSensor)->first();
+      $pinnedSensor = PinnedSensor::where('sensor_id', $request->sensor_id)->first();
 
       if (!$pinnedSensor) {
         return response()->json([
-          'message' => 'Selected sensor does not exist.'
+          'message' => 'Selected sensor is not pinned.'
         ], 500);
       }
 
