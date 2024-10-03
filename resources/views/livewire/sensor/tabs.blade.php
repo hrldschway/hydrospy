@@ -1,4 +1,4 @@
-<div wire:poll.60s="refresh">
+<div wire:poll.20s="refresh">
     <div class="card card-flush h-md-100 mb-6">
         <div class="card-header pt-5">
             <ul class="nav nav-pills nav-pills-custom position-relative mb-4 gap-5" role="tablist">

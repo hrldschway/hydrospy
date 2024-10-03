@@ -1,4 +1,4 @@
-<div wire:poll="refresh">
+<div wire:poll.20s="refresh">
     <div class="dashboard">
         <a href="{{ route('sensorGroups.show', $sensorGroup->id) }}" class="position-absolute" style="top: 10px; right: 10px; z-index:999">
             <i class="ki-duotone ki-abstract-11 text-danger fs-2">
@@ -168,195 +168,7 @@
                                     </div>
                                 </div>       
                         @endswitch
-                        {{-- <div class="flood-container">
-                            <div class="flood-container-level text-dark bg-secondary">
-                                LEVEL 6
-                            </div>
-                            <div class="flood-container-level text-dark bg-secondary">
-                                LEVEL 5
-                            </div>
-                            <div class="flood-container-level text-dark bg-secondary">
-                                LEVEL 4
-                            </div>
-                            <div class="flood-container-level text-dark bg-secondary">
-                                LEVEL 3
-                            </div>
-                            <div class="flood-container-level text-dark bg-secondary">
-                                LEVEL 2
-                            </div>
-                            <div class="flood-container-level text-white bg-primary">
-                                LEVEL 1
-                            </div>
-                        </div> --}}
                     </div>
-                    {{-- <div class="col-md-3">
-                        <div class="card card-custom card-stretch mb-6">
-                            <div class="card-body">
-                                <div class="w-100 d-flex justify-content-center">
-                                    <div class="d-flex flex-column mb-2">
-                                        <span class="text-dark fw-bold">
-                                            {{ $sensorLog->sensor->code }}
-                                        </span>
-                                    </div>
-                                </div>
-                                @switch($sensorLog->water_level)
-                                    @case(1)
-                                        <div class="flood">
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 6
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 5
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 4
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 3
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 2
-                                            </div>
-                                            <div class="flood-level text-white bg-primary">
-                                                LEVEL 1
-                                            </div>
-                                        </div>
-                                        @break
-                                    @case(2)
-                                        <div class="flood">
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 6
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 5
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 4
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 3
-                                            </div>
-                                            <div class="flood-level text-white bg-primary">
-                                                LEVEL 2
-                                            </div>
-                                            <div class="flood-level text-white bg-primary">
-                                                LEVEL 1
-                                            </div>
-                                        </div>
-                                        @break
-                                    @case(3)
-                                        <div class="flood">
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 6
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 5
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 4
-                                            </div>
-                                            <div class="flood-level text-white bg-warning">
-                                                LEVEL 3
-                                            </div>
-                                            <div class="flood-level text-white bg-warning">
-                                                LEVEL 2
-                                            </div>
-                                            <div class="flood-level text-white bg-warning">
-                                                LEVEL 1
-                                            </div>
-                                        </div>
-                                        @break
-                                    @case(4)
-                                        <div class="flood">
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 6
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 5
-                                            </div>
-                                            <div class="flood-level text-white bg-warning">
-                                                LEVEL 4
-                                            </div>
-                                            <div class="flood-level text-white bg-warning">
-                                                LEVEL 3
-                                            </div>
-                                            <div class="flood-level text-white bg-warning">
-                                                LEVEL 2
-                                            </div>
-                                            <div class="flood-level text-white bg-warning">
-                                                LEVEL 1
-                                            </div>
-                                        </div>
-                                        @break
-                                    @case(5)
-                                        <div class="flood">
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 6
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 5
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 4
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 3
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 2
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 1
-                                            </div>
-                                        </div>
-                                        @break
-                                    @case(6)
-                                        <div class="flood">
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 6
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 5
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 4
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 3
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 2
-                                            </div>
-                                            <div class="flood-level text-white bg-danger">
-                                                LEVEL 1
-                                            </div>
-                                        </div>
-                                        @break
-                                    @default
-                                        <div class="flood">
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 6
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 5
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 4
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 3
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 2
-                                            </div>
-                                            <div class="flood-level text-dark bg-secondary">
-                                                LEVEL 1
-                                            </div>
-                                        </div>       
-                                @endswitch
-                            </div>
-                        </div>
-                    </div> --}}
                     @break
 
                 @case(App\Enums\SensorTypeEnum::AUTOMATED_WEATHER_STATION)
@@ -633,130 +445,130 @@
     </div>
 
     <style>
-    .dashboard {
-        width: 100vw;
-        height: 100vh;
-        display: flex;
-        align-items: center;
-        column-gap: 30px;
-        padding: 30px;
-        overflow-x: scroll !important;
-    }
-    
-    .dashboard::-webkit-scrollbar {
-        height: 0 !important;
-    }
-    
-    .weather {
-        min-width: calc(100vw - 60px);
-        height: 100%;
-        border-radius: 10px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 15px;
-    }
-    
-    .weather-title {
-        font-size: 20px;
-        font-weight: 600;
-        color: #2e2f2e;
-        margin-bottom: 30px;
-    }
-    
-    .weather-stats {
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        columns: 5 20%;
-        gap: 15px;
-    }
-    
-    .weather-stats-item {
-        width: 19%;
-        padding: 20px;
-        display: flex;
-        justify-content: space-between;
-        flex-direction: column;
-        background-color: #fff;
-        border-radius: 5px;
-        box-sizing: border-box;
-        border: 1px solid #ddd;
-    }
-    
-    .weather-stats-item-details {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 10px;
-    }
-    
-    .weather-stats-item-details-title {
-        margin-bottom: 10px;
-        display: flex;
-        flex-direction: column;
-        line-height: 22px;
-    }
-    
-    .weather-stats-item-details-title-main {
-        font-size: 30px;
-        font-weight: bold;
-    }
-    
-    .weather-stats-item-details-title-sub {
-        font-size: 15px;
-        color: #777777;
-    }
-    
-    .weather-stats-item-details-icon {
-        width: 80px;
-        height: 80px;
-    }
-    
-    .weather-stats-item-label {
-        font-size: 15px;
-        color: #808080;
-        font-weight: 600; 
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-    
-    .flood {
-        min-width: 400px;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 15px;
-    }
-    
-    .flood-title {
-        font-size: 20px;
-        font-weight: 600;
-        color: #2e2f2e;
-        margin-bottom: 30px;
-    }
-    
-    .flood-container {
-        width: 100%;
-        border: 5px solid #acacac;
-        border-radius: 10px;
-        display: flex;
-        flex-direction: column;
-        row-gap: 5px;
-        padding: 5px;
-    }
-    
-    .flood-container-level {
-        min-height: 75px;
-        width: 100%;
-        border-radius: 5px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-weight: 600;
-    }
+        .dashboard {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            column-gap: 30px;
+            padding: 30px;
+            overflow-x: scroll !important;
+        }
+        
+        .dashboard::-webkit-scrollbar {
+            height: 0 !important;
+        }
+        
+        .weather {
+            min-width: calc(100vw - 60px);
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+        
+        .weather-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2e2f2e;
+            margin-bottom: 30px;
+        }
+        
+        .weather-stats {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            columns: 5 20%;
+            gap: 15px;
+        }
+        
+        .weather-stats-item {
+            width: 19%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            background-color: #fff;
+            border-radius: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+        }
+        
+        .weather-stats-item-details {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .weather-stats-item-details-title {
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            line-height: 22px;
+        }
+        
+        .weather-stats-item-details-title-main {
+            font-size: 30px;
+            font-weight: bold;
+        }
+        
+        .weather-stats-item-details-title-sub {
+            font-size: 15px;
+            color: #777777;
+        }
+        
+        .weather-stats-item-details-icon {
+            width: 80px;
+            height: 80px;
+        }
+        
+        .weather-stats-item-label {
+            font-size: 15px;
+            color: #808080;
+            font-weight: 600; 
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .flood {
+            min-width: 400px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+        
+        .flood-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2e2f2e;
+            margin-bottom: 30px;
+        }
+        
+        .flood-container {
+            width: 100%;
+            border: 5px solid #acacac;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            row-gap: 5px;
+            padding: 5px;
+        }
+        
+        .flood-container-level {
+            min-height: 75px;
+            width: 100%;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
     </style>
 </div>
