@@ -1,4 +1,4 @@
-<x-default-layout>
+<x-blank-layout>
     @section('title')
         {{ $sensorGroup->name }} Dashboard
     @endsection
@@ -8,4 +8,4 @@
     @endsection
 
     @livewire('sensor-group.sensor-group-dashboard', ['sensorGroupId' => $sensorGroup->id])    
-</x-default-layout>
+</x-blank-layout>
