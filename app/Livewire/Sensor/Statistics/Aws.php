@@ -195,7 +195,8 @@ class Aws extends Component
 
     public function getSensorLog()
     {
-        return SensorLog::where('sensor_id', $this->sensor->id)->orderByDesc('log_at');
+        return SensorLog::where('sensor_id', $this->sensor->id)
+            ->orderByDesc('created_at');
     }
 
     public function refresh()

@@ -31,7 +31,7 @@ class SensorGroupDashboard extends Component
             ->pluck('id');
 
         return SensorLog::whereIn('sensor_id', $sensorIds)
-            ->orderBy('log_at');
+            ->orderByDesc('created_at');
     }
 
     public function render()
