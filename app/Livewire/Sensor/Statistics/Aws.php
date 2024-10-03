@@ -3,6 +3,7 @@
 namespace App\Livewire\Sensor\Statistics;
 
 use App\Models\Sensor;
+use App\Models\SensorLog;
 use Livewire\Component;
 
 class Aws extends Component
@@ -16,6 +17,7 @@ class Aws extends Component
     {
         $this->sensor = Sensor::find($sensorId);
         $this->initializePrecipitationLevel();
+        $this->getSensorLog();
     }
 
     public function initializePrecipitationLevel()
@@ -191,6 +193,16 @@ class Aws extends Component
             ->options([]);
     }
 
+    public function getSensorLog()
+    {
+        return SensorLog::where('sensor_id', $this->sensor->id)->orderByDesc('log_at');
+    }
+
+    public function refresh()
+    {
+        $this->getSensorLog();
+    }
+
     public function render()
     {
         $awsOne = $this->awsOne();
@@ -200,6 +212,8 @@ class Aws extends Component
         $awsFive = $this->awsFive();
         $awsSix = $this->awsSix();
 
+        $sensorLog = $this->getSensorLog()->first();
+
         return view('livewire.sensor.statistics.aws', 
             compact(
                 'awsOne',
@@ -207,7 +221,8 @@ class Aws extends Component
                 'awsThree',
                 'awsFour',
                 'awsFive',
-                'awsSix'
+                'awsSix',
+                'sensorLog'
             )
         );
     }
