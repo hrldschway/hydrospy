@@ -1,4 +1,4 @@
-<div wire:poll="refresh">
+<div>
     @if($sensorLog)
         <div class="row mb-6">
             <div class="aws">
