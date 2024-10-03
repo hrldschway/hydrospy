@@ -1,270 +1,272 @@
 <div wire:poll="refresh">
-    <div class="row mb-6">
-        <div class="aws">
-            <div class="aws-stats">
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->wind_direction_degrees != null)
-                                    {{ formattedNumber($sensorLog->wind_direction_degrees) }}<span class="text-muted">%</span>
-                                @else
-                                    No data
-                                @endif
-                            </span>
-                            <span class="aws-stats-item-details-title-sub">
-                                {{ $sensorLog->wind_direction_label }}
-                            </span>
+    @if($sensorLog)
+        <div class="row mb-6">
+            <div class="aws">
+                <div class="aws-stats">
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->wind_direction_degrees != null)
+                                        {{ formattedNumber($sensorLog->wind_direction_degrees) }}<span class="text-muted">%</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                                <span class="aws-stats-item-details-title-sub">
+                                    {{ $sensorLog->wind_direction_label }}
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/bcaa9f3c-6446-47e0-9cab-9b1ac402a2db/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/bcaa9f3c-6446-47e0-9cab-9b1ac402a2db/" alt="">
+                        <span class="aws-stats-item-label">
+                            Wind Direction
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Wind Direction
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->wind_speed_kph != null)
-                                    {{ formattedNumber($sensorLog->wind_speed_kph) }}<span class="text-muted">kph</span>
-                                @else
-                                    No data
-                                @endif
-                            </span>
-                            <span class="aws-stats-item-details-title-sub">
-                                {{ $sensorLog->wind_speed_label }}
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->wind_speed_kph != null)
+                                        {{ formattedNumber($sensorLog->wind_speed_kph) }}<span class="text-muted">kph</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                                <span class="aws-stats-item-details-title-sub">
+                                    {{ $sensorLog->wind_speed_label }}
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5c555ad0-b003-4f49-8f49-c639193b3476/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5c555ad0-b003-4f49-8f49-c639193b3476/" alt="">
+                        <span class="aws-stats-item-label">
+                            Wind Speed
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Wind Speed
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->gust_kph != null)
-                                    {{ formattedNumber($sensorLog->gust_kph) }}<span class="text-muted">kph</span>
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->gust_kph != null)
+                                        {{ formattedNumber($sensorLog->gust_kph) }}<span class="text-muted">kph</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5b82db0c-f272-4b23-9a06-bf74169f5f02/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5b82db0c-f272-4b23-9a06-bf74169f5f02/" alt="">
+                        <span class="aws-stats-item-label">
+                            Gust
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Gust
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->rainfall_mm != null)
-                                    {{ formattedNumber($sensorLog->rainfall_mm) }}<span class="text-muted">mm</span>
-                                @else
-                                    No data
-                                @endif
-                            </span>
-                            <span class="aws-stats-item-details-title-sub">
-                                {{ $sensorLog->rainfall_label }}
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->rainfall_mm != null)
+                                        {{ formattedNumber($sensorLog->rainfall_mm) }}<span class="text-muted">mm</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                                <span class="aws-stats-item-details-title-sub">
+                                    {{ $sensorLog->rainfall_label }}
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/e37c8f9e-d56b-4a7f-ae5a-b3b3f7711cbc/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/e37c8f9e-d56b-4a7f-ae5a-b3b3f7711cbc/" alt="">
+                        <span class="aws-stats-item-label">
+                            Rainfall
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Rainfall
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->soil_moisture != null)
-                                    {{ formattedNumber($sensorLog->soil_moisture) }}
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->soil_moisture != null)
+                                        {{ formattedNumber($sensorLog->soil_moisture) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/da319abd-4cff-400c-bdef-640753e674f9/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/da319abd-4cff-400c-bdef-640753e674f9/" alt="">
+                        <span class="aws-stats-item-label">
+                            Soil Moisture
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Soil Moisture
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->temperature != null)
-                                    {{ formattedNumber($sensorLog->temperature) }}<span class="text-muted">&deg;C</span>
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->temperature != null)
+                                        {{ formattedNumber($sensorLog->temperature) }}<span class="text-muted">&deg;C</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b8809796-f623-44ab-9a65-f3a83f6e3de5/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b8809796-f623-44ab-9a65-f3a83f6e3de5/" alt="">
+                        <span class="aws-stats-item-label">
+                            Temperature
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Temperature
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->humidity != null)
-                                    {{ formattedNumber($sensorLog->humidity) }}
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->humidity != null)
+                                        {{ formattedNumber($sensorLog->humidity) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/d39f0e37-f77b-4310-816f-a9c62b6152f2/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/d39f0e37-f77b-4310-816f-a9c62b6152f2/" alt="">
+                        <span class="aws-stats-item-label">
+                            Humidity
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Humidity
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->barometric_pressure != null)
-                                    {{ formattedNumber($sensorLog->barometric_pressure) }}
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->barometric_pressure != null)
+                                        {{ formattedNumber($sensorLog->barometric_pressure) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/9db71a54-1a47-43b5-ad9a-ad7877b5b410/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/9db71a54-1a47-43b5-ad9a-ad7877b5b410/" alt="">
+                        <span class="aws-stats-item-label">
+                            Barometric Pressure
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Barometric Pressure
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->sea_level_pressure != null)
-                                    {{ formattedNumber($sensorLog->sea_level_pressure) }}
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->sea_level_pressure != null)
+                                        {{ formattedNumber($sensorLog->sea_level_pressure) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/21a001c2-5f8a-4d86-8b43-2019c2929855/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/21a001c2-5f8a-4d86-8b43-2019c2929855/" alt="">
+                        <span class="aws-stats-item-label">
+                            Sea Level Pressure
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Sea Level Pressure
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->vapor_pressure != null)
-                                    {{ formattedNumber($sensorLog->vapor_pressure) }}
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->vapor_pressure != null)
+                                        {{ formattedNumber($sensorLog->vapor_pressure) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/7f8352ee-4727-439c-87a1-891ee90bd86e/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/7f8352ee-4727-439c-87a1-891ee90bd86e/" alt="">
+                        <span class="aws-stats-item-label">
+                            Vapor Pressure
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Vapor Pressure
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->vapor_pressure != null)
-                                    {{ formattedNumber($sensorLog->vapor_pressure) }}
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->vapor_pressure != null)
+                                        {{ formattedNumber($sensorLog->vapor_pressure) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5d15c5df-cb1d-49af-b604-1ce9a000b625/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5d15c5df-cb1d-49af-b604-1ce9a000b625/" alt="">
+                        <span class="aws-stats-item-label">
+                            Pressure Trend
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Pressure Trend
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->lightning_distance_km != null)
-                                    {{ formattedNumber($sensorLog->lightning_distance_km) }}
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->lightning_distance_km != null)
+                                        {{ formattedNumber($sensorLog->lightning_distance_km) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/0d825905-d6ec-48ac-905d-2b8423f77446/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/0d825905-d6ec-48ac-905d-2b8423f77446/" alt="">
+                        <span class="aws-stats-item-label">
+                            Lightning Distance
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Lightning Distance
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->lightning_event_count != null)
-                                    {{ formattedNumber($sensorLog->lightning_event_count) }}
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->lightning_event_count != null)
+                                        {{ formattedNumber($sensorLog->lightning_event_count) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5d15c5df-cb1d-49af-b604-1ce9a000b625/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5d15c5df-cb1d-49af-b604-1ce9a000b625/" alt="">
+                        <span class="aws-stats-item-label">
+                            Lightning Event Count
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Lightning Event Count
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                @if($sensorLog && $sensorLog->solar_radiation != null)
-                                    {{ formattedNumber($sensorLog->solar_radiation) }}
-                                @else
-                                    No data
-                                @endif
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->solar_radiation != null)
+                                        {{ formattedNumber($sensorLog->solar_radiation) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b35cdce1-f8a8-4a59-a5d2-84cce372f8b9/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b35cdce1-f8a8-4a59-a5d2-84cce372f8b9/" alt="">
+                        <span class="aws-stats-item-label">
+                            Solar Radiation
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Solar Radiation
-                    </span>
-                </div>
-                <div class="aws-stats-item">
-                    <div class="aws-stats-item-details">
-                        <div class="aws-stats-item-details-title">
-                            <span class="aws-stats-item-details-title-main">
-                                0
-                            </span>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    0
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/75bac159-fa7e-4998-8737-22cbdbf31ef8/" alt="">
                         </div>
-                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/75bac159-fa7e-4998-8737-22cbdbf31ef8/" alt="">
+                        <span class="aws-stats-item-label">
+                            Heat Index
+                        </span>
                     </div>
-                    <span class="aws-stats-item-label">
-                        Heat Index
-                    </span>
                 </div>
             </div>
         </div>
-    </div>
+    @endif
     <div class="row mb-6">
         <div class="col-md-4">
             <div style="width:100%;">
