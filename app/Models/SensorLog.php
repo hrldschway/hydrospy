@@ -14,15 +14,23 @@ class SensorLog extends Model
     'message',
     'log_at',
     'water_level',
-    'wind_direction',
-    'wind_speed',
-    'rainfall_rate',
+    'wind_direction_degrees',
+    'wind_direction_label',
+    'wind_speed_kph',
+    'wind_speed_label',
+    'gust_kph',
+    'rainfall_mm',
+    'rainfall_label',
     'soil_moisture',
     'temperature',
     'humidity',
-    'pressure',
-    'lightning_count',
-    'lightning_distance'
+    'barometric_pressure',
+    'sea_level_pressure',
+    'vapor_pressure',
+    'pressure_trend',
+    'lightning_distance_km',
+    'lightning_event_count',
+    'solar_radiation'
   ];
 
   protected $casts = [
