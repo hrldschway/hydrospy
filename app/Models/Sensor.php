@@ -15,6 +15,7 @@ class Sensor extends Model
     use HasAddress, HasFactory;
 
     protected $fillable = [
+        'sensor_group_id',
         'code',
         'type',
         'end_user',
@@ -62,6 +63,11 @@ class Sensor extends Model
     public function pinnedSensors()
     {
         return $this->hasMany(PinnedSensor::class);
+    }
+
+    public function sensorGroup()
+    {
+        return $this->belongsTo(SensorGroup::class);
     }
 
     protected static function booted()

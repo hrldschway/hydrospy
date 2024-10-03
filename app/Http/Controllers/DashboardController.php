@@ -57,4 +57,9 @@ class DashboardController extends Controller
                 ]
             ])->options([]);
     }
+
+    public function fullscreenMap()
+    {
+        return view('pages.dashboards.map-fullscreen');
+    }
 }

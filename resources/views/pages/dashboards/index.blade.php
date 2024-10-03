@@ -131,21 +131,9 @@
         <div class="col-md-6">
             <div class="card card-flush h-md-100">
                 <div class="card-body d-flex flex-column justify-content-between bgi-no-repeat bgi-size-cover bgi-position-x-center pb-0">
-                    <div id="map" class="w-100 h-100"></div>
+                    @livewire('dashboard.map')
                 </div>
             </div>
         </div>
     </div>
-
-    @push('scripts')
-        <script>
-            var map = L.map('map').setView([9.26748, 118.40485], 16);
-
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
-            
-            L.marker([9.26748, 118.40485]).addTo(map)
-        </script>  
-    @endpush
 </x-default-layout>

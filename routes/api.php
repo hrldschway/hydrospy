@@ -50,16 +50,16 @@ Route::prefix('v1')->group(function () {
     Route::get('advisories/{advisory}', [AdvisoryController::class, 'show'])->name('show');
   });
 
+  Route::name('sensor-logs.')->group(function () {
+    Route::post('sensor-logs', [SensorLogController::class, 'create'])->name('create');
+  });
+
   Route::middleware('auth:sanctum')->group(function () {
 
     Route::name('sensors.')->group(function () {
       Route::get('sensors/search/{code}', [SensorController::class, 'searchByCode'])->name('searchByCode');
       Route::get('sensors/{sensor}/sensor-logs', [SensorController::class, 'sensorLogs'])->name('sensorLogs');
       //   Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
-    });
-
-    Route::name('sensor-logs.')->group(function () {
-      Route::post('sensor-logs', [SensorLogController::class, 'create'])->name('create');
     });
 
     Route::name('notifications.')->group(function () {
