@@ -7,5 +7,5 @@
         {{ Breadcrumbs::render('sensorGroup.index') }}
     @endsection
 
-    @livewire('sensor-group.sensor-group-list')
+    @livewire('sensor-group.sensor-group-index')
 </x-default-layout>
