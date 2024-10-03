@@ -16,7 +16,7 @@
                             {{ $sensorLog->message }}    
                         </td>  
                         <td>
-                            {{ date('F j, Y h:i A', strtotime($sensorLog->created_at)) }}    
+                            {{ date('F j, Y h:i:s A', strtotime($sensorLog->created_at)) }}    
                         </td>    
                     </tr>
                 @endforeach                
