@@ -1,4 +1,4 @@
-<div wire:poll.20s="refresh">
+<div wire:poll.10s="refresh">
     <div class="dashboard">
         <a href="{{ route('sensorGroups.show', $sensorGroup->id) }}" class="position-absolute" style="top: 10px; right: 10px; z-index:999">
             <i class="ki-duotone ki-abstract-11 text-danger fs-2">
