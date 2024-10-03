@@ -3,6 +3,7 @@
 namespace App\Livewire\Sensor;
 
 use App\Models\Sensor;
+use App\Models\SensorLog;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
 
@@ -20,6 +21,7 @@ class Tabs extends Component
     public function mount($sensorId)
     {
         $this->sensor = Sensor::find($sensorId);
+        $this->getSensorLog();
     }
 
     public function changeTabDisplay($value)
@@ -27,8 +29,22 @@ class Tabs extends Component
         $this->tabDisplay = $value;
     }
 
+    public function refresh()
+    {
+        $this->getSensorLog();
+    }
+
+    public function getSensorLog()
+    {
+        return SensorLog::where('sensor_id', $this->sensor->id)
+            ->orderByDesc('created_at');
+    }
+
     public function render()
     {
-        return view('livewire.sensor.tabs');
+        $sensorLog = $this->getSensorLog()->first();
+
+        return view('livewire.sensor.tabs', 
+            compact('sensorLog'));
     }
 }

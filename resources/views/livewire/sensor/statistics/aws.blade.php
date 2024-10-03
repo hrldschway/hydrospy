@@ -309,13 +309,15 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            padding-right: 0;
         }
         .aws-stats {
             width: 100%;
             display: flex;
             flex-wrap: wrap;
-            -moz-columns: 5 20%;
-                columns: 5 20%;
+            -webkit-columns: 5 21%; 
+            -moz-columns: 5 21%;
+            columns: 5 21%;
             gap: 10px;
         }
         .aws-stats-item {
