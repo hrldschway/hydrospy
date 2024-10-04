@@ -186,7 +186,7 @@
                             </span>
                             <span class="fs-6" style="margin-bottom: 30px">
                                 <span class="text-muted">UPDATED AT:</span>
-                                <span class="fw-bold text-uppercase">{{ date('M j, Y H:i:s A', strtotime($sensorLog->created_at)) }}</span>
+                                <span class="fw-bold text-uppercase">{{ date('M j, Y h:i:s A', strtotime($sensorLog->created_at)) }}</span>
                             </span>
                             <div class="weather-stats">
                                 <div class="weather-stats-item card">
