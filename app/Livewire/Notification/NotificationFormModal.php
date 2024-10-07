@@ -6,6 +6,7 @@ use App\Livewire\Components\Select\SelectBarangay;
 use App\Livewire\Components\Select\SelectMunicipality;
 use App\Models\Notification;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use LivewireUI\Modal\ModalComponent;
 
@@ -57,7 +58,8 @@ class NotificationFormModal extends ModalComponent
 
   public function save()
   {
-    $validated = $this->validate();
+    $this->validate();
+    $user = Auth::user();
 
     $statusMessage = $this->notificationId
       ? 'The notifiication was updated.'
@@ -67,9 +69,9 @@ class NotificationFormModal extends ModalComponent
       'title' => $this->title,
       'message' => $this->message,
       'url' => '',
-      'province_id' => $this->provinceId,
-      'city_id' => $this->cityId != null ? $this->cityId : null,
-      'barangay_id' => $this->barangayId != null ? $this->barangayId : null
+      'province_id' => $user->province_id != null ? $user->province_id : null,
+      'city_id' => $user->city_id != null ? $user->city_id : null,
+      'barangay_id' => $user->barangay_id != null ? $user->barangay_id : null
     ]);
 
     $notification->data = json_encode([

@@ -4,13 +4,33 @@ namespace App\Http\Controllers;
 
 use App\Enums\SensorTypeEnum;
 use App\Models\Sensor;
+use App\Models\SensorLog;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
     public function getUsers()
     {
-        return User::orderBy('name');
+        $user = Auth::user();
+        $query =  User::orderBy('name');
+
+        if ($user->barangay_id != null) {
+            $query->where('barangay_id', $user->barangay_id)
+                ->where('city_id', $user->city_id)
+                ->where('province_id', $user->province_id);
+        }
+
+        if ($user->city_id != null && $user->barangay_id == null) {
+            $query->where('city_id', $user->city_id)
+                ->where('province_id', $user->province_id);
+        }
+
+        if ($user->province_id != null && $user->city_id == null && $user->barangay_id == null) {
+            $query->where('province_id', $user->province_id);
+        }
+
+        return $query;
     }
 
     public function index()
@@ -28,6 +48,8 @@ class DashboardController extends Controller
 
         $installedSensors = $this->installedSensors($fewsSensorsCount, $ssewsSensorsCount, $awsSensorsCount, $lewsSensorsCount);
 
+        $sensorLogs = SensorLog::latest()->take(3)->get();
+
         return view('pages/dashboards.index', 
             compact(
                 'activeUsers', 
@@ -38,7 +60,8 @@ class DashboardController extends Controller
                 'awsSensorsCount',
                 'ssewsSensorsCount',
                 'lewsSensorsCount',
-                'installedSensors'
+                'installedSensors',
+                'sensorLogs'
             )
         );
     }
