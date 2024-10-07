@@ -59,7 +59,7 @@ Route::prefix('v1')->group(function () {
     Route::name('sensors.')->group(function () {
       Route::get('sensors/search/{code}', [SensorController::class, 'searchByCode'])->name('searchByCode');
       Route::get('sensors/{sensor}/sensor-logs', [SensorController::class, 'sensorLogs'])->name('sensorLogs');
-      //   Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
+      Route::get('sensors/{sensor}/latest-log', [SensorController::class, 'latestLog'])->name('latestLog');
     });
 
     Route::name('notifications.')->group(function () {
