@@ -2,11 +2,9 @@
 
 namespace App\Livewire\Advisory;
 
-use App\Livewire\Components\Select\SelectBarangay;
-use App\Livewire\Components\Select\SelectMunicipality;
 use App\Models\Advisory;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use LivewireUI\Modal\ModalComponent;
 
@@ -16,18 +14,6 @@ class AdvisoryFormModal extends ModalComponent
 
   public $advisoryId;
   public $title, $details, $datePublished;
-  public $modalId = 'address-form';
-  public $provinceId, $cityId, $barangayId;
-
-  protected function getListeners()
-  {
-    return [
-      'refresh' => '$refresh',
-      'selectedProvinceChanged' => 'getSelectedProvince',
-      'selectedCityChanged' => 'getSelectedCity',
-      'selectedBarangayChanged' => 'getSelectedBarangay'
-    ];
-  }
 
   protected function rules()
   {
@@ -38,50 +24,29 @@ class AdvisoryFormModal extends ModalComponent
     ];
   }
 
-  public function getSelectedProvince($value)
-  {
-    $this->provinceId = Arr::get($value, 'selectedProvince');
-    $this->dispatch('updateProvinceId', ['provinceId' => Arr::get($value, 'selectedProvince')])
-      ->to(SelectMunicipality::class);
-  }
-
-  public function getSelectedCity($value)
-  {
-    $this->cityId = Arr::get($value, 'selectedCity');
-    $this->dispatch('updateCityId', ['cityId' => Arr::get($value, 'selectedCity')])
-      ->to(SelectBarangay::class);
-  }
-
-  public function getSelectedBarangay($value)
-  {
-    $this->barangayId = Arr::get($value, 'selectedBarangay');
-  }
-
-
   public function save()
   {
     $this->validate();
+    $user = Auth::user();
 
     $statusMessage = $this->advisoryId
       ? 'The advisory was updated.'
       : 'The advisory was created.';
 
-    $advisory = Advisory::updateOrCreate(['id' => $this->advisoryId], [
+    Advisory::updateOrCreate(['id' => $this->advisoryId], [
       'user_id' => auth()->user()->id,
       'title' => $this->title,
       'details' => $this->details,
       'date_published' => Carbon::parse($this->datePublished)->format('Y-m-d H:i:s'),
-      'province_id' => $this->provinceId,
-      'city_id' => $this->cityId != null ? $this->cityId : null,
-      'barangay_id' => $this->barangayId != null ? $this->barangayId : null
+      'province_id' => $user->province_id != null ? $user->province_id : null,
+      'city_id' => $user->city_id != null ? $user->city_id : null,
+      'barangay_id' => $user->barangay_id != null ? $user->barangay_id : null
     ]);
 
     $this->dispatch('refreshDatatable')->to(AdvisoryDatatable::class);
 
     $this->closeModal();
-    $this->alert(
-      'success',
-      '',
+    $this->alert('success', '',
       [
         'position' => 'center',
         'timer' => 3000,
@@ -99,18 +64,6 @@ class AdvisoryFormModal extends ModalComponent
       $this->title = $advisory->title;
       $this->details = $advisory->details;
       $this->datePublished = $advisory->date_published->format('m/d/Y H:i');
-
-      if ($advisory->province_id != null) {
-        $this->provinceId = $advisory->province_id;
-      }
-
-      if ($advisory->city_id != null) {
-        $this->cityId = $advisory->city_id;
-      }
-
-      if ($advisory->barangay_id != null) {
-        $this->barangayId = $advisory->barangay_id;
-      }
     }
   }
 
