@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\SensorTypeEnum;
 use App\Models\Sensor;
+use App\Models\SensorLog;
 use App\Models\User;
 
 class DashboardController extends Controller
@@ -28,6 +29,8 @@ class DashboardController extends Controller
 
         $installedSensors = $this->installedSensors($fewsSensorsCount, $ssewsSensorsCount, $awsSensorsCount, $lewsSensorsCount);
 
+        $sensorLogs = SensorLog::latest()->take(3)->get();
+
         return view('pages/dashboards.index', 
             compact(
                 'activeUsers', 
@@ -38,7 +41,8 @@ class DashboardController extends Controller
                 'awsSensorsCount',
                 'ssewsSensorsCount',
                 'lewsSensorsCount',
-                'installedSensors'
+                'installedSensors',
+                'sensorLogs'
             )
         );
     }
