@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\SensorLogCollection;
+use App\Http\Resources\SensorLogResource;
 use App\Http\Resources\SensorResource;
 use App\Models\Sensor;
 use App\Models\SensorLog;
@@ -34,6 +35,14 @@ class SensorController extends Controller
         'message' => $th
       ], 500);
     }
+  }
+
+  public function latestLog(Request $request, Sensor $sensor)
+  {
+    $latestLog = SensorLog::where('sensor_id', $sensor->id)
+      ->latest()->first();
+
+    return response()->json(['data' => new SensorLogResource($latestLog)]);
   }
 
   public function sensorLogs(Request $request, Sensor $sensor)
