@@ -23,7 +23,7 @@
             </div>
         </div>
     
-        <div class="card-body">
+        <div class="card-body pt-5">
             <div class="table-responsive">
                 <table class="table table-rounded table-flush">
                     <tbody>
@@ -64,19 +64,34 @@
             </div>
         </div>
     
-        <div class="card-body">
-            <ul class="list-group list-group-flush">
-                @foreach ($sensors as $sensor)
-                    <li class="list-group-item d-flex justify-content-between">
-                        <a href="{{ route('sensors.show', $sensor->id) }}" class="text-dark-75 text-hover-primary">
-                            {{ $sensor->code }}
-                        </a>
-                        <span wire:click="detach({{ $sensor->id }})" class="cursor-pointer">
-                            {!! getIcon('abstract-11', 'text-danger fs-2', '', 'i') !!}
-                        </span>
-                    </li>
-                @endforeach
-            </ul>
+        <div class="card-body pt-5">
+            <div class="table-responsive">
+                <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
+                    <thead>
+                        <th class="text-uppercase fw-bold text-muted">
+                            Code
+                        </th>
+                        <th class="text-uppercase fw-bold text-muted">
+                        </th>
+                    </thead>
+                    <tbody>  
+                        @foreach ($sensors as $sensor)
+                            <tr>
+                                <td>
+                                    <a href="{{ route('sensors.show', $sensor->id) }}" class="text-dark-75 text-hover-primary">
+                                        {{ $sensor->code }}
+                                    </a>
+                                </td>  
+                                <td class="text-end">
+                                    <span wire:click="detach({{ $sensor->id }})" class="cursor-pointer">
+                                        {!! getIcon('abstract-11', 'text-danger fs-2', '', 'i') !!}
+                                    </span>
+                                </td>    
+                            </tr>
+                        @endforeach                
+                    </tbody>
+                </table>
+            </div>
     
             @if ($sensors->isEmpty())
                 <div class="d-flex flex-column justify-content-center gap-5">
@@ -87,12 +102,6 @@
                         <h4 class="lead">
                             No Sensor Associated with this Sensor Group
                         </h4>
-                    </div>
-                    <div class="text-center">
-                        <button wire:click="$dispatch('openModal', { component: 'sensor-group.sensor-group-attach-sensor', arguments: { sensorGroupId: {{ $sensorGroup->id }}} })"
-                            class="btn btn-sm text-center btn-primary" type="button">
-                            Attach Sensor
-                        </button>
                     </div>
                 </div>
             @endif
