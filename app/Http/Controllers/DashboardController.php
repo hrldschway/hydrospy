@@ -7,6 +7,7 @@ use App\Models\Sensor;
 use App\Models\SensorLog;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -48,8 +49,6 @@ class DashboardController extends Controller
 
         $installedSensors = $this->installedSensors($fewsSensorsCount, $ssewsSensorsCount, $awsSensorsCount, $lewsSensorsCount);
 
-        $sensorLogs = SensorLog::latest()->take(3)->get();
-
         return view('pages/dashboards.index', 
             compact(
                 'activeUsers', 
@@ -61,7 +60,6 @@ class DashboardController extends Controller
                 'ssewsSensorsCount',
                 'lewsSensorsCount',
                 'installedSensors',
-                'sensorLogs'
             )
         );
     }
