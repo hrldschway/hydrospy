@@ -51,6 +51,16 @@
             </div>
 
             <div class="menu-item">
+                <a class="menu-link {{ request()->routeIs('incident-reports.*') ? 'active' : '' }}"
+                    href="{{ route('incident-reports.index') }}">
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-list"></i>
+                    </span>
+                    <span class="menu-title">Incident Reports</span>
+                </a>
+            </div>
+
+            <div class="menu-item">
                 <a class="menu-link {{ request()->routeIs('advisories.*') ? 'active' : '' }}"
                     href="{{ route('advisories.index') }}">
                     <span class="menu-icon">

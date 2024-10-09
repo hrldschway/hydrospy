@@ -7,6 +7,7 @@ use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\IncidentReportController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SensorController;
 use App\Http\Controllers\SensorGroupController;
@@ -69,6 +70,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::name('advisories.')->group(function () {
     Route::get('advisories', [AdvisoryController::class, 'index'])->name('index');
     Route::get('advisories/{advisory}', [AdvisoryController::class, 'show'])->name('show');
+  });
+
+  Route::name('incident-reports.')->group(function () {
+    Route::get('incident-reports', [IncidentReportController::class, 'index'])->name('index');
   });
 
   Route::name('users.')->group(function () {
