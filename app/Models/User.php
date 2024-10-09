@@ -118,4 +118,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->morphOne(File::class, 'file');
     }
+
+    public function incidentReports()
+    {
+        return $this->hasMany(IncidentReport::class);
+    }
 }
