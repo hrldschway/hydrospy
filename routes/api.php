@@ -5,6 +5,7 @@ use App\Actions\SampleRoleApi;
 use App\Actions\SampleUserApi;
 use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\api\IncidentReportController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PinnedSensorController;
 use App\Http\Controllers\Api\SensorController;
@@ -67,6 +68,12 @@ Route::prefix('v1')->group(function () {
       Route::get('notifications/{notification}/send', [NotificationController::class, 'sendPushNotification'])->name('sendPushNotification');
 
       Route::post('notifications/store-expo-push-token', [NotificationController::class, 'storeExpoPushToken'])->name('storeExpoPushToken');
+    });
+
+    Route::name('incident-reports.')->group(function () {
+      Route::get('incident-reports', [IncidentReportController::class, 'index'])->name('index');
+      Route::get('incident-reports/{incidentReport}', [IncidentReportController::class, 'show'])->name('show');
+      Route::post('incident-reports/create', [IncidentReportController::class, 'create'])->name('create');
     });
 
     Route::name('pinned-sensors.')->group(function () {
