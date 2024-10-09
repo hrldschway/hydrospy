@@ -47,7 +47,7 @@
                             <a href="{{ route('user-management.users.show', $user->id) }}">
                                 @if ($user->profile_photo_path)
                                     <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{ $user->name }}">
-                                        <img src="{{ $user->profile_photo_path }}" alt="Logo">
+                                        <img src="{{ $user->profile_photo_path }}" alt="Logo" style="object-fit: cover">
                                     </div>
                                 @else
                                     <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{ $user->name }}">
