@@ -32,13 +32,13 @@ class IncidentReportDatatable extends DataTableComponent
     {
         return [
             Column::make('ID', 'id')->hideIf(true),
-            Column::make('User', 'user.name')->searchable()->sortable(),
-            Column::make('Details', 'details'),
+            Column::make('Reported By', 'user.name')->searchable()->sortable(),
+            Column::make('Status', 'status'),
             Column::make('Address', 'address'),
             DateColumn::make('Date Reported', 'report_at')->outputFormat('F j, Y h:i:s A')->sortable(),
             Column::make('')
             ->label(function ($row, Column $column) {
-                return view('livewire.incident-report.incident-report-datatable', ['incident-report' => $row])->render();
+                return view('livewire.incident-report.incident-report-datatable', ['incidentReport' => $row])->render();
             })->html()
         ];
     }
