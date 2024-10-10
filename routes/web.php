@@ -74,6 +74,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
   Route::name('incident-reports.')->group(function () {
     Route::get('incident-reports', [IncidentReportController::class, 'index'])->name('index');
+    Route::get('incident-reports/report-types', [IncidentReportController::class, 'reportTypes'])->name('reportTypes');
+    Route::get('incident-reports/report-types-select', [IncidentReportController::class, 'getReportTypes'])->name('getReportTypes');
+    Route::get('incident-reports/{incidentReport}', [IncidentReportController::class, 'show'])->name('show');
   });
 
   Route::name('users.')->group(function () {
