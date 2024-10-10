@@ -11,12 +11,15 @@ class IncidentReport extends Model
 
     protected $fillable = [
         'user_id',
+        'report_type_id',
         'details',
         'media',
+        'status',
         'address',
         'report_at',
         'latitude',
-        'longitude'
+        'longitude',
+        'rejection_reason'
     ];
 
     protected $casts = [
@@ -26,5 +29,10 @@ class IncidentReport extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function reportType()
+    {
+        return $this->belongsTo(ReportType::class);
     }
 }

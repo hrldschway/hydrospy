@@ -50,14 +50,35 @@
                 </div>
             </div>
 
-            <div class="menu-item">
-                <a class="menu-link {{ request()->routeIs('incident-reports.*') ? 'active' : '' }}"
-                    href="{{ route('incident-reports.index') }}">
+            <div data-kt-menu-trigger="click"
+                class="menu-item menu-accordion {{ request()->routeIs('incident-reports.*') ? 'here show' : '' }}">
+                <span class="menu-link">
                     <span class="menu-icon">
-                        <i class="fa-solid fa-list"></i>
+                        <i class="fa-solid fa-tower-broadcast"></i>
                     </span>
                     <span class="menu-title">Incident Reports</span>
-                </a>
+                    <span class="menu-arrow"></span>
+                </span>
+                <div class="menu-sub menu-sub-accordion">
+                    <div class="menu-item">
+                        <a class="menu-link {{ request()->routeIs('incident-reports.index', 'incident-reports.show') ? 'active' : '' }}"
+                            href="{{ route('incident-reports.index') }}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Overview</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link {{ request()->routeIs('incident-reports.reportTypes') ? 'active' : '' }}"
+                            href="{{ route('incident-reports.reportTypes') }}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Report Types</span>
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <div class="menu-item">
