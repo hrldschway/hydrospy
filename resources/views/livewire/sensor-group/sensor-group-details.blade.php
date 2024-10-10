@@ -7,7 +7,7 @@
                 </h3>
             </div>
             <div class="card-toolbar">
-                <a href="{{ route('sensorGroups.dashboard', $sensorGroup->id) }}" class="btn btn-light-primary btn-sm me-5">
+                <a href="{{ route('sensorGroups.dashboard', $sensorGroup->id) }}" class="btn btn-light-primary btn-sm me-2">
                     <i class="ki-duotone ki-chart-simple-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
@@ -18,7 +18,10 @@
                 </a>
                 <span wire:click="$dispatch('openModal', { component: 'sensor-group.sensor-group-form-modal', arguments: { sensorGroupId: {{ $sensorGroup->id }}} })"
                     class="cursor-pointer">
-                    {!! getIcon('pencil', 'text-primary fs-2', '', 'i') !!}
+                    <i class="ki-duotone ki-notepad-edit text-primary fs-2hx">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
                 </span>
             </div>
         </div>
