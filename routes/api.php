@@ -78,6 +78,7 @@ Route::prefix('v1')->group(function () {
 
     Route::name('pinned-sensors.')->group(function () {
       Route::get('pinned-sensors', [PinnedSensorController::class, 'index'])->name('index');
+      Route::get('pinned-sensors/locations', [PinnedSensorController::class, 'getPinnedSensorLocations'])->name('getPinnedSensorLocations');
 
       Route::post('pinned-sensors/pin', [PinnedSensorController::class, 'pinSensor']);
 

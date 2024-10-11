@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PinnedSensorCollection;
 use App\Models\PinnedSensor;
+use App\Models\Sensor;
 use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
@@ -98,5 +99,22 @@ class PinnedSensorController extends Controller
     $pinnedSensors = $user->pinnedSensors()->orderByDesc('created_at')->paginate();
 
     return response()->json(new PinnedSensorCollection($pinnedSensors));
+  }
+
+  public function getPinnedSensorLocations(Request $request)
+  {
+    $pinnedSensorLocations = Sensor::selectRaw("TRIM(TRAILING '.' FROM TRIM(TRAILING '0' from sensors.latitude)) AS latitude")
+      ->selectRaw("TRIM(TRAILING '.' FROM TRIM(TRAILING '0' from sensors.longitude)) AS longitude")
+      ->join('pinned_sensors', function ($join) use ($request) {
+        $join->on('sensors.id', '=', 'pinned_sensors.sensor_id')
+          ->where('pinned_sensors.user_id', object_get($request->user(), 'id'));
+      })
+      ->whereNotNull('latitude')
+      ->whereNotNull('longitude')
+      ->get();
+
+    return response()->json([
+      'data' => $pinnedSensorLocations
+    ]);
   }
 }
