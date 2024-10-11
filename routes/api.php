@@ -4,6 +4,7 @@ use App\Actions\SamplePermissionApi;
 use App\Actions\SampleRoleApi;
 use App\Actions\SampleUserApi;
 use App\Http\Controllers\Api\AdvisoryController;
+use App\Http\Controllers\Api\AgencyController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\api\IncidentReportController;
 use App\Http\Controllers\Api\NotificationController;
@@ -74,6 +75,17 @@ Route::prefix('v1')->group(function () {
       Route::get('incident-reports', [IncidentReportController::class, 'index'])->name('index');
       Route::get('incident-reports/{incidentReport}', [IncidentReportController::class, 'show'])->name('show');
       Route::post('incident-reports/create', [IncidentReportController::class, 'create'])->name('create');
+    });
+
+    Route::name('agencies.')->group(function () {
+      Route::get('agencies', [AgencyController::class, 'index'])->name('index');
+      Route::get('agencies/{agency}', [AgencyController::class, 'show'])->name('show');
+
+      Route::post('agencies', [AgencyController::class, 'store'])->name('store');
+
+      Route::put('agencies/{agency}', [AgencyController::class, 'update'])->name('update');
+
+      Route::delete('agencies/{agency}', [AgencyController::class, 'destroy'])->name('destroy');
     });
 
     Route::name('pinned-sensors.')->group(function () {
