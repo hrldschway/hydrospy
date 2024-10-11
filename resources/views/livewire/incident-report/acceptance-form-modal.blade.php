@@ -17,7 +17,7 @@
                 <div class="col-md-12">
                     <div class="form-group mb-5">
                         <label class="required fw-semibold fs-6 mb-2">
-                            Report Type
+                            Add Report Type
                         </label>
                     
                         <div class="input-group d-flex flex-nowrap" wire:ignore>

@@ -123,4 +123,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(IncidentReport::class);
     }
+
+    public function incidentReportActivities()
+    {
+        return $this->hasMany(IncidentReport::class);
+    }
 }

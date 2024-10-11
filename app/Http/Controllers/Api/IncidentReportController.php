@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\IncidentReportCollection;
 use App\Http\Resources\IncidentReportResource;
 use App\Models\IncidentReport;
+use App\Models\Scopes\AddressScope;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -17,16 +18,18 @@ class IncidentReportController extends Controller
         try {
             $data = $request->all();
 
-            // Merge the 'message' fields into the main data array
             if (isset($data['message']) && is_array($data['message'])) {
                 $data = array_merge($data, $data['message']);
             }
 
             $validator = Validator::make($data, [
                 'user_id' => ['required'],
+                'barangay_id' => ['nullable'],
+                'city_id' => ['nullable'],
+                'province_id' => ['nullable'],
                 'details' => ['required'],
                 'media' => ['required'],
-                'address' => ['required'],
+                'street' => ['nullable'],
                 'report_at' => ['required', 'date_format:Y-m-d H:i:s'],
                 'latitude' => ['required', 'numeric'],
                 'latitude' => ['required', 'numeric']
@@ -42,18 +45,19 @@ class IncidentReportController extends Controller
             $incidentReport->user_id = $data['user_id'];
             $incidentReport->details = $data['details'];
             $incidentReport->media = json_encode($data['media']);
-            $incidentReport->address = $data['address'];
+            $incidentReport->street = $data['street'];
+            $incidentReport->province_id = $data['province_id'];
+            $incidentReport->city_id = $data['city_id'];
+            $incidentReport->barangay_id = $data['barangay_id'];
             $incidentReport->report_at = $data['report_at'];
             $incidentReport->latitude = $data['latitude'];
             $incidentReport->longitude = $data['longitude'];
 
             // Assign fields only if they exist in the incoming data
             $fields = [
-                'wind_direction_degrees', 'wind_direction_label', 'wind_speed_kph',
-                'wind_speed_label', 'gust_kph', 'rainfall_mm', 'rainfall_label',
-                'soil_moisture', 'temperature', 'humidity', 'barometric_pressure',
-                'sea_level_pressure', 'vapor_pressure', 'pressure_trend',
-                'lightning_distance_km', 'lightning_event_count'
+                'user_id', 'details', 'media',
+                'street', 'province_id', 'city_id', 'barangay_id',
+                'report_at', 'latitude', 'longitude'
             ];
 
             foreach ($fields as $field) {
@@ -87,7 +91,7 @@ class IncidentReportController extends Controller
     public function index(Request $request)
     {
         $incidentReports = IncidentReport::where('user_id', $request->user()->id)
-            ->orderByDesc('report_at')->paginate();
+            ->orderByDesc('report_at')->withoutGlobalScopes([AddressScope::class])->paginate();
 
         return response()->json(new IncidentReportCollection($incidentReports));
     }

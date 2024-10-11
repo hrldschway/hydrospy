@@ -43,7 +43,6 @@ class AcceptanceFormModal extends ModalComponent
             'toast' => false,
             'text' => 'The incident report was successfully accepted.',
         ]);
-
     }
 
     public function render()
