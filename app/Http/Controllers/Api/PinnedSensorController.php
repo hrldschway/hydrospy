@@ -105,10 +105,17 @@ class PinnedSensorController extends Controller
   {
     $pinnedSensorLocations = Sensor::selectRaw("TRIM(TRAILING '.' FROM TRIM(TRAILING '0' from sensors.latitude)) AS latitude")
       ->selectRaw("TRIM(TRAILING '.' FROM TRIM(TRAILING '0' from sensors.longitude)) AS longitude")
+      ->selectRaw(" CONCAT(
+          COALESCE(sensors.street, ''),
+          CASE WHEN cities.name IS NOT NULL THEN CONCAT(', ', cities.name) ELSE '' END,
+          CASE WHEN provinces.name IS NOT NULL THEN CONCAT(', ', provinces.name) ELSE '' END
+      ) AS label")
       ->join('pinned_sensors', function ($join) use ($request) {
         $join->on('sensors.id', '=', 'pinned_sensors.sensor_id')
           ->where('pinned_sensors.user_id', object_get($request->user(), 'id'));
       })
+      ->leftJoin('cities', 'cities.id', 'sensors.city_id')
+      ->leftJoin('provinces', 'provinces.id', 'sensors.province_id')
       ->whereNotNull('latitude')
       ->whereNotNull('longitude')
       ->get();
