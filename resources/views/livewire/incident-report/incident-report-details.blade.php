@@ -1,6 +1,6 @@
 <div>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-6 mb-6">
             <div class="card card-custom">
                 <div class="card-header flex-wrap">
                     <div class="card-title">
@@ -117,7 +117,7 @@
             </div>
         </div>
 
-        <div wire:poll="refresh" class="col-md-6 card card-custom card-stretch">
+        <div wire:poll="refresh" class="col-md-6 card card-custom card-stretch mb-6">
             <div class="card-header flex-wrap">
                 <div class="card-title">
                     <h3 class="card-label">
@@ -221,6 +221,20 @@
                             </div>
                         </span>
                     </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="card card-custom">
+                <div class="card-header flex-wrap">
+                    <div class="card-title">
+                        <h3 class="card-label">
+                            Location of Incident
+                        </h3>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @livewire('maps.one-pinned-map', ['incidentReportId' => $incidentReport->id])
                 </div>
             </div>
         </div>
