@@ -2,30 +2,39 @@
 
 namespace App\Livewire\Maps;
 
+use App\Models\IncidentReport;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class OnePinnedMap extends Component
 {
-    public $incidentReport;
+    public $modelId;
+    public $model;
+    public $modelType;
 
-    public function mount($incidentReportId)
+    public function mount($modelId, $modelType)
     {
-        $this->incidentReport = $this->getIncidentReport($incidentReportId)->first();
+        $this->model = $this->getIncidentReport($modelId)->first();
+        $this->modelId = $modelId;
+        $this->modelType = $modelType;
     }
 
-    public function getIncidentReport($incidentReportId)
+    public function getIncidentReport($modelId)
     {
-        $query = DB::table('incident_reports')
-            ->select(
-                'users.name as user_name', 
-                'report_types.name as report_type', 
-                'latitude', 
-                'longitude'
-            )
-            ->join('users', 'users.id', '=', 'incident_reports.user_id')
-            ->join('report_types', 'report_types.id', '=', 'incident_reports.report_type_id')
-            ->where('incident_reports.id', $incidentReportId);
+        switch ($this->modelType) {
+            case IncidentReport::class:
+                $query = DB::table('incident_reports')
+                    ->select(
+                        'users.name as user_name', 
+                        'report_types.name as report_type', 
+                        'latitude', 
+                        'longitude'
+                    )
+                    ->join('users', 'users.id', '=', 'incident_reports.user_id')
+                    ->join('report_types', 'report_types.id', '=', 'incident_reports.report_type_id')
+                    ->where('incident_reports.id', $modelId);
+                break;
+        }
 
         return $query;
     }

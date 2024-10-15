@@ -45,4 +45,9 @@ class IncidentReportController extends Controller
             'hasMorePages' => $reportTypes->hasMorePages()
         ]);
     }
+
+    public function fullscreenMap(IncidentReport $incidentReport)
+    {
+        return view('pages.incident-reports.fullscreen-map', compact('incidentReport'));
+    }
 }

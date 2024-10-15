@@ -53,6 +53,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('sensor-groups', [SensorGroupController::class, 'index'])->name('index');
     Route::get('sensor-groups/{sensorGroup}', [SensorGroupController::class, 'show'])->name('show');
     Route::get('sensor-groups/{sensorGroup}/dashboard', [SensorGroupController::class, 'dashboard'])->name('dashboard');
+    Route::get('sensor-groups/{sensorGroup}/fullscreen-map', [SensorGroupController::class, 'fullscreenMap'])->name('fullscreenMap');
   });
 
   Route::name('sensors.')->group(function () {
@@ -77,6 +78,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('incident-reports/report-types', [IncidentReportController::class, 'reportTypes'])->name('reportTypes');
     Route::get('incident-reports/report-types-select', [IncidentReportController::class, 'getReportTypes'])->name('getReportTypes');
     Route::get('incident-reports/{incidentReport}', [IncidentReportController::class, 'show'])->name('show');
+    Route::get('incident-reports/{incidentReport}/fullscreen-map', [IncidentReportController::class, 'fullscreenMap'])->name('fullscreenMap');
   });
 
   Route::name('users.')->group(function () {

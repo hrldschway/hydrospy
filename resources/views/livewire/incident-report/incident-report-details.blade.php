@@ -153,11 +153,11 @@
                 </div>
             </div>
             
-            <div class="card-body pb-5" id="kt_drawer_chat_messenger_body">
-                <div class="overflow-y-scroll me-n5 pe-5 d-flex flex-column-reverse" style="max-height: 45vh;">
+            <div class="card-body pb-5 position-relative" id="kt_drawer_chat_messenger_body">
+                <div class="overflow-y-auto me-n5 pe-5 d-flex flex-column-reverse position-absolute" style="top: 20px; left: 20px; right: 20px; bottom: 20px">
                     @foreach ($incidentReportActivities as $incidentReportActivity)
                         @if ($incidentReportActivity->user_id == auth()->user()->id)
-                            <div class="d-flex justify-content-end mb-10 ">
+                            <div class="d-flex justify-content-end mb-8 mt-2">
                                 <div class="d-flex flex-column align-items-end">
                                     <div class="d-flex align-items-center mb-2">
                                         <div class="me-3">
@@ -181,7 +181,7 @@
                                 </div>
                             </div>
                         @else
-                            <div class="d-flex justify-content-start mb-10 ">
+                            <div class="d-flex justify-content-start mb-8 mt-2">
                                 <div class="d-flex flex-column align-items-start">
                                     <div class="d-flex align-items-center mb-2">
                                         @if ($incidentReportActivity->user->profile_photo_path)
@@ -234,7 +234,7 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    @livewire('maps.one-pinned-map', ['incidentReportId' => $incidentReport->id])
+                    @livewire('maps.one-pinned-map', ['modelId' => $incidentReport->id, 'modelType' => get_class($incidentReport)])
                 </div>
             </div>
         </div>

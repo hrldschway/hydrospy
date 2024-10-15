@@ -51,7 +51,7 @@
             </div>
         </div>
     </div>
-    <div class="card card-custom">
+    <div class="card card-custom mb-6">
         <div class="card-header flex-wrap">
             <div class="card-title">
                 <h3 class="card-label">
@@ -115,5 +115,19 @@
                 </div>
             @endif
         </div>
-    </div>    
+    </div>  
+    <div class="col-md-12">
+        <div class="card card-custom">
+            <div class="card-header flex-wrap">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Map
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                @livewire('maps.multi-pinned-map', ['sensorGroupId' => $sensorGroup->id])
+            </div>
+        </div>
+    </div>  
 </div>

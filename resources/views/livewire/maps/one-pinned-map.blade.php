@@ -1,6 +1,6 @@
 <div class="h-100 w-100">
     <div id="map" class="position-relative" style="height: 500px;">
-        <a href="{{ route('fullscreenMap') }}" class="cursor-pointer position-absolute" data-toggle="tooltip" data-title="Fullscreen map" style="bottom: 5px; left: 10px; z-index:999">
+        <a href="{{ route('incident-reports.fullscreenMap', $modelId) }}" class="cursor-pointer position-absolute" data-toggle="tooltip" data-title="Fullscreen map" style="bottom: 5px; left: 10px; z-index:999">
             <i class="ki-duotone ki-arrow-two-diagonals text-primary fs-3x">
                 <span class="path1"></span>
                 <span class="path2"></span>
@@ -15,15 +15,15 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            var incidentReport = @this.get('incidentReport');
-            var map = L.map('map').setView([incidentReport.latitude, incidentReport.longitude], 13);
+            var model = @this.get('model');
+            var map = L.map('map').setView([model.latitude, model.longitude], 13);
 
             L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
 
-            var marker = L.marker([incidentReport.latitude, incidentReport.longitude], {
-                title: incidentReport.user_name + ' ' + '(' + incidentReport.report_type + ')',
+            var marker = L.marker([model.latitude, model.longitude], {
+                title: model.user_name + ' ' + '(' + model.report_type + ')',
                 alt: 'Marker Alternative Text',
                 popup: 'Marker Popup Content'
             });

@@ -54,7 +54,7 @@
                 class="menu-item menu-accordion {{ request()->routeIs('incident-reports.*') ? 'here show' : '' }}">
                 <span class="menu-link">
                     <span class="menu-icon">
-                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <i class="fa-solid fa-list"></i>
                     </span>
                     <span class="menu-title">Incident Reports</span>
                     <span class="menu-arrow"></span>

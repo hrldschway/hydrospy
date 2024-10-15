@@ -26,4 +26,9 @@ class SensorGroupController extends Controller
     {
         return view('pages.sensor-groups.sensor-group-dashboard', compact('sensorGroup'));
     }
+
+    public function fullscreenMap(SensorGroup $sensorGroup)
+    {
+        return view('pages.sensor-groups.sensor-group-map', compact('sensorGroup'));
+    }
 }
