@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\IncidentReportStatus;
 use App\Models\IncidentReport;
 use App\Models\ReportType;
+use Barryvdh\Dompdf\Facade as PDF;
+use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 
 class IncidentReportController extends Controller
@@ -49,5 +52,16 @@ class IncidentReportController extends Controller
     public function fullscreenMap(IncidentReport $incidentReport)
     {
         return view('pages.incident-reports.fullscreen-map', compact('incidentReport'));
+    }
+
+    public function incidentReportSummary()
+    {
+        $incidentReports = IncidentReport::where('status', IncidentReportStatus::ACCEPTED)
+            ->latest()->get();
+
+        $dompdf = new Dompdf();
+        $dompdf->loadHtml(view('pages.PDF.incident-report-summary', compact('incidentReports')));
+        $dompdf->render();
+        return $dompdf->stream('file_name.pdf', ['Attachment' => 0, 'Inline' => true]);
     }
 }
