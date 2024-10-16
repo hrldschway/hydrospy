@@ -3,6 +3,12 @@
         <div class="card-title">
             Incident Reports
         </div>
+        <div class="card-toolbar">
+            <a href="{{ route('incident-reports.incidentReportSummary') }}" target="_blank" class="btn btn-sm btn-primary">
+                <i class="fa fa-print"></i>
+                PRINT SUMMARY REPORT
+            </a>
+        </div>
     </div>
 
     <div class="card-body">
