@@ -2,20 +2,29 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\AddressScope;
+use App\Traits\HasAddress;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Yajra\Address\Entities\Barangay;
+use Yajra\Address\Entities\City;
+use Yajra\Address\Entities\Province;
 
 class IncidentReport extends Model
 {
+    use HasAddress;
     use HasFactory;
 
     protected $fillable = [
         'user_id',
         'report_type_id',
+        'street',
+        'barangay_id',
+        'city_id',
+        'province_id',
         'details',
         'media',
         'status',
-        'address',
         'report_at',
         'latitude',
         'longitude',
@@ -34,5 +43,25 @@ class IncidentReport extends Model
     public function reportType()
     {
         return $this->belongsTo(ReportType::class);
+    }
+
+    public function barangay()
+    {
+        return $this->belongsTo(Barangay::class);
+    }
+  
+    public function city()
+    {
+        return $this->belongsTo(City::class);
+    }
+  
+    public function province()
+    {
+        return $this->belongsTo(Province::class);
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new AddressScope);
     }
 }

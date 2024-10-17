@@ -6,6 +6,7 @@
     "version": "8.2.5",
     "require": {
         "php": "^8.0.2",
+        "barryvdh/laravel-dompdf": "^3.0",
         "bensampo/laravel-enum": "^6.11",
         "ctwillie/expo-server-sdk-php": "^2.1",
         "diglactic/laravel-breadcrumbs": "^8.1",
