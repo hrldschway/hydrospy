@@ -54,10 +54,15 @@ class IncidentReportController extends Controller
         return view('pages.incident-reports.fullscreen-map', compact('incidentReport'));
     }
 
-    public function incidentReportSummary()
+    public function incidentReportSummary(Request $request)
     {
-        $incidentReports = IncidentReport::where('status', IncidentReportStatus::ACCEPTED)
-            ->latest()->get();
+        $incidentReports = IncidentReport::when($request->min_date && $request->max_date, function ($query) use ($request) {
+                $query->whereBetween('report_at', [$request->min_date, $request->max_date]);
+            })
+            ->when($request->status, function ($query) use ($request) {
+                $query->where('status', $request->status);
+            })
+            ->orderByDesc('report_at')->get();
 
         $dompdf = new Dompdf();
         $dompdf->loadHtml(view('pages.PDF.incident-report-summary', compact('incidentReports')));
