@@ -6,13 +6,13 @@ use App\Actions\SampleUserApi;
 use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AgencyController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\EvacuationController;
 use App\Http\Controllers\api\IncidentReportController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PinnedSensorController;
 use App\Http\Controllers\Api\SensorController;
 use App\Http\Controllers\Api\SensorLogController;
 use App\Http\Controllers\Api\TextMessageController;
-use App\Models\PinnedSensor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -86,6 +86,17 @@ Route::prefix('v1')->group(function () {
       Route::put('agencies/{agency}', [AgencyController::class, 'update'])->name('update');
 
       Route::delete('agencies/{agency}', [AgencyController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('evacuations.')->group(function () {
+      Route::get('evacuations', [EvacuationController::class, 'index'])->name('index');
+      Route::get('evacuations/{evacuation}', [EvacuationController::class, 'show'])->name('show');
+
+      Route::post('evacuations', [EvacuationController::class, 'store'])->name('store');
+
+      Route::put('evacuations/{evacuation}', [EvacuationController::class, 'update'])->name('update');
+
+      Route::delete('evacuations/{evacuation}', [EvacuationController::class, 'destroy'])->name('destroy');
     });
 
     Route::name('pinned-sensors.')->group(function () {
