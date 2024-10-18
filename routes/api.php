@@ -79,6 +79,7 @@ Route::prefix('v1')->group(function () {
 
     Route::name('agencies.')->group(function () {
       Route::get('agencies', [AgencyController::class, 'index'])->name('index');
+      Route::get('agencies/types', [AgencyController::class, 'agencyTypes'])->name('agencyTypes');
       Route::get('agencies/{agency}', [AgencyController::class, 'show'])->name('show');
 
       Route::post('agencies', [AgencyController::class, 'store'])->name('store');

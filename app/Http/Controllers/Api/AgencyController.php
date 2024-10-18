@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\AgencyType;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AgencyCollection;
 use App\Http\Resources\AgencyResource;
@@ -25,6 +26,16 @@ class AgencyController extends Controller
 
     $agencies = $agencies->paginate();
     return response()->json(new AgencyCollection($agencies));
+  }
+
+  public function agencyTypes()
+  {
+    $values = AgencyType::getValues();
+    $keys = AgencyType::getKeys();
+
+    $agencyTypes = array_combine($keys, $values);
+
+    return response()->json($agencyTypes);
   }
 
   public function store(Request $request)
