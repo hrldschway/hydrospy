@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\AdvisoryController;
+use App\Http\Controllers\AgencyController;
 use App\Http\Controllers\Apps\PermissionManagementController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
@@ -71,6 +72,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::name('advisories.')->group(function () {
     Route::get('advisories', [AdvisoryController::class, 'index'])->name('index');
     Route::get('advisories/{advisory}', [AdvisoryController::class, 'show'])->name('show');
+  });
+
+  Route::name('agencies.')->group(function () {
+    Route::get('agencies', [AgencyController::class, 'index'])->name('index');
+    Route::get('agencies/{agency}', [AgencyController::class, 'show'])->name('show');
   });
 
   Route::name('incident-reports.')->group(function () {
