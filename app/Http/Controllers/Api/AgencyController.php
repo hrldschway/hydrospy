@@ -16,9 +16,13 @@ class AgencyController extends Controller
   {
     $agencies = Agency::query();
     if ($request->search) {
-      $agencies = $agencies->where('name', 'LIKE', '%' . $request->search . '%')
-        ->orWhere('type', 'LIKE', '%' . $request->search . '%');
+      $agencies = $agencies->where('name', 'LIKE', '%' . $request->search . '%');
     }
+
+    if ($request->type) {
+      $agencies->where('type', $request->type);
+    }
+
     $agencies = $agencies->paginate();
     return response()->json(new AgencyCollection($agencies));
   }
