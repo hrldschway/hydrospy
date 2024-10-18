@@ -4,7 +4,7 @@
             Incident Reports
         </div>
         <div class="card-toolbar">
-            <a href="{{ route('incident-reports.incidentReportSummary') }}" target="_blank" class="btn btn-sm btn-primary">
+            <a href="{{ route('incident-reports.incidentReportSummary', ['min_date' => $minDate, 'max_date' => $maxDate, 'status' => $status]) }}" target="_blank" class="btn btn-sm btn-primary">
                 <i class="fa fa-print"></i>
                 PRINT SUMMARY REPORT
             </a>

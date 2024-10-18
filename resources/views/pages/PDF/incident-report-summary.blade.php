@@ -113,6 +113,9 @@
                 REPORTED BY
             </th>
             <th class="text-left">
+                STATUS
+            </th>
+            <th class="text-left">
                 TYPE
             </th>
             <th class="text-right">
@@ -127,7 +130,14 @@
                             {{ $incidentReport->user->name }}
                         </td>
                         <td class="text-left">
-                            {{ $incidentReport->reportType->name }}
+                            {{ $incidentReport->status }}
+                        </td>
+                        <td class="text-left">
+                            @if($incidentReport->reportType)
+                                {{ $incidentReport->reportType->name }}
+                            @else
+                                No data
+                            @endif
                         </td>
                         <td class="text-right">
                             {{ date('F j, Y h:i:s A', strtotime($incidentReport->report_at)) }}
