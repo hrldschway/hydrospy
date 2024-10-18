@@ -51,7 +51,7 @@
             </div>
 
             <div data-kt-menu-trigger="click"
-                class="menu-item menu-accordion {{ request()->routeIs('incident-reports.*') ? 'here show' : '' }}">
+                class="menu-item menu-accordion {{ request()->routeIs('incident-reports.*', 'agencies.*') ? 'here show' : '' }}">
                 <span class="menu-link">
                     <span class="menu-icon">
                         <i class="fa-solid fa-list"></i>
@@ -76,6 +76,15 @@
                                 <span class="bullet bullet-dot"></span>
                             </span>
                             <span class="menu-title">Report Types</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a class="menu-link {{ request()->routeIs('agencies.*') ? 'active' : '' }}"
+                            href="{{ route('agencies.index') }}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Agencies</span>
                         </a>
                     </div>
                 </div>
