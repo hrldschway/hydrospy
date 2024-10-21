@@ -1,6 +1,6 @@
 <div class="h-100 w-100" style="height: 100vh; width: 100vw">
     <div id="fullscreen-map" class="w-100 h-100 position-relative">
-        <a href="{{ route('incident-reports.show', $modelId) }}" class="position-absolute" style="top: 10px; right: 10px; z-index:999">
+        <a id="goBack" class="position-absolute cursor-pointer" style="top: 10px; right: 10px; z-index:999">
             <i class="ki-duotone ki-abstract-11 text-danger fs-2">
                 <span class="path1"></span>
                 <span class="path2"></span>
@@ -20,11 +20,15 @@
             }).addTo(map);
 
             var marker = L.marker([model.latitude, model.longitude], {
-                title: model.user_name + ' ' + '(' + model.report_type + ')',
+                title: model.name + ' ' + '(' + model.report_type + ')',
                 alt: 'Marker Alternative Text',
                 popup: 'Marker Popup Content'
             });
             marker.addTo(map);
+
+            document.getElementById("goBack").addEventListener("click", function() {
+                window.history.back();
+            });
         });
     </script>  
 @endpush
