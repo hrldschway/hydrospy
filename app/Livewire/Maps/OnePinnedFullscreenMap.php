@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Maps;
 
+use App\Models\Evacuation;
 use App\Models\IncidentReport;
 use Illuminate\Support\Facades\DB;
 use LivewireUI\Modal\ModalComponent;
@@ -14,14 +15,14 @@ class OnePinnedFullscreenMap extends ModalComponent
 
     public function mount($modelId, $modelType)
     {
-        $this->model = $this->getIncidentReport($modelId)->first();
+        $this->model = $this->getMapDetails($modelId)->first();
         $this->modelId = $modelId;
         $this->modelType = $modelType;
     }
 
-    public function getIncidentReport($modelId)
+    public function getMapDetails($modelId)
     {
-        switch ($this->modelType) {
+        switch ('App\\Models\\' . $this->modelType) {
             case IncidentReport::class:
                 $query = DB::table('incident_reports')
                     ->select(
@@ -36,6 +37,15 @@ class OnePinnedFullscreenMap extends ModalComponent
                               ->where('incident_reports.id', '=', $modelId);
                     })
                     ->where('incident_reports.id', $modelId);
+                break;
+            case Evacuation::class:
+                $query = DB::table('evacuations')
+                    ->select(
+                        'name',
+                        'latitude', 
+                        'longitude'
+                    )
+                    ->where('evacuations.id', $modelId);
                 break;
         }
 
