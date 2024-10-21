@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Maps;
 
+use App\Models\Evacuation;
 use App\Models\IncidentReport;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
@@ -14,18 +15,18 @@ class OnePinnedMap extends Component
 
     public function mount($modelId, $modelType)
     {
-        $this->model = $this->getIncidentReport($modelId)->first();
+        $this->model = $this->getMapDetails($modelId)->first();
         $this->modelId = $modelId;
         $this->modelType = $modelType;
     }
 
-    public function getIncidentReport($modelId)
+    public function getMapDetails($modelId)
     {
         switch ($this->modelType) {
             case IncidentReport::class:
                 $query = DB::table('incident_reports')
                     ->select(
-                        'users.name as user_name', 
+                        'users.name as name', 
                         DB::raw('COALESCE(report_types.name, \'\') as report_type'),
                         'latitude', 
                         'longitude'
@@ -36,6 +37,15 @@ class OnePinnedMap extends Component
                               ->where('incident_reports.id', '=', $modelId);
                     })
                     ->where('incident_reports.id', $modelId);
+                break;
+            case Evacuation::class:
+                $query = DB::table('evacuations')
+                    ->select(
+                        'name',
+                        'latitude', 
+                        'longitude'
+                    )
+                    ->where('evacuations.id', $modelId);
                 break;
         }
 
