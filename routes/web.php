@@ -8,6 +8,7 @@ use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EvacuationController;
 use App\Http\Controllers\IncidentReportController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SensorController;
@@ -31,7 +32,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::get('/', [DashboardController::class, 'index'])->name('index');
 
   Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-  Route::get('/fullscreen-map', [DashboardController::class, 'fullscreenMap'])->name('fullscreenMap');
+  Route::get('/map-fullscreen', [DashboardController::class, 'mapFullscreen'])->name('mapFullscreen');
+  Route::get('/fullscreen-map/{modelType}/{modelId}', [DashboardController::class, 'fullscreenMap'])->name('fullscreenMap');
 
   Route::name('provinces.')->group(function () {
     Route::get('addresses/provinces', [AddressController::class, 'getProvinces'])->name('index');
@@ -79,13 +81,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('agencies/{agency}', [AgencyController::class, 'show'])->name('show');
   });
 
+  Route::name('evacuations.')->group(function () {
+    Route::get('evacuations', [EvacuationController::class, 'index'])->name('index');
+    Route::get('evacuations/{evacuation}', [EvacuationController::class, 'show'])->name('show');
+  });
+
   Route::name('incident-reports.')->group(function () {
     Route::get('incident-reports', [IncidentReportController::class, 'index'])->name('index');
     Route::get('incident-reports/summary', [IncidentReportController::class, 'incidentReportSummary'])->name('incidentReportSummary');
     Route::get('incident-reports/report-types', [IncidentReportController::class, 'reportTypes'])->name('reportTypes');
     Route::get('incident-reports/report-types-select', [IncidentReportController::class, 'getReportTypes'])->name('getReportTypes');
     Route::get('incident-reports/{incidentReport}', [IncidentReportController::class, 'show'])->name('show');
-    Route::get('incident-reports/{incidentReport}/fullscreen-map', [IncidentReportController::class, 'fullscreenMap'])->name('fullscreenMap');
   });
 
   Route::name('users.')->group(function () {
