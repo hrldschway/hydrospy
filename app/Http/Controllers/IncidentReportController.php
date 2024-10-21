@@ -49,11 +49,6 @@ class IncidentReportController extends Controller
         ]);
     }
 
-    public function fullscreenMap(IncidentReport $incidentReport)
-    {
-        return view('pages.incident-reports.fullscreen-map', compact('incidentReport'));
-    }
-
     public function incidentReportSummary(Request $request)
     {
         $incidentReports = IncidentReport::when($request->min_date && $request->max_date, function ($query) use ($request) {

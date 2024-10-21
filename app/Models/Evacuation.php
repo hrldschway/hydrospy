@@ -26,20 +26,6 @@ class Evacuation extends Model
     'longitude'
   ];
 
-  public function name(): Attribute
-  {
-    return Attribute::make(
-      set: fn(string $value) => Str::headline($value)
-    );
-  }
-
-  public function street(): Attribute
-  {
-    return Attribute::make(
-      set: fn(string $value) => Str::headline($value)
-    );
-  }
-
   public function barangay(): BelongsTo
   {
     return $this->belongsTo(Barangay::class);
