@@ -6,6 +6,7 @@ use App\Enums\SensorTypeEnum;
 use App\Models\Sensor;
 use App\Models\SensorLog;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -79,8 +80,13 @@ class DashboardController extends Controller
             ])->options([]);
     }
 
-    public function fullscreenMap()
+    public function mapFullscreen()
     {
         return view('pages.dashboards.map-fullscreen');
+    }
+
+    public function fullscreenMap($modelId, $modelType)
+    {
+        return view('pages.maps.fullscreen-map', compact('modelId', 'modelType'));
     }
 }
