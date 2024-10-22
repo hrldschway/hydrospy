@@ -1,7 +1,7 @@
 <div class="card">
     <div class="card-header border-0 pt-6">
         <div class="card-title">
-            Evacuation
+            Evacuations
         </div>
 
         <div class="card-toolbar">

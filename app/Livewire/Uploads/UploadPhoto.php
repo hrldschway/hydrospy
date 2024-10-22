@@ -62,7 +62,7 @@ class UploadPhoto extends Component
 
     public function mount(int $fileId, string $fileType, ?int $sourceId = null, ?string $sourceClass = null, ?string $parentLivewireComponent = null, ?string $parentListener = null, ?string $buttonLabel = null)
     {
-        $this->uploadCarePublicKey = env('UPLOADCARE_PUBLIC_KEY');
+        $this->uploadCarePublicKey = '18b8d444f95fef80f3c9';
         $this->fileId = $fileId;
         $this->fileType = $fileType;
         $this->sourceId = $sourceId;

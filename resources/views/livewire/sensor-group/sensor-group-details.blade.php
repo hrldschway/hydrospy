@@ -86,8 +86,9 @@
                                     </a>
                                 </td>  
                                 <td class="text-end">
-                                    <span wire:click="detach({{ $sensor->id }})" class="cursor-pointer">
-                                        {!! getIcon('abstract-11', 'text-danger fs-2', '', 'i') !!}
+                                    <span wire:click="detach({{ $sensor->id }})" class="cursor-pointer"
+                                        title="Remove sensor" data-bs-toggle="tooltip">
+                                        {!! getIcon('abstract-11', 'text-hover-danger fs-3', '', 'i') !!}
                                     </span>
                                 </td>    
                             </tr>

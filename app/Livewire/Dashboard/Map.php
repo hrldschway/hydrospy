@@ -22,7 +22,7 @@ class Map extends Component
         $user = Auth::user();
         $query = DB::table('sensors')
                 ->select('code', 'latitude', 'longitude')
-                ->orderBy('id');
+                ->orderBy('date_installed');
 
         if ($user->barangay_id != null) {
             $query->where('barangay_id', $user->barangay_id)
