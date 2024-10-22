@@ -56,7 +56,7 @@ class UploadUrl extends Component
     public function mount($model, ?string $parentLivewireComponent = null, ?string $parentListener = null, ?string $buttonLabel = null)
     {
         $this->model = $model;
-        $this->uploadCarePublicKey = env('UPLOADCARE_PUBLIC_KEY');
+        $this->uploadCarePublicKey = '18b8d444f95fef80f3c9';
         $this->sourceId = $model->id;
         $this->sourceClass = get_class($model);
         $this->parentLivewireComponent = $parentLivewireComponent;
