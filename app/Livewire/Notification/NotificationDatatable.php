@@ -65,7 +65,7 @@ class NotificationDatatable extends DataTableComponent
       Column::make('ID', 'id')->hideIf(true),
       Column::make('Title', 'title')->searchable()->sortable(),
       Column::make('Message', 'message'),
-      Column::make('Action')
+      Column::make('')
         ->label(function ($row, Column $column) {
           return view('livewire.notification.notification-datatable', ['notification' => $row])->render();
         })->html()
