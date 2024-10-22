@@ -51,11 +51,11 @@
                                         <div class="d-flex align-items-center me-5 me-xl-13 mb-2">
                                             @if($incidentReport->user->profile_photo_path)
                                                 <div class="symbol symbol-40px symbol-circle me-3">
-                                                    <img src="{{ $incidentReport->user->profile_photo_path }}" class="" alt="">
+                                                    <img src="{{ $incidentReport->user->profile_photo_path }}"  style="object-fit: cover">
                                                 </div>
                                             @else
                                                 <div class="symbol symbol-40px symbol-circle me-3" data-bs-toggle="tooltip" title="{{ $incidentReport->user->name }}">
-                                                    <img alt="Pic" src="https://ucarecdn.com/f0929ec7-8474-4f69-aa53-dc91bd645b8f/">
+                                                    <img alt="Pic" src="https://ucarecdn.com/f0929ec7-8474-4f69-aa53-dc91bd645b8f/" style="object-fit: cover">
                                                 </div>
                                             @endif
                                             <div class="m-0">
@@ -150,13 +150,13 @@
                                     <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary ms-1">You</a>
                                 </div>
                                 @if ($incidentReportActivity->user->profile_photo_path)
-                                <div class="symbol  symbol-35px symbol-circle ">
-                                    <img alt="Pic" src="{{ $incidentReportActivity->user->profile_photo_path }}">
-                                </div>
+                                    <div class="symbol  symbol-35px symbol-circle ">
+                                        <img alt="Pic" src="{{ $incidentReportActivity->user->profile_photo_path }}" style="object-fit: cover">
+                                    </div>
                                 @else
-                                <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{ $incidentReportActivity->user->name }}">
-                                    <img alt="Pic" src="https://ucarecdn.com/f0929ec7-8474-4f69-aa53-dc91bd645b8f/">
-                                </div>
+                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{ $incidentReportActivity->user->name }}">
+                                        <img alt="Pic" src="https://ucarecdn.com/f0929ec7-8474-4f69-aa53-dc91bd645b8f/" style="object-fit: cover">
+                                    </div>
                                 @endif
                             </div>
 
@@ -170,13 +170,13 @@
                         <div class="d-flex flex-column align-items-start">
                             <div class="d-flex align-items-center mb-2">
                                 @if ($incidentReportActivity->user->profile_photo_path)
-                                <div class="symbol  symbol-35px symbol-circle ">
-                                    <img alt="Pic" src="{{ $incidentReportActivity->user->profile_photo_path }}">
-                                </div>
+                                    <div class="symbol  symbol-35px symbol-circle ">
+                                        <img alt="Pic" src="{{ $incidentReportActivity->user->profile_photo_path }}" style="object-fit: cover">
+                                    </div>
                                 @else
-                                <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{ $incidentReportActivity->user->name }}">
-                                    <img alt="Pic" src="https://ucarecdn.com/f0929ec7-8474-4f69-aa53-dc91bd645b8f/">
-                                </div>
+                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{ $incidentReportActivity->user->name }}">
+                                        <img alt="Pic" src="https://ucarecdn.com/f0929ec7-8474-4f69-aa53-dc91bd645b8f/" style="object-fit: cover">
+                                    </div>
                                 @endif
                                 <div class="ms-3">
                                     <a href="#" class="fs-5 fw-bold text-gray-900 text-hover-primary me-1">{{ $incidentReportActivity->user->name }}</a>
