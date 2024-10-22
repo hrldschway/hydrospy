@@ -26,7 +26,7 @@ class EvacuationDatatable extends DataTableComponent
     {
         $this->setPrimaryKey('id');
         $this->setSearchDebounce(1000);
-        $this->setEmptyMessage('No Agencies Found');
+        $this->setEmptyMessage('No Evacuations Found');
     }
 
     public function confirmDelete(Evacuation $evacuation)
