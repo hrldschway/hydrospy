@@ -1,14 +1,8 @@
 <div class="h-100 w-100">
     <div id="map" class="w-100 h-100 position-relative">
         <a href="{{ route('mapFullscreen') }}" class="cursor-pointer position-absolute" data-toggle="tooltip" data-title="Fullscreen map" 
-            style="bottom: -1px; left: 2px; z-index:999">
-            <i class="ki-duotone ki-arrow-two-diagonals text-primary fs-3x">
-                <span class="path1"></span>
-                <span class="path2"></span>
-                <span class="path3"></span>
-                <span class="path4"></span>
-                <span class="path5"></span>
-            </i>
+            style="bottom: 10px; left: 10px; z-index:999" title="View fullscreen" data-bs-toggle="tooltip">
+            <i class="fas fa-expand text-primary fs-2x"></i>
         </a>
     </div>
 </div>
