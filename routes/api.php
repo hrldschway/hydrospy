@@ -7,7 +7,7 @@ use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AgencyController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\EvacuationController;
-use App\Http\Controllers\api\IncidentReportController;
+use App\Http\Controllers\Api\IncidentReportController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PinnedSensorController;
 use App\Http\Controllers\Api\SensorController;
@@ -74,6 +74,7 @@ Route::prefix('v1')->group(function () {
     Route::name('incident-reports.')->group(function () {
       Route::get('incident-reports', [IncidentReportController::class, 'index'])->name('index');
       Route::get('incident-reports/{incidentReport}', [IncidentReportController::class, 'show'])->name('show');
+
       Route::post('incident-reports/create', [IncidentReportController::class, 'create'])->name('create');
     });
 
