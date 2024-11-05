@@ -1,4 +1,4 @@
-<div class="card shadow-sm">
+<div id="{{ $modalId }}" class="card shadow-sm">
     <div class="card-header">
         <h3 class="card-title">
             @if ($evacuationId)
@@ -35,6 +35,47 @@
                             </strong>
                         @enderror
                     </div>
+                    @if(!$user->province_id)
+                        @livewire(
+                            'components.select.select-province',
+                            [
+                                'selectedProvince' => $provinceId,
+                                'dropdownParent' => $modalId,
+                                'dispatchParent' => $this::class,
+                                'rootClass' => 'col-lg-12 mb-5',
+                                'validator' => ['required', 'exists:provinces,id'],
+                            ],
+                            key('select-province')
+                        )
+                    @endif
+
+                    @if(!$user->city_id)
+                        @livewire(
+                            'components.select.select-municipality',
+                            [
+                                'provinceId' => $provinceId,
+                                'selectedMunicipality' => $cityId,
+                                'dropdownParent' => $modalId,
+                                'dispatchParent' => $this::class,
+                                'rootClass' => 'col-lg-12 mb-5'
+                            ],
+                            key('select-municipality')
+                        )
+                    @endif
+
+                    @if(!$user->barangay_id)
+                        @livewire(
+                            'components.select.select-barangay',
+                            [
+                                'cityId' => $cityId,
+                                'selectedBarangay' => $barangayId,
+                                'dropdownParent' => $modalId,
+                                'dispatchParent' => $this::class,
+                                'rootClass' => 'col-lg-12 mb-5'
+                            ],
+                            key('select-barangay')
+                        )
+                    @endif
                     <div class="form-group mb-5">
                         <label class="required fw-semibold fs-6 mb-2">
                             Street
@@ -76,7 +117,7 @@
                         </div>
                         @error('longitude')
                             <strong class="text-danger">
-                                {{ $message }}
+                                {{ $message }}zxc
                             </strong>
                         @enderror
                     </div>
