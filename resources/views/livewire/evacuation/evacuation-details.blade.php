@@ -6,6 +6,15 @@
                     Evacuation Details
                 </h3>
             </div>
+            <div class="card-toolbar">
+                <span wire:click="$dispatch('openModal', { component: 'evacuation.evacuation-form-modal', arguments: { evacuationId: {{ $evacuation->id }}} })"
+                    class="cursor-pointer">
+                    <i class="ki-duotone ki-notepad-edit text-primary fs-2hx">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                </span>
+            </div>
         </div>
 
         <div class="card-body">
