@@ -18,8 +18,16 @@
             L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
+            
+            const markerIcon = L.icon({
+                iconUrl: @this.get('markerIcon'),
+                iconSize: [30, 45],
+                iconAnchor: [15.5, 42],
+                popupAnchor: [0, -45]
+            });
 
             var marker = L.marker([model.latitude, model.longitude], {
+                icon: markerIcon,
                 title: model.name + ' ' + '(' + model.report_type + ')',
                 alt: 'Marker Alternative Text',
                 popup: 'Marker Popup Content'

@@ -17,8 +17,8 @@ class EvacuationDatatable extends DataTableComponent
     protected function getListeners()
     {
         return [
-        'refreshDatatable' => '$refresh',
-        'deleteEvacuation',
+            'refreshDatatable' => '$refresh',
+            'deleteEvacuation',
         ];
     }
 
@@ -32,44 +32,45 @@ class EvacuationDatatable extends DataTableComponent
     public function confirmDelete(Evacuation $evacuation)
     {
         $this->alert('warning', 'Delete Evacuation', [
-        'position' => 'center',
-        'timer' => '',
-        'toast' => false,
-        'text' => 'This evacuation will be removed from your list.',
-        'showConfirmButton' => true,
-        'onConfirmed' => 'deleteEvacuation',
-        'confirmButtonText' => 'Delete',
-        'showCancelButton' => true,
-        'onDismissed' => '',
-        'reverseButtons' => true,
-        'data' => ['evacuation' => $evacuation->id]
+            'position' => 'center',
+            'timer' => '',
+            'toast' => false,
+            'text' => 'This evacuation will be removed from your list.',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'deleteEvacuation',
+            'confirmButtonText' => 'Delete',
+            'showCancelButton' => true,
+            'onDismissed' => '',
+            'reverseButtons' => true,
+            'data' => ['evacuation' => $evacuation->id]
         ]);
     }
 
     public function deleteEvacuation($data)
     {
         if ($evacuation = Evacuation::find(Arr::get($data, 'evacuation'))) {
-        $evacuation->delete();
+            $evacuation->delete();
 
-        return $this->alert('success', 'Evacuation Deleted', [
-            'position' => 'center',
-            'timer' => 3000,
-            'toast' => false,
-        ]);
+            return $this->alert('success', 'Evacuation Deleted', [
+                'position' => 'center',
+                'timer' => 3000,
+                'toast' => false,
+            ]);
         }
     }
 
     public function columns(): array
     {
         return [
-        Column::make('ID', 'id')->hideIf(true),
-        Column::make('Name', 'name')->searchable()->sortable(),
-        Column::make('')
-            ->label(function ($row, Column $column) {
-                return view(
-                    'livewire.evacuation.evacuation-datatable', 
-                    ['evacuation' => $row])->render();
-            })->html()
+            Column::make('ID', 'id')->hideIf(true),
+            Column::make('Name', 'name')->searchable()->sortable(),
+            Column::make('')
+                ->label(function ($row, Column $column) {
+                    return view(
+                        'livewire.evacuation.evacuation-datatable',
+                        ['evacuation' => $row]
+                    )->render();
+                })->html()
         ];
     }
 }

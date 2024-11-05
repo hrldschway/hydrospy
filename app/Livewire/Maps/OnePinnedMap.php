@@ -12,6 +12,7 @@ class OnePinnedMap extends Component
     public $modelId;
     public $model;
     public $modelType;
+    public $markerIcon;
 
     public function mount($modelId, $modelType)
     {
@@ -24,6 +25,7 @@ class OnePinnedMap extends Component
     {
         switch ($this->modelType) {
             case IncidentReport::class:
+                $this->markerIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ffbf00&icon=exclamation&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
                 $query = DB::table('incident_reports')
                     ->select(
                         'users.name as name', 
@@ -39,6 +41,7 @@ class OnePinnedMap extends Component
                     ->where('incident_reports.id', $modelId);
                 break;
             case Evacuation::class:
+                $this->markerIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%2301AC47&icon=warehouse&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
                 $query = DB::table('evacuations')
                     ->select(
                         'name',

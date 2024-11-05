@@ -12,6 +12,7 @@ class OnePinnedFullscreenMap extends ModalComponent
     public $modelId;
     public $model;
     public $modelType;
+    public $markerIcon;
 
     public function mount($modelId, $modelType)
     {
@@ -24,9 +25,10 @@ class OnePinnedFullscreenMap extends ModalComponent
     {
         switch ('App\\Models\\' . $this->modelType) {
             case IncidentReport::class:
+                $this->markerIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ffbf00&icon=exclamation&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
                 $query = DB::table('incident_reports')
                     ->select(
-                        'users.name as user_name', 
+                        'users.name as name', 
                         DB::raw('COALESCE(report_types.name, \'\') as report_type'),
                         'latitude', 
                         'longitude'
@@ -39,6 +41,7 @@ class OnePinnedFullscreenMap extends ModalComponent
                     ->where('incident_reports.id', $modelId);
                 break;
             case Evacuation::class:
+                $this->markerIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%2301AC47&icon=warehouse&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
                 $query = DB::table('evacuations')
                     ->select(
                         'name',

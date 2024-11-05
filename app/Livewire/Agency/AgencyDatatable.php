@@ -17,8 +17,8 @@ class AgencyDatatable extends DataTableComponent
     protected function getListeners()
     {
         return [
-        'refreshDatatable' => '$refresh',
-        'deleteAgency',
+            'refreshDatatable' => '$refresh',
+            'deleteAgency',
         ];
     }
 
@@ -32,43 +32,43 @@ class AgencyDatatable extends DataTableComponent
     public function confirmDelete(Agency $agency)
     {
         $this->alert('warning', 'Delete Agency', [
-        'position' => 'center',
-        'timer' => '',
-        'toast' => false,
-        'text' => 'This agency will be removed from your list.',
-        'showConfirmButton' => true,
-        'onConfirmed' => 'deleteAgency',
-        'confirmButtonText' => 'Delete',
-        'showCancelButton' => true,
-        'onDismissed' => '',
-        'reverseButtons' => true,
-        'data' => ['agency' => $agency->id]
+            'position' => 'center',
+            'timer' => '',
+            'toast' => false,
+            'text' => 'This agency will be removed from your list.',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'deleteAgency',
+            'confirmButtonText' => 'Delete',
+            'showCancelButton' => true,
+            'onDismissed' => '',
+            'reverseButtons' => true,
+            'data' => ['agency' => $agency->id]
         ]);
     }
 
     public function deleteAgency($data)
     {
         if ($agency = Agency::find(Arr::get($data, 'agency'))) {
-        $agency->delete();
+            $agency->delete();
 
-        return $this->alert('success', 'Agency Deleted', [
-            'position' => 'center',
-            'timer' => 3000,
-            'toast' => false,
-        ]);
+            return $this->alert('success', 'Agency Deleted', [
+                'position' => 'center',
+                'timer' => 3000,
+                'toast' => false,
+            ]);
         }
     }
 
     public function columns(): array
     {
         return [
-        Column::make('ID', 'id')->hideIf(true),
-        Column::make('Name', 'name')->searchable()->sortable(),
-        Column::make('Type', 'type'),
-        Column::make('')
-            ->label(function ($row, Column $column) {
-            return view('livewire.agency.agency-datatable', ['agency' => $row])->render();
-            })->html()
+            Column::make('ID', 'id')->hideIf(true),
+            Column::make('Name', 'name')->searchable()->sortable(),
+            Column::make('Type', 'type'),
+            Column::make('')
+                ->label(function ($row, Column $column) {
+                    return view('livewire.agency.agency-datatable', ['agency' => $row])->render();
+                })->html()
         ];
     }
 }
