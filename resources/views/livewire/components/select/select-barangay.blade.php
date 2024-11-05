@@ -8,7 +8,7 @@
         </select>
     </div>
 
-    @error('selectedMunicipality')
+    @error('selectedBarangay')
         <strong class="text-danger">
             {{ $message }}
         </strong>
