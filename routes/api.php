@@ -76,6 +76,7 @@ Route::prefix('v1')->group(function () {
       Route::get('incident-reports/{incidentReport}', [IncidentReportController::class, 'show'])->name('show');
 
       Route::post('incident-reports/create', [IncidentReportController::class, 'create'])->name('create');
+      Route::post('incident-reports/{incidentReport}/attach-files', [IncidentReportController::class, 'getUploadcareFileInfo'])->name('getUploadcareFileInfo');
     });
 
     Route::name('agencies.')->group(function () {
