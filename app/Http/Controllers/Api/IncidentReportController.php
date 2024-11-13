@@ -58,9 +58,14 @@ class IncidentReportController extends Controller
     }
   }
 
-  public function show(IncidentReport $incidentReport)
+  public function show(Request $request)
   {
-    return response()->json(new IncidentReportResource($incidentReport));
+    if ($incidentReport = IncidentReport::find($request->incidentReport)) {
+      return response()->json(new IncidentReportResource($incidentReport));
+    }
+    return response()->json([
+      'message' => `Incident report doesn't exists.`
+    ], 404);
   }
 
   public function index(Request $request)
