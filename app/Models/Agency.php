@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\AddressScope;
 use App\Traits\HasAddress;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -35,5 +36,10 @@ class Agency extends Model
   public function province()
   {
     return $this->belongsTo(Province::class);
+  }
+
+  protected static function booted()
+  {
+    static::addGlobalScope(new AddressScope);
   }
 }

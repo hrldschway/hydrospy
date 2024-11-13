@@ -17,8 +17,16 @@
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
 
+            const markerIcon = L.icon({
+                iconUrl: @this.get('markerIcon'),
+                iconSize: [30, 45],
+                iconAnchor: [15.5, 42],
+                popupAnchor: [0, -45]
+            });
+
             var marker = L.marker([model.latitude, model.longitude], {
-                title: model.name + ' ' + (model.report_type ? '(' + model.report_type + ')' : ''),
+                icon: markerIcon,
+                title: model.name + ' ' + (model.report_type ? '(' + model.report_type + ')' : '(Evacuation Center)'),
                 alt: 'Marker Alternative Text',
                 popup: 'Marker Popup Content'
             });

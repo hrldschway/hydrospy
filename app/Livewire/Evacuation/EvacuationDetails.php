@@ -9,6 +9,13 @@ class EvacuationDetails extends Component
 {
     public $evacuation;
 
+    protected function getListeners()
+    {
+        return [
+            'refresh' => '$refresh'
+        ];
+    }
+
     public function mount($evacuationId)
     {
         $this->evacuation = Evacuation::find($evacuationId);
