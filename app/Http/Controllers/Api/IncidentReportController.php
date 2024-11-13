@@ -60,7 +60,9 @@ class IncidentReportController extends Controller
 
   public function show(Request $request)
   {
-    if ($incidentReport = IncidentReport::find($request->incidentReport)) {
+    if ($incidentReport = IncidentReport::where('id', $request->incidentReport)
+      ->withoutGlobalScopes([AddressScope::class])->first()
+    ) {
       return response()->json(new IncidentReportResource($incidentReport));
     }
     return response()->json([
