@@ -18,23 +18,16 @@ class IncidentReportController extends Controller
   {
     try {
       $validator = Validator::make($request->all(), [
-        'user_id' => ['bail', 'required', 'exists:users,id'],
-        'barangay_id' => ['nullable'],
-        'city_id' => ['nullable'],
-        'province_id' => ['nullable'],
         'details' => ['required', function (string $attr, string $value, Closure $fail) use ($request) {
           if ($alreadyExists = IncidentReport::where('details', $value)
-            ->where('barangay_id', $request->barangay_id)
-            ->where('city_id', $request->city_id)
-            ->where('province_id', $request->province_id)
+            ->where('latitude', $request->latitude)
+            ->where('longitude', $request->longitude)
             ->where('report_at', $request->report_at)
             ->exists()
           ) {
             $fail('The incident has already been reported.');
           }
         }],
-        'media' => ['required'],
-        'street' => ['nullable'],
         'report_at' => ['bail', 'required', 'date_format:Y-m-d H:i:s'],
         'latitude' => ['bail', 'required', 'numeric'],
         'longitude' => ['bail', 'required', 'numeric']
@@ -46,7 +39,9 @@ class IncidentReportController extends Controller
 
       DB::beginTransaction();
       $incidentReport = new IncidentReport();
+      $incidentReport->user_id = object_get($request->user(), 'id');
       $incidentReport->fill($validator->validated());
+      $incidentReport->media = json_encode([]);
       $incidentReport->save();
       DB::commit();
 
