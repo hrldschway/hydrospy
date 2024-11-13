@@ -78,13 +78,21 @@ class IncidentReportController extends Controller
     return response()->json(new IncidentReportCollection($incidentReports));
   }
 
-  public function getUploadcareFileInfo(Request $request, IncidentReport $incidentReport)
+  public function attachUploadcareFiles(Request $request)
   {
-    $incidentReport->media = json_encode($request->media);
-    $incidentReport->save();
+    if ($incidentReport = IncidentReport::where('id', $request->incidentReport)
+      ->withoutGlobalScopes([AddressScope::class])->first()
+    ) {
+      $incidentReport->media = json_encode($request->media);
+      $incidentReport->save();
 
+      return response()->json([
+        'data' => new IncidentReportResource($incidentReport),
+        'message' => 'Files are now associated with incident report.'
+      ]);
+    }
     return response()->json([
-      'message' => 'Files are now associated with incident report.'
-    ]);
+      'message' => "Incident report doesn't exists."
+    ], 404);
   }
 }
