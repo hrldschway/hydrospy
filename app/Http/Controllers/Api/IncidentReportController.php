@@ -70,4 +70,14 @@ class IncidentReportController extends Controller
 
     return response()->json(new IncidentReportCollection($incidentReports));
   }
+
+  public function getUploadcareFileInfo(Request $request, IncidentReport $incidentReport)
+  {
+    $incidentReport->media = json_encode($request->all());
+    $incidentReport->save();
+
+    return response()->json([
+      'message' => 'Files are now associated with incident report.'
+    ]);
+  }
 }
