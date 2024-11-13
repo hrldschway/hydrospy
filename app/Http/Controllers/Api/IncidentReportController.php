@@ -73,7 +73,7 @@ class IncidentReportController extends Controller
 
   public function getUploadcareFileInfo(Request $request, IncidentReport $incidentReport)
   {
-    $incidentReport->media = json_encode($request->all());
+    $incidentReport->media = json_encode($request->media);
     $incidentReport->save();
 
     return response()->json([
