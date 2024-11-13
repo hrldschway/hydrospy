@@ -7,15 +7,17 @@
                 </h3>
             </div>
             <div class="card-toolbar">
-                <a href="{{ route('sensorGroups.dashboard', $sensorGroup->id) }}" class="btn btn-light-primary btn-sm me-2">
-                    <i class="ki-duotone ki-chart-simple-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                        <span class="path3"></span>
-                        <span class="path4"></span>
-                    </i>
-                    VIEW DASHBOARD
-                </a>
+                @if($sensorGroup->sensors->isNotEmpty())
+                    <a href="{{ route('sensorGroups.dashboard', $sensorGroup->id) }}" class="btn btn-light-primary btn-sm me-2">
+                        <i class="ki-duotone ki-chart-simple-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                            <span class="path3"></span>
+                            <span class="path4"></span>
+                        </i>
+                        VIEW DASHBOARD
+                    </a>
+                @endif
                 <span wire:click="$dispatch('openModal', { component: 'sensor-group.sensor-group-form-modal', arguments: { sensorGroupId: {{ $sensorGroup->id }}} })"
                     class="cursor-pointer">
                     <i class="ki-duotone ki-notepad-edit text-primary fs-2hx">
@@ -127,7 +129,13 @@
                 </div>
             </div>
             <div class="card-body">
-                @livewire('maps.multi-pinned-map', ['sensorGroupId' => $sensorGroup->id])
+                @livewire('maps.multi-pinned-map', 
+                    [
+                        'sensorGroupId' => $sensorGroup->id, 
+                        'isDisplaySensors' => true, 
+                        'isDisplayIncidentReports' => false
+                    ]
+                )
             </div>
         </div>
     </div>  
