@@ -64,7 +64,7 @@ class IncidentReportController extends Controller
       return response()->json(new IncidentReportResource($incidentReport));
     }
     return response()->json([
-      'message' => `Incident report doesn't exists.`
+      'message' => "Incident report doesn't exists."
     ], 404);
   }
 
