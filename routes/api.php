@@ -34,8 +34,10 @@ Route::name('api.auth.')->prefix('auth')->group(function () {
   Route::group([
     'middleware' => 'auth:sanctum'
   ], function () {
-    Route::post('logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('user', [AuthController::class, 'user'])->name('user');
+
+    Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('profile-photo', [AuthController::class, 'profilePhoto'])->name('profile-photo');
   });
 });
 
