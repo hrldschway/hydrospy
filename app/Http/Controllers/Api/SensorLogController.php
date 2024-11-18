@@ -24,7 +24,7 @@ class SensorLogController extends Controller
 
             $validator = Validator::make($data, [
                 'sensor_code' => ['required', 'exists:sensors,code'],
-                'message' => ['required', 'array'],
+                'message' => ['nullable', 'array'],
                 'log_at' => ['nullable', 'date_format:Y-m-d H:i:s'],
                 'wind_direction_degrees' => ['nullable', 'numeric'],
                 'wind_direction_label' => ['nullable', 'string'],
