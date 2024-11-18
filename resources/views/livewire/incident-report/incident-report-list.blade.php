@@ -1,7 +1,7 @@
 <div class="card">
     <div class="card-header border-0 pt-6">
         <div class="card-title">
-            Incident Reports
+            Situational Reports
         </div>
         <div class="card-toolbar">
             <a href="{{ route('incident-reports.incidentReportSummary', ['min_date' => $minDate, 'max_date' => $maxDate, 'status' => $status]) }}" target="_blank" class="btn btn-sm btn-primary">
