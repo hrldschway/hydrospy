@@ -28,15 +28,20 @@ class OnePinnedFullscreenMap extends ModalComponent
                 $this->markerIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ffbf00&icon=exclamation&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
                 $query = DB::table('incident_reports')
                     ->select(
-                        'users.name as name', 
+                        DB::raw('COALESCE(users.name, sensors.code) as name'),
                         DB::raw('COALESCE(report_types.name, \'\') as report_type'),
-                        'latitude', 
-                        'longitude'
+                        'incident_reports.latitude as latitude', 
+                        'incident_reports.longitude as longitude'
                     )
-                    ->join('users', 'users.id', '=', 'incident_reports.user_id')
+                    ->leftJoin('users', function ($join) {
+                        $join->on('users.id', '=', 'incident_reports.user_id');
+                    })
+                    ->leftJoin('sensors', function ($join) {
+                        $join->on('sensors.id', '=', 'incident_reports.sensor_id');
+                    })
                     ->leftJoin('report_types', function ($join) use ($modelId) {
                         $join->on('report_types.id', '=', 'incident_reports.report_type_id')
-                              ->where('incident_reports.id', '=', $modelId);
+                            ->where('incident_reports.id', '=', $modelId);
                     })
                     ->where('incident_reports.id', $modelId);
                 break;
