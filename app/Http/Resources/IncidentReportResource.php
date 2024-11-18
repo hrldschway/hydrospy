@@ -17,7 +17,7 @@ class IncidentReportResource extends JsonResource
     return [
       'id' => $this->id,
       'report_type_id' => $this->report_type_id,
-      'user_id' => $this->user_id ? (int) $this->user_id : null,
+      'user' => new UserResource($this->user),
       'street' => $this->street,
       'barangay_id' => $this->barangay_id ? (int) $this->barangay_id : null,
       'city_id' => $this->city_id ? (int) $this->city_id : null,
@@ -27,7 +27,8 @@ class IncidentReportResource extends JsonResource
       'status' => $this->status,
       'report_at' => $this->report_at->format('F j, Y h:i:s A'),
       'latitude' => $this->latitude,
-      'longitude' => $this->longitude
+      'longitude' => $this->longitude,
+      'comments_count' => $this->comments()->count()
     ];
   }
 }
