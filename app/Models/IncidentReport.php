@@ -17,7 +17,9 @@ class IncidentReport extends Model
 
     protected $fillable = [
         'user_id',
+        'sensor_id',
         'report_type_id',
+        'report_type',
         'street',
         'barangay_id',
         'city_id',
@@ -43,6 +45,11 @@ class IncidentReport extends Model
     public function reportType()
     {
         return $this->belongsTo(ReportType::class);
+    }
+
+    public function sensor()
+    {
+        return $this->belongsTo(Sensor::class);
     }
 
     public function barangay()
