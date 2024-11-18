@@ -6,7 +6,12 @@
                     <div class="row gx-9 h-100">
                         <div class="col-md-12 mb-6">
                             <div class="bgi-no-repeat bgi-position-center bgi-size-cover card-rounded min-h-250px" 
-                                style="background-image:url('https://i0.wp.com/democracyparadox.com/wp-content/uploads/2023/09/Chisinau-Riot.jpg?fit=1024%2C680&ssl=1')">
+                                @if ($incidentReport->report_type == App\Enums\ReportType::WEATHER_REPORT)
+                                    style="background-image: url('https://ucarecdn.com/d4681ac0-ab04-4bd5-a54a-ee294f2674ef/')"
+                                @else
+                                    style="background-image: url('https://i0.wp.com/democracyparadox.com/wp-content/uploads/2023/09/Chisinau-Riot.jpg?fit=1024%2C680&ssl=1')"
+                                @endif
+                                >
                             </div>
                         </div>
                         <div class="col-md-12">
@@ -49,21 +54,33 @@
                                     </div>
                                     <div class="d-flex align-items-center flex-wrap d-grid gap-2">
                                         <div class="d-flex align-items-center me-5 me-xl-13 mb-2">
-                                            @if($incidentReport->user->profile_photo_path)
-                                                <div class="symbol symbol-40px symbol-circle me-3">
-                                                    <img src="{{ $incidentReport->user->profile_photo_path }}"  style="object-fit: cover">
+                                            @if ($incidentReport->user)
+                                                @if($incidentReport->user->profile_photo_path)
+                                                    <div class="symbol symbol-40px symbol-circle me-3">
+                                                        <img src="{{ $incidentReport->user->profile_photo_path }}"  style="object-fit: cover">
+                                                    </div>
+                                                @else
+                                                    <div class="symbol symbol-40px symbol-circle me-3" data-bs-toggle="tooltip" title="{{ $incidentReport->user->name }}">
+                                                        <img alt="Pic" src="https://ucarecdn.com/f0929ec7-8474-4f69-aa53-dc91bd645b8f/" style="object-fit: cover">
+                                                    </div>
+                                                @endif
+                                                <div class="m-0">
+                                                    <span class="fw-semibold text-gray-500 d-block fs-8">Reported by</span>
+                                                    <a href="/metronic8/demo1/pages/user-profile/overview.html" class="fw-bold text-gray-800 text-hover-primary fs-7">
+                                                        {{ $incidentReport->user->name }}
+                                                    </a>
                                                 </div>
-                                            @else
-                                                <div class="symbol symbol-40px symbol-circle me-3" data-bs-toggle="tooltip" title="{{ $incidentReport->user->name }}">
-                                                    <img alt="Pic" src="https://ucarecdn.com/f0929ec7-8474-4f69-aa53-dc91bd645b8f/" style="object-fit: cover">
+                                            @elseif ($incidentReport->sensor)
+                                                <div class="symbol symbol-40px symbol-circle me-3">
+                                                    <span class="symbol-label bg-light-primary">{{ Str::substr($incidentReport->sensor->code, 0, 1) }}</span>
+                                                </div>
+                                                <div class="m-0">
+                                                    <span class="fw-semibold text-gray-500 d-block fs-8">Reported by</span>
+                                                    <a href="{{ route('sensors.show', $incidentReport->sensor->id) }}" class="fw-bold text-gray-800 text-hover-primary fs-7">
+                                                        {{ $incidentReport->sensor->code }}
+                                                    </a>
                                                 </div>
                                             @endif
-                                            <div class="m-0">
-                                                <span class="fw-semibold text-gray-500 d-block fs-8">Reported by</span>
-                                                <a href="/metronic8/demo1/pages/user-profile/overview.html" class="fw-bold text-gray-800 text-hover-primary fs-7">
-                                                    {{ $incidentReport->user->name }}
-                                                </a>
-                                            </div>
                                         </div>
                                         <div class="d-flex align-items-center">
                                             <div class="symbol symbol-40px symbol-circle me-3">

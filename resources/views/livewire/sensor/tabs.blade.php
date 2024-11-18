@@ -30,9 +30,19 @@
                         <span class="bullet-custom position-absolute z-index-2 bottom-0 w-100 h-1px bg-primary rounded"></span>
                     </a>
                 </li>
+
+                <li class="nav-item" role="presentation">
+                    <a wire:click="changeTabDisplay('settings')" class="nav-link btn bnt-color-gray-600 btn-active-color-primary d-flex justify-content-center w-100 border-0 h-100 px-0 @if ($tabDisplay == 'settings') active @endif">                   
+                        <span class="nav-text text-gray-600 fw-bold fs-6 mb-0">
+                            SETTINGS
+                        </span> 
+                        
+                        <span class="bullet-custom position-absolute z-index-2 bottom-0 w-100 h-1px bg-primary rounded"></span>
+                    </a>
+                </li>
             </ul>
             <div class="card-toolbar">
-                @if($sensorLog)
+                @if($sensorLog && $tabDisplay == 'statistics')
                     <span class="fs-4">
                         <span class="text-muted fw-bold fs-5">UPDATED AT:</span>
                         <span class="text-dark fw-bold text-uppercase">
@@ -52,6 +62,9 @@
                     @break
                 @case('logs')
                     @livewire('sensor.logs', ['sensorId' => $sensor->id])
+                    @break
+                @case('settings')
+                    @livewire('sensor.settings', ['sensorId' => $sensor->id])
                     @break
             @endswitch
         </div>

@@ -127,7 +127,11 @@
                 @foreach ($incidentReports as $incidentReport)
                     <tr>
                         <td class="text-left">
-                            {{ $incidentReport->user->name }}
+                            @if ($incidentReport->report_type == App\Enums\ReportType::WEATHER_REPORT)
+                                {{ $incidentReport->sensor->code }}
+                            @else
+                                {{ $incidentReport->user->name }}
+                            @endif
                         </td>
                         <td class="text-left">
                             {{ $incidentReport->status }}

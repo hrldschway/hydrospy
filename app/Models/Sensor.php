@@ -70,6 +70,16 @@ class Sensor extends Model
         return $this->belongsTo(SensorGroup::class);
     }
 
+    public function sensorSetting()
+    {
+        return $this->hasOne(SensorSetting::class);
+    }
+
+    public function incidentReports()
+    {
+        return $this->hasMany(IncidentReport::class);
+    }
+
     protected static function booted()
     {
         static::addGlobalScope(new AddressScope);
