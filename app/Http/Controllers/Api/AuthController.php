@@ -89,4 +89,33 @@ class AuthController extends Controller
       'data' => new UserResource($request->user())
     ]);
   }
+
+  public function profilePhoto(Request $request)
+  {
+    $validator = Validator::make($request->all(), [
+      'photo' => ['bail', 'required', 'string', 'regex:/^data:image\/(\w+);base64,/'],
+    ], [
+      'photo.required' => 'Provide your profile photo.',
+      'photo.regex' => 'Provide a valid image.',
+    ]);
+
+    if ($validator->fails()) {
+      return response()->json($validator->errors(), 422);
+    }
+
+    try {
+      $user = $request->user();
+      $user->profile_photo = $request->photo;
+      $user->save();
+
+      return response()->json([
+        'message' => 'Profile photo updated successfully.'
+      ]);
+    } catch (\Throwable $th) {
+      return response()->json([
+        'message' => 'Failed to update profile photo.',
+        'error' => $th->getMessage()
+      ], 500);
+    }
+  }
 }
