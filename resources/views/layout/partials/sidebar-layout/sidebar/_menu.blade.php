@@ -51,12 +51,12 @@
             </div>
 
             <div data-kt-menu-trigger="click"
-                class="menu-item menu-accordion {{ request()->routeIs('incident-reports.*', 'agencies.*', 'evacuations.*') ? 'here show' : '' }}">
+                class="menu-item menu-accordion {{ request()->routeIs('incident-reports.*', 'reportTypes.*') ? 'here show' : '' }}">
                 <span class="menu-link">
                     <span class="menu-icon">
                         <i class="fa-solid fa-list"></i>
                     </span>
-                    <span class="menu-title">Incident Reports</span>
+                    <span class="menu-title">Situational Reports</span>
                     <span class="menu-arrow"></span>
                 </span>
                 <div class="menu-sub menu-sub-accordion">
@@ -78,25 +78,30 @@
                             <span class="menu-title">Report Types</span>
                         </a>
                     </div>
-                    <div class="menu-item">
-                        <a class="menu-link {{ request()->routeIs('agencies.*') ? 'active' : '' }}"
-                            href="{{ route('agencies.index') }}">
-                            <span class="menu-bullet">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">Agencies</span>
-                        </a>
-                    </div>
-                    <div class="menu-item">
-                        <a class="menu-link {{ request()->routeIs('evacuations.*') ? 'active' : '' }}"
-                            href="{{ route('evacuations.index') }}">
-                            <span class="menu-bullet">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">Evacuations</span>
-                        </a>
-                    </div>
                 </div>
+            </div>
+
+            <div class="menu-item">
+                <a class="menu-link {{ request()->routeIs('agencies.*') ? 'active' : '' }}"
+                    href="{{ route('agencies.index') }}">
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </span>
+                    <span class="menu-title">Agencies</span>
+                </a>
+            </div>
+
+            <div class="menu-item">
+                <a class="menu-link {{ request()->routeIs('evacuations.*') ? 'active' : '' }}"
+                    href="{{ route('evacuations.index') }}">
+                    <span class="menu-icon">
+                        <i class="ki-duotone ki-safe-home fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                    </span>
+                    <span class="menu-title">Evacuations</span>
+                </a>
             </div>
 
             <div class="menu-item">
