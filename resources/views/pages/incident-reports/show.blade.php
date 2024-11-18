@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Incident Report Details
+        Situational Report Details
     @endsection
 
     @section('breadcrumbs')

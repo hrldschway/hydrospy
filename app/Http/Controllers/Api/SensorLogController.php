@@ -24,7 +24,7 @@ class SensorLogController extends Controller
 
             $validator = Validator::make($data, [
                 'sensor_code' => ['required', 'exists:sensors,code'],
-                'message' => ['required', 'array'],
+                'message' => ['nullable'],
                 'log_at' => ['nullable', 'date_format:Y-m-d H:i:s'],
                 'wind_direction_degrees' => ['nullable', 'numeric'],
                 'wind_direction_label' => ['nullable', 'string'],
@@ -52,7 +52,8 @@ class SensorLogController extends Controller
 
             $sensorLog = new SensorLog();
             $sensorLog->sensor_id = Sensor::where('code', $data['sensor_code'])->value('id');
-            $sensorLog->message = json_encode($data['message']);
+            // $sensorLog->message = json_encode($data['message']);
+            $sensorLog->message = '';
             $sensorLog->log_at = isset($data['log_at']) && strtotime($data['log_at']) ? $data['log_at'] : Carbon::now();
 
             // Assign fields only if they exist in the incoming data

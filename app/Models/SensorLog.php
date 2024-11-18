@@ -30,7 +30,9 @@ class SensorLog extends Model
     'pressure_trend',
     'lightning_distance_km',
     'lightning_event_count',
-    'solar_radiation'
+    'solar_radiation',
+    'heat_index',
+    'has_checked'
   ];
 
   protected $casts = [

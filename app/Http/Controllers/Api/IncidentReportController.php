@@ -96,7 +96,7 @@ class IncidentReportController extends Controller
       $comments->where('content', 'like', '%' . $request->search . '%');
     }
 
-    $comments = $comments->with('user')->paginate($perPage);
+    $comments = $comments->with('user')->latest()->paginate($perPage);
 
     return response()->json(new CommentCollection($comments));
   }

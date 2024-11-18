@@ -18,6 +18,7 @@ class CommentResource extends JsonResource
       'id' => $this->id,
       'user' => $this->whenLoaded('user', fn() => object_get($this->user, 'name')),
       'content' => $this->content,
+      'created_at' => $this->created_at->format('Y-m-d H:i:s'),
     ];
   }
 }
