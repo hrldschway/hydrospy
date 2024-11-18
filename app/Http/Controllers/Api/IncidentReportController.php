@@ -75,8 +75,12 @@ class IncidentReportController extends Controller
 
   public function index(Request $request)
   {
-    $incidentReports = IncidentReport::where('user_id', $request->user()->id)
-      ->orderByDesc('report_at')->withoutGlobalScopes([AddressScope::class])->paginate();
+    $perPage = $request->per_page ?? 15;
+
+    $incidentReports = IncidentReport::withoutGlobalScopes([AddressScope::class])
+      ->where('user_id', $request->user()->id)
+      ->orderByDesc('report_at')
+      ->paginate($perPage);
 
     return response()->json(new IncidentReportCollection($incidentReports));
   }
