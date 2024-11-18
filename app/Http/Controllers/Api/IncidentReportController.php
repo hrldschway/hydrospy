@@ -83,6 +83,8 @@ class IncidentReportController extends Controller
 
   public function comments(Request $request)
   {
+    $perPage = $request->per_page ?? 15;
+
     $comments = Comment::where('commentable_id', $request->incidentReport)
       ->where('commentable_type', IncidentReport::class);
 
@@ -90,7 +92,7 @@ class IncidentReportController extends Controller
       $comments->where('content', 'like', '%' . $request->search . '%');
     }
 
-    $comments = $comments->with('user')->paginate();
+    $comments = $comments->with('user')->paginate($perPage);
 
     return response()->json(new CommentCollection($comments));
   }
