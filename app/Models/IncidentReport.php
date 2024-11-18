@@ -12,8 +12,8 @@ use Yajra\Address\Entities\Province;
 
 class IncidentReport extends Model
 {
-    use HasAddress;
-    use HasFactory;
+  use HasAddress;
+  use HasFactory;
 
     protected $fillable = [
         'user_id',
@@ -34,7 +34,7 @@ class IncidentReport extends Model
     ];
 
     protected $casts = [
-      'report_at' => 'datetime'
+        'report_at' => 'datetime'
     ];
 
     public function user()
@@ -65,6 +65,11 @@ class IncidentReport extends Model
     public function province()
     {
         return $this->belongsTo(Province::class);
+    }
+
+    public function comments()
+    {
+        return $this->morphMany(Comment::class, 'commentable');
     }
 
     protected static function booted()

@@ -34,8 +34,10 @@ Route::name('api.auth.')->prefix('auth')->group(function () {
   Route::group([
     'middleware' => 'auth:sanctum'
   ], function () {
-    Route::post('logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('user', [AuthController::class, 'user'])->name('user');
+
+    Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('profile-photo', [AuthController::class, 'profilePhoto'])->name('profile-photo');
   });
 });
 
@@ -74,8 +76,10 @@ Route::prefix('v1')->group(function () {
     Route::name('incident-reports.')->group(function () {
       Route::get('incident-reports', [IncidentReportController::class, 'index'])->name('index');
       Route::get('incident-reports/{incidentReport}', [IncidentReportController::class, 'show'])->name('show');
+      Route::get('incident-reports/{incidentReport}/comments', [IncidentReportController::class, 'comments'])->name('comments');
 
       Route::post('incident-reports/create', [IncidentReportController::class, 'create'])->name('create');
+      Route::post('incident-reports/{incidentReport}/comments', [IncidentReportController::class, 'storeComment'])->name('storeComment');
       Route::post('incident-reports/{incidentReport}/attach-files', [IncidentReportController::class, 'attachUploadcareFiles'])->name('attachUploadcareFiles');
     });
 
