@@ -4,6 +4,7 @@ namespace App\Livewire\IncidentReport;
 
 use App\Enums\IncidentReportStatus;
 use App\Models\IncidentReport;
+use App\Models\Scopes\AddressScope;
 use Illuminate\Database\Eloquent\Builder;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
@@ -17,7 +18,7 @@ class IncidentReportDatatable extends DataTableComponent
     use LivewireAlert;
 
     protected $model = IncidentReport::class;
-  
+
     protected function getListeners()
     {
         return [
@@ -47,7 +48,7 @@ class IncidentReportDatatable extends DataTableComponent
                     IncidentReportStatus::ACCEPTED => IncidentReportStatus::ACCEPTED,
                     IncidentReportStatus::REJECTED => IncidentReportStatus::REJECTED,
                 ])
-                ->filter(function(Builder $builder, string $value) {
+                ->filter(function (Builder $builder, string $value) {
                     $this->dispatch('updateStatus', $value);
                     $builder->where('incident_reports.status', $value);
                 }),
@@ -65,8 +66,8 @@ class IncidentReportDatatable extends DataTableComponent
     {
         return [
             Column::make('ID', 'id')->hideIf(true),
-            Column::make('Reported By', 'user.name')->searchable()->sortable(),
-            Column::make('Status', 'status'),
+            Column::make('Report Type', 'reportType.name')->searchable()->sortable(),
+            Column::make('Status', 'status')->searchable()->sortable(),
             DateColumn::make('Date Reported', 'report_at')->outputFormat('F j, Y h:i:s A')->sortable(),
             Column::make('')
                 ->label(function ($row, Column $column) {
