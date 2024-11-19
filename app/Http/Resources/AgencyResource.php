@@ -18,7 +18,12 @@ class AgencyResource extends JsonResource
       'id' => $this->id,
       'type' => $this->type,
       'name' => $this->name,
-      'address' => $this->address
+      'contact_number' => $this->contact_number,
+      'photo_url' => $this->photo_url,
+      'website' => $this->website,
+      'address' => $this->address,
+      'latitude' => $this->latitude,
+      'longitude' => $this->longitude,
     ];
   }
 }
