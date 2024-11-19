@@ -15,7 +15,7 @@ use App\Http\Controllers\Api\SensorLogController;
 use App\Http\Controllers\Api\TextMessageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\{CourseController, LessonController, CardController, QuizController, QuestionController, OptionController};
+use App\Http\Controllers\Api\{CourseController, LessonController, CardController, QuizController, QuestionController, OptionController};
 
 /*
 |--------------------------------------------------------------------------
