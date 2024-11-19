@@ -1,49 +1,47 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
+use App\Models\Quiz;
 use Illuminate\Http\Request;
 
 class QuizController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return Quiz::with('questions')->get();
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'lesson_id' => 'required|integer',
+            'title' => 'required|string',
+        ]);
+
+        $quiz = Quiz::create($validated);
+        return response()->json(['data' => $quiz], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Quiz $quiz)
     {
-        //
+        return $quiz->load('questions');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Quiz $quiz)
     {
-        //
+        $validated = $request->validate([
+            'lesson_id' => 'integer',
+            'title' => 'string',
+        ]);
+
+        $quiz->update($validated);
+        return response()->json(['data' => $quiz], 200);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Quiz $quiz)
     {
-        //
+        $quiz->delete();
+        return response()->json(['message' => 'Quiz deleted'], 200);
     }
 }

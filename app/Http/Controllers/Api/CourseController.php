@@ -1,49 +1,55 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
+use App\Models\Course;
 use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return Course::with('lessons')->get();
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string',
+            'description' => 'required|string',
+            'level' => 'nullable|string',
+            'category_id' => 'required|integer',
+            'author_id' => 'required|integer',
+            'thumbnail' => 'nullable|string',
+        ]);
+
+        $course = Course::create($validated);
+        return response()->json(['data' => $course], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Course $course)
     {
-        //
+        return $course->load('lessons');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Course $course)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'string',
+            'description' => 'string',
+            'level' => 'string',
+            'category_id' => 'integer',
+            'author_id' => 'integer',
+            'thumbnail' => 'string',
+        ]);
+
+        $course->update($validated);
+        return response()->json(['data' => $course], 200);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Course $course)
     {
-        //
+        $course->delete();
+        return response()->json(['message' => 'Course deleted'], 200);
     }
 }

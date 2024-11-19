@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\SensorLogController;
 use App\Http\Controllers\Api\TextMessageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\{CourseController, LessonController, CardController, QuizController, QuestionController, OptionController};
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +27,15 @@ use Illuminate\Support\Facades\Route;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
+
+
+Route::apiResource('courses', CourseController::class);
+Route::apiResource('lessons', LessonController::class);
+Route::apiResource('cards', CardController::class);
+Route::apiResource('quizzes', QuizController::class);
+Route::apiResource('questions', QuestionController::class);
+Route::apiResource('options', OptionController::class);
+
 
 Route::name('api.auth.')->prefix('auth')->group(function () {
   Route::post('login', [AuthController::class, 'login'])->name('login');

@@ -1,49 +1,53 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
+use App\Models\Card;
 use Illuminate\Http\Request;
 
 class CardController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return Card::all();
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'lesson_id' => 'required|integer',
+            'title' => 'nullable|string',
+            'content' => 'required|string',
+            'image_url' => 'nullable|string',
+            'order' => 'nullable|integer',
+        ]);
+
+        $card = Card::create($validated);
+        return response()->json(['data' => $card], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Card $card)
     {
-        //
+        return $card;
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Card $card)
     {
-        //
+        $validated = $request->validate([
+            'lesson_id' => 'integer',
+            'title' => 'string',
+            'content' => 'string',
+            'image_url' => 'string',
+            'order' => 'integer',
+        ]);
+
+        $card->update($validated);
+        return response()->json(['data' => $card], 200);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Card $card)
     {
-        //
+        $card->delete();
+        return response()->json(['message' => 'Card deleted'], 200);
     }
 }
