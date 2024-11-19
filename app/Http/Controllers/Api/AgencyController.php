@@ -43,14 +43,10 @@ class AgencyController extends Controller
     $validator = Validator::make($request->all(), [
       'name' => ['bail', 'required'],
       'type' => ['bail', 'required'],
-      'contact_number' => ['bail', 'required'],
-      'website' => ['bail', 'nullable'],
       'street' => ['bail', 'required'],
       'barangay_id' => ['bail', 'required', 'exists:barangays,id'],
       'city_id' => ['bail', 'required', 'exists:cities,id'],
-      'province_id' => ['bail', 'required', 'exists:provinces,id'],
-      'latitude' => ['bail', 'required', 'numeric', 'between:-90,90'],
-      'longitude' => ['bail', 'required', 'numeric', 'between:-180,180']
+      'province_id' => ['bail', 'required', 'exists:provinces,id']
     ]);
 
     if ($validator->fails()) {
@@ -79,14 +75,10 @@ class AgencyController extends Controller
     $validator = Validator::make($request->all(), [
       'name' => ['bail', 'required'],
       'type' => ['bail', 'required'],
-      'contact_number' => ['bail', 'required'],
-      'website' => ['bail', 'nullable'],
       'street' => ['bail', 'required'],
       'barangay_id' => ['bail', 'required', 'exists:barangays,id'],
       'city_id' => ['bail', 'required', 'exists:cities,id'],
-      'province_id' => ['bail', 'required', 'exists:provinces,id'],
-      'latitude' => ['bail', 'required', 'numeric', 'between:-90,90'],
-      'longitude' => ['bail', 'required', 'numeric', 'between:-180,180']
+      'province_id' => ['bail', 'required', 'exists:provinces,id']
     ]);
 
     if ($validator->fails()) {
