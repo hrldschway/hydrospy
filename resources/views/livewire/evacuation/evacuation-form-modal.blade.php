@@ -35,6 +35,21 @@
                             </strong>
                         @enderror
                     </div>
+                    <div class="form-group mb-5">
+                        <label class="required fw-semibold fs-6 mb-2">
+                            Capacity
+                        </label>
+                        <div class="input-group">
+                            <input wire:model="capacity" type="text" placeholder="Enter capacity"
+                                class="form-control @if ($errors->has('capacity')) is-invalid @endif"
+                                aria-label="Capacity" aria-describedby="code-input" />
+                        </div>
+                        @error('capacity')
+                            <strong class="text-danger">
+                                {{ $message }}
+                            </strong>
+                        @enderror
+                    </div>
                     @if(!$user->province_id)
                         @livewire(
                             'components.select.select-province',

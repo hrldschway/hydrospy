@@ -64,6 +64,7 @@ class EvacuationDatatable extends DataTableComponent
         return [
             Column::make('ID', 'id')->hideIf(true),
             Column::make('Name', 'name')->searchable()->sortable(),
+            Column::make('Capacity', 'capacity'),
             Column::make('')
                 ->label(function ($row, Column $column) {
                     return view(

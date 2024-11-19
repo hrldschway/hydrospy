@@ -57,7 +57,7 @@ class OnePinnedFullscreenMap extends ModalComponent
                     ->where('evacuations.id', $modelId);
                 break;
             case Agency::class:
-                $this->markerIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%2301AC47&icon=warehouse&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
+                $this->markerIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%230966fe&icon=building&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
                 $query = DB::table('agencies')
                     ->select(
                         'name',

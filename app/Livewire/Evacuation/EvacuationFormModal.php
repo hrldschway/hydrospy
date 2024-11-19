@@ -19,7 +19,7 @@ class EvacuationFormModal extends ModalComponent
     public $evacuation;
     public $user;
     public $modalId = 'evacuation-form-modal';
-    public $name, $street, $latitude, $longitude;
+    public $name, $capacity, $street, $latitude, $longitude;
     public $provinceId, $cityId, $barangayId;
 
     protected function rules()
@@ -27,6 +27,7 @@ class EvacuationFormModal extends ModalComponent
         return [
             'name' => ['bail', 'required', Rule::unique('evacuations', 'name')
                 ->ignore($this->evacuationId ?? null)],
+            'capacity' => ['bail', 'nullable'],
             'street' => ['bail', 'required'],
             'latitude' => ['bail', 'required', 'numeric', 'between:-90,90'],
             'longitude' => ['bail', 'required', 'numeric', 'between:-180,180']
@@ -51,6 +52,7 @@ class EvacuationFormModal extends ModalComponent
 
         if ($this->evacuationId) {
             $this->name = $this->evacuation->name;
+            $this->capacity = $this->evacuation->capacity;
             $this->street = $this->evacuation->street;
             $this->latitude = $this->evacuation->latitude;
             $this->longitude = $this->evacuation->longitude;
@@ -105,6 +107,7 @@ class EvacuationFormModal extends ModalComponent
 
         Evacuation::updateOrCreate(['id' => $this->evacuationId], [
             'name' => $this->name,
+            'capacity' => $this->capacity,
             'street' => $this->street,
             'province_id' => $user->province_id != null ? $user->province_id : $this->provinceId,
             'city_id' => $user->city_id != null ? $user->city_id : $this->cityId,

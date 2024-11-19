@@ -13,37 +13,49 @@ use Yajra\Address\Entities\Province;
 
 class Evacuation extends Model
 {
-  use HasAddress, HasFactory;
+    use HasAddress, HasFactory;
 
-  protected $fillable = [
-    'name',
-    'street',
-    'barangay_id',
-    'city_id',
-    'province_id',
-    'latitude',
-    'longitude'
-  ];
+    protected $fillable = [
+        'name',
+        'capacity',
+        'photo_url',
+        'street',
+        'barangay_id',
+        'city_id',
+        'province_id',
+        'latitude',
+        'longitude'
+    ];
 
-  protected $appends = ['address'];
+    protected $appends = ['address'];
 
-  public function barangay(): BelongsTo
-  {
-    return $this->belongsTo(Barangay::class);
-  }
+    public function amenities()
+    {
+        return $this->hasMany(Amenity::class);
+    }
 
-  public function city(): BelongsTo
-  {
-    return $this->belongsTo(City::class);
-  }
+    public function barangay(): BelongsTo
+    {
+        return $this->belongsTo(Barangay::class);
+    }
 
-  public function province(): BelongsTo
-  {
-    return $this->belongsTo(Province::class);
-  }
+    public function city(): BelongsTo
+    {
+        return $this->belongsTo(City::class);
+    }
 
-  protected static function booted()
-  {
-    static::addGlobalScope(new AddressScope);
-  }
+    public function province(): BelongsTo
+    {
+        return $this->belongsTo(Province::class);
+    }
+
+    public function file()
+    {
+      return $this->morphOne(File::class, 'file');
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new AddressScope);
+    }
 }
