@@ -19,7 +19,8 @@ class AgencyFormModal extends ModalComponent
     public $agency;
     public $user;
     public $modalId = 'agency-modal-form';
-    public $selectedType, $name, $street;
+    public $selectedType, $name, $contactNumber, 
+            $website, $street, $latitude, $longitude;
     public $provinceId, $cityId, $barangayId;
 
     protected function rules()
@@ -27,7 +28,11 @@ class AgencyFormModal extends ModalComponent
         return [
             'selectedType' => ['bail', 'required'],
             'name' => ['bail', 'required'],
+            'contactNumber' => ['bail', 'required', 'numeric'],
+            'website' => ['bail', 'nullable'],
             'street' => ['bail', 'required'],
+            'latitude' => ['bail', 'required', 'numeric', 'between:-90,90'],
+            'longitude' => ['bail', 'required', 'numeric', 'between:-180,180']
         ];
     }
 
@@ -50,10 +55,14 @@ class AgencyFormModal extends ModalComponent
         if ($this->agencyId) {
             $this->selectedType = $this->agency->type;
             $this->name = $this->agency->name;
+            $this->contactNumber = $this->agency->contact_number;
+            $this->website = $this->agency->website;
             $this->street = $this->agency->street;
             $this->provinceId = $this->agency->province_id;
             $this->cityId = $this->agency->city_id;
             $this->barangayId = $this->agency->barangay_id;
+            $this->latitude = $this->agency->latitude;
+            $this->longitude = $this->agency->longitude;
         } else {
             if ($this->user->province_id) {
                 $this->provinceId = $this->user->province_id;
@@ -66,6 +75,20 @@ class AgencyFormModal extends ModalComponent
             if ($this->user->barangay_id) {
                 $this->barangayId = $this->user->barangay_id;
             }
+        }
+    }
+
+    public function updatedLatitude($value)
+    {
+        if ($value == '') {
+        $this->latitude = 0;
+        }
+    }
+
+    public function updatedLongitude($value)
+    {
+        if ($value == '') {
+            $this->longitude = 0;
         }
     }
 
@@ -91,6 +114,11 @@ class AgencyFormModal extends ModalComponent
         $this->barangayId = Arr::get($value, 'selectedBarangay');
     }
 
+    public static function modalMaxWidth(): string
+    {
+        return '4xl';
+    }
+
     public function save()
     {
         $this->validate();
@@ -103,10 +131,14 @@ class AgencyFormModal extends ModalComponent
         Agency::updateOrCreate(['id' => $this->agencyId], [
             'type' => $this->selectedType,
             'name' => $this->name,
+            'contact_number' => $this->contactNumber,
+            'website' => $this->website,
             'street' => $this->street,
             'province_id' => $user->province_id != null ? $user->province_id : $this->provinceId,
             'city_id' => $user->city_id != null ? $user->city_id : $this->cityId,
-            'barangay_id' => $user->barangay_id != null ? $user->barangay_id : $this->barangayId
+            'barangay_id' => $user->barangay_id != null ? $user->barangay_id : $this->barangayId,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude
         ]);
 
         $this->dispatch('refreshDatatable')->to(AgencyDatatable::class);
