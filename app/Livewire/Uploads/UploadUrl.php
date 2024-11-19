@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Uploads;
 
+use App\Models\Agency;
 use App\Models\File;
 use App\Models\User;
 use Illuminate\Support\Arr;
@@ -38,6 +39,9 @@ class UploadUrl extends Component
         switch (get_class($this->model)) {
             case User::class:
                 $this->model->profile_photo_path = Arr::get($fileInfo, 'cdnUrl');
+                break;
+            case Agency::class:
+                $this->model->photo_url = Arr::get($fileInfo, 'cdnUrl');
                 break;
         }
 

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Maps;
 
+use App\Models\Agency;
 use App\Models\Evacuation;
 use App\Models\IncidentReport;
 use Illuminate\Support\Facades\DB;
@@ -54,6 +55,16 @@ class OnePinnedMap extends Component
                         'longitude'
                     )
                     ->where('evacuations.id', $modelId);
+                break;
+            case Agency::class:
+                $this->markerIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%2301AC47&icon=warehouse&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
+                $query = DB::table('agencies')
+                    ->select(
+                        'name',
+                        'latitude', 
+                        'longitude'
+                    )
+                    ->where('agencies.id', $modelId);
                 break;
         }
 

@@ -12,34 +12,44 @@ use Yajra\Address\Entities\Province;
 
 class Agency extends Model
 {
-  use HasAddress, HasFactory;
+    use HasAddress, HasFactory;
 
-  protected $fillable = [
-    'type',
-    'name',
-    'street',
-    'barangay_id',
-    'city_id',
-    'province_id'
-  ];
+    protected $fillable = [
+        'type',
+        'name',
+        'contact_number',
+        'website',
+        'photo_url',
+        'street',
+        'barangay_id',
+        'city_id',
+        'province_id',
+        'latitude',
+        'longitude'
+    ];
 
-  public function barangay()
-  {
-    return $this->belongsTo(Barangay::class);
-  }
+    public function barangay()
+    {
+        return $this->belongsTo(Barangay::class);
+    }
 
-  public function city()
-  {
-    return $this->belongsTo(City::class);
-  }
+    public function city()
+    {
+        return $this->belongsTo(City::class);
+    }
 
-  public function province()
-  {
-    return $this->belongsTo(Province::class);
-  }
+    public function province()
+    {
+        return $this->belongsTo(Province::class);
+    }
 
-  protected static function booted()
-  {
-    static::addGlobalScope(new AddressScope);
-  }
+    public function file()
+    {
+      return $this->morphOne(File::class, 'file');
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new AddressScope);
+    }
 }

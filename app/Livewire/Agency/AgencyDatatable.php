@@ -65,6 +65,7 @@ class AgencyDatatable extends DataTableComponent
             Column::make('ID', 'id')->hideIf(true),
             Column::make('Name', 'name')->searchable()->sortable(),
             Column::make('Type', 'type'),
+            Column::make('Contact Number', 'contact_number'),
             Column::make('')
                 ->label(function ($row, Column $column) {
                     return view('livewire.agency.agency-datatable', ['agency' => $row])->render();
