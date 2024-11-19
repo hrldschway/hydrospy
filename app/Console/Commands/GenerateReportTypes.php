@@ -29,6 +29,7 @@ class GenerateReportTypes extends Command
         $existingReportTypes = ReportType::pluck('name')->toArray();
 
         $newReportTypes = [
+            'Water Level',
             'Wind Speed',
             'Gust',
             'Rainfall',
