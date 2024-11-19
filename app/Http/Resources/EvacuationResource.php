@@ -19,7 +19,7 @@ class EvacuationResource extends JsonResource
       'name' => $this->name,
       'capacity' => $this->capacity,
       'photo_url' => $this->photo_url,
-      'amenities' => $this->amenities,
+      'amenities' => $this->amenities->pluck('name'),
       'address' => $this->address,
       'latitude' => $this->latitude ? (float) $this->latitude : null,
       'longitude' => $this->longitude ? (float) $this->longitude : null
