@@ -1,5 +1,5 @@
 <div>
-    <div class="card card-custom mb-4">
+    <div class="card card-custom mb-6">
         <div class="card-header flex-wrap">
             <div class="card-title">
                 <h3 class="card-label">
@@ -8,12 +8,29 @@
             </div>
             <div class="card-toolbar">
                 <span wire:click="$dispatch('openModal', { component: 'agency.agency-form-modal', arguments: { agencyId: {{ $agency->id }}} })"
-                    class="cursor-pointer">
-                    <i class="ki-duotone ki-notepad-edit text-primary fs-2hx">
+                    class="cursor-pointer me-3">
+                    <i class="ki-duotone ki-notepad-edit text-hover-primary fs-2x">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                 </span>
+                @if ($agency->photo_url)
+                    <a wire:click="confirmDeleteFile({{ $agency->id }})" class="btn btn-sm btn-danger d-flex align-items-center">
+                        Remove Photo
+                    </a>
+                @else
+                    @livewire(
+                            'uploads.upload-url',
+                        [
+                            'model' => $agency,
+                            'sourceClass' => get_class($agency),
+                            'parentLivewireComponent' => 'agency.agency-details',
+                            'parentListener' => 'refresh',
+                            'buttonLabel' => 'Upload Photo',
+                        ],
+                        key('profile-photo-' . $agency->id),
+                    )
+                @endif
             </div>
         </div>
 
@@ -21,39 +38,18 @@
             <div class="row">
                 <div class="col-md-3">
                     @if ($agency->photo_url)
-                        <div class="d-flex flex-column align-items-center">
-                            <!--begin:: Borrower Profile Pic Here-->
-                            <a href="{{ $agency->photo_url }}" target="_blank" class="mb-2">
-                                <img src="{{ $agency->photo_url }}" alt="image" style="
-                                        max-height: 150px;
-                                        min-height: 150px;
-                                        max-width: 150px;
-                                        min-width: 150px;
-                                        border: 1px solid #eee;
-                                        object-fit: cover;">
-                            </a>
-                            <!--begin:: Borrower Profile Pic Here-->
-
-                            <a wire:click="confirmDeleteFile({{ $agency->id }})" class="btn btn-sm btn-danger d-flex align-items-center">
-                                Remove
-                            </a>
+                        <div class="rounded" style="
+                            width: 100%; 
+                            height: 200px; 
+                            background-size: cover;
+                            background-position: center;
+                            background-repeat: no-repeat;
+                            background-image: url('{{ $agency->photo_url }}')"
+                            >
                         </div>
                     @else
-                        <div class="d-flex flex-column align-items-center">
-                            <div class="symbol symbol-150px mb-2 {{ app(\App\Actions\GetThemeType::class)->handle('bg-light-? text-?', $agency->name) }}">
-                                <span class="symbol-label text-primary fs-3">{{ getNameInitials($agency->name) }}</span>
-                            </div>
-                            @livewire(
-                                    'uploads.upload-url',
-                                [
-                                    'model' => $agency,
-                                    'sourceClass' => get_class($agency),
-                                    'parentLivewireComponent' => 'agency.agency-details',
-                                    'parentListener' => 'refresh',
-                                    'buttonLabel' => 'Upload Image',
-                                ],
-                                key('profile-photo-' . $agency->id),
-                            )
+                        <div class="d-flex justify-content-center align-items-center bg-light-primary rounded" style="height: 200px; width: 100%">
+                            <span class="symbol-label text-primary fs-2hx fw-bold">{{ getNameInitials($agency->name) }}</span>
                         </div>
                     @endif
                 </div>
