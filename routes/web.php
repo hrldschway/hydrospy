@@ -95,6 +95,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('incident-reports/{incidentReport}', [IncidentReportController::class, 'show'])->name('show');
   });
 
+  Route::name('roles.')->group(function () {
+    Route::get('roles/select', [RoleManagementController::class, 'select'])->name('select');
+  });
+
   Route::name('trainings.')->group(function () {
     Route::get('trainings/categories', [TrainingController::class, 'categories'])->name('categories');
     Route::get('trainings/categories-list', [TrainingController::class, 'getCategories'])->name('getCategories');
