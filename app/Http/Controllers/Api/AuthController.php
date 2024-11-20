@@ -7,6 +7,7 @@ use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
@@ -23,14 +24,12 @@ class AuthController extends Controller
       return response()->json($validator->errors(), 422);
     }
 
-    $credentials = request(['email', 'password']);
-
-    if (!Auth::attempt($credentials))
-      return response()->json([
-        'message' => 'Unauthorized'
-      ], 401);
-
-    $user = User::where('email', $request->email)->first();
+    $user = new User([
+      'name' => $request->name,
+      'email' => $request->email,
+      'password' => Hash::make($request->password),
+    ]);
+    $user->save();
 
     $token = $user->createToken('auth_token')->plainTextToken;
 
@@ -38,7 +37,7 @@ class AuthController extends Controller
       'access_token' => $token,
       'token_type' => 'Bearer',
       'user' => new UserResource($user),
-    ]);
+    ], 201);
   }
 
   public function login(Request $request)
