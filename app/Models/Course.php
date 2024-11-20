@@ -13,8 +13,7 @@ class Course extends Model
         'title', 
         'description', 
         'level', 
-        'category_id', 
-        'author_id', 
+        'category_id',
         'thumbnail'
     ];
 

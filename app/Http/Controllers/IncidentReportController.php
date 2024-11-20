@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\IncidentReportStatus;
 use App\Models\IncidentReport;
 use App\Models\ReportType;
-use Barryvdh\Dompdf\Facade as PDF;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 
