@@ -48,7 +48,7 @@ Breadcrumbs::for('user-management.permissions.index', function (BreadcrumbTrail 
 });
 
 // Get all files in the folder
-$routeFiles = collect(File::files(base_path('routes/breadcrumbs')))
+$routeFiles = collect(File::allFiles(base_path('routes/breadcrumbs')))
   ->each(function (SplFileInfo $routeFile) {
     include $routeFile;
   });
