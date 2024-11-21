@@ -23,4 +23,9 @@ class Card extends Model
     {
         return $this->belongsTo(Lesson::class);
     }
+
+    public function cardOptions()
+    {
+        return $this->hasMany(CardOption::class);
+    }
 }
