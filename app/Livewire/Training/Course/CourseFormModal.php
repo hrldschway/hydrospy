@@ -41,8 +41,9 @@ class CourseFormModal extends ModalComponent
     {
         $this->validate();
 
-        // Set the success message based on whether it's an update or create
-        $message = $this->course->id ? 'Course was successfully updated.' : 'Course was successfully created.';
+        $message = $this->course->id ? 
+            'Course was successfully updated.' : 
+            'Course was successfully created.';
 
         $this->course->title = $this->title;
         $this->course->description = $this->description;
@@ -51,6 +52,7 @@ class CourseFormModal extends ModalComponent
         $this->course->save();
 
         $this->dispatch('refreshDatatable')->to(CourseDatatable::class);
+        $this->dispatch('refresh')->to(CourseDetails::class);
 
         $this->closeModal();
         $this->alert('success', '', [

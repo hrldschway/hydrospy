@@ -103,6 +103,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('trainings/categories', [TrainingController::class, 'categories'])->name('categories');
     Route::get('trainings/categories-list', [TrainingController::class, 'getCategories'])->name('getCategories');
     Route::get('trainings/courses', [TrainingController::class, 'courses'])->name('courses');
+    Route::get('trainings/lessons', [TrainingController::class, 'lessons'])->name('lessons');
+    Route::get('trainings/lessons/{lesson}', [TrainingController::class, 'lessonDetails'])->name('lessonDetails');
+    Route::get('trainings/courses/{course}', [TrainingController::class, 'courseDetails'])->name('courseDetails');
   });
 
   Route::name('users.')->group(function () {
