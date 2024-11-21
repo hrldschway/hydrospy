@@ -5,18 +5,17 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Option extends Model
+class CardQuestion extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'question_id', 
-        'option_text', 
-        'is_correct'
+        'card_id',
+        'title'
     ];
 
-    public function question()
+    public function card()
     {
-        return $this->belongsTo(Question::class);
+        return $this->belongsTo(Card::class);
     }
 }

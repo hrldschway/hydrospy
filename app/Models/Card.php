@@ -11,10 +11,12 @@ class Card extends Model
 
     protected $fillable = [
         'lesson_id', 
+        'type',
         'title', 
         'content', 
         'image_url', 
-        'order'
+        'order',
+        'is_visible'
     ];
 
     public function lesson()
