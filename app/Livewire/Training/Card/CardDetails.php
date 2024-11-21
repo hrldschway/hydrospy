@@ -20,6 +20,7 @@ class CardDetails extends Component
     {
         return [
             'refresh' => '$refresh',
+            'deleteCardOption',
             'updateCorrect',
             'displayCard',
             'hideCard'
@@ -30,6 +31,36 @@ class CardDetails extends Component
     {
         $this->lesson = Lesson::find($lessonId);
         $this->card = Card::find($cardId);
+    }
+
+    public function delete(CardOption $cardOption) 
+    {
+        $this->alert('warning', 'Delete Card Option', [
+            'position' => 'center',
+            'timer' => '',
+            'toast' => false,
+            'text' => 'Are you sure you want to do this?',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'deleteCardOption',
+            'confirmButtonText' => 'Yes',
+            'showCancelButton' => true,
+            'onDismissed' => '',
+            'reverseButtons' => true,
+            'data' => ['cardOption' => $cardOption->id]
+        ]);
+    }
+
+    public function deleteCardOption($data)
+    {
+        if ($cardOption = CardOption::find(Arr::get($data, 'cardOption'))) {
+            $cardOption->delete();
+
+            return $this->alert('success', 'Card option was successfully deleted', [
+                'position' => 'center',
+                'timer' => 3000,
+                'toast' => false,
+            ]);
+        }
     }
 
     public function update(CardOption $cardOption) 
