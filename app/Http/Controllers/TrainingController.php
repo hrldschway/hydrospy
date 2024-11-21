@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Course;
+use App\Models\Lesson;
 use Illuminate\Http\Request;
 
 class TrainingController extends Controller
@@ -32,5 +34,20 @@ class TrainingController extends Controller
             'results' => $categories->items(),
             'hasMorePages' => $categories->hasMorePages()
         ]);
+    }
+
+    public function courseDetails(Course $course)
+    {
+        return view('pages.training.courses.show', compact('course'));
+    }
+
+    public function lessons()
+    {
+        return view('pages.training.lessons.index');
+    }
+
+    public function lessonDetails(Lesson $lesson)
+    {
+        return view('pages.training.lessons.show', compact('lesson'));
     }
 }
