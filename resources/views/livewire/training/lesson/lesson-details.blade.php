@@ -66,4 +66,5 @@
             </div>
         </div>
     </div>
+    @livewire('training.card.card-list', ['lessonId' => $lesson->id], key('cards-list'))
 </div>
