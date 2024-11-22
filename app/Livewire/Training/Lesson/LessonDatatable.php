@@ -4,6 +4,7 @@ namespace App\Livewire\Training\Lesson;
 
 use App\Models\Course;
 use App\Models\Lesson;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
@@ -27,6 +28,11 @@ class LessonDatatable extends DataTableComponent
     public function mount($courseId)
     {
         $this->course = Course::find($courseId);
+    }
+
+    public function builder(): Builder
+    {
+        return Lesson::query()->where('course_id', $this->course->id);
     }
 
     public function configure(): void
@@ -72,11 +78,12 @@ class LessonDatatable extends DataTableComponent
             Column::make('ID', 'id')->hideIf(true),
             Column::make('Title', 'title')->searchable()->sortable(),
             Column::make('Content', 'content'),
+            Column::make('Order', 'order')->sortable(),
             Column::make('')
                 ->label(function ($row, Column $column) {
                     return view(
                         'livewire.training.lesson.lesson-datatable',
-                            ['lesson' => $row, 'course' => $this->course]
+                        ['lesson' => $row, 'course' => $this->course]
                     )->render();
                 })->html()
         ];
