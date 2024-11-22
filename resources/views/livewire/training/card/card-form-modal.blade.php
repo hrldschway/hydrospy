@@ -45,19 +45,6 @@
                     </div>
                     <div class="form-group mb-5">
                         <label class="required fw-semibold fs-6 mb-2">
-                            Order
-                        </label>
-                        <div class="input-group">
-                            <input wire:model="order" type="number" placeholder="Enter order"
-                                class="form-control @if ($errors->has('order')) is-invalid @endif"
-                                aria-label="order" />
-                        </div>
-                        @error('order')
-                            <strong class="text-danger">{{ $message }}</strong>
-                        @enderror
-                    </div>
-                    <div class="form-group mb-5">
-                        <label class="required fw-semibold fs-6 mb-2">
                             Type
                         </label>
                         <div class="input-group">
