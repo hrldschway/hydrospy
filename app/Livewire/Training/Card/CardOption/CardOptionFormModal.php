@@ -32,6 +32,8 @@ class CardOptionFormModal extends ModalComponent
         if ($this->cardOption->id) {
             $this->title = $this->cardOption->title;
             $this->isCorrect = $this->cardOption->is_correct;
+        } else {
+            $this->isCorrect = false;
         }
     }
   
