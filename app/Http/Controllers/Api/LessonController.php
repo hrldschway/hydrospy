@@ -19,9 +19,8 @@ class LessonController extends Controller
             'course_id' => 'required|integer',
             'title' => 'required|string',
             'content' => 'nullable|string',
-            'video_url' => 'nullable|string',
-            'duration' => 'nullable|integer',
-            'order' => 'nullable|integer',
+            'media' => 'nullable|string',
+            'duration' => 'nullable|integer'
         ]);
 
         $lesson = Lesson::create($validated);
@@ -36,12 +35,11 @@ class LessonController extends Controller
     public function update(Request $request, Lesson $lesson)
     {
         $validated = $request->validate([
-            'course_id' => 'integer',
-            'title' => 'string',
-            'content' => 'string',
-            'video_url' => 'string',
-            'duration' => 'integer',
-            'order' => 'integer',
+            'course_id' => 'required|integer',
+            'title' => 'required|string',
+            'content' => 'nullable|string',
+            'media' => 'nullable|string',
+            'duration' => 'nullable|integer'
         ]);
 
         $lesson->update($validated);
