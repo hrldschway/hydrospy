@@ -15,63 +15,105 @@
                     </i>
                 </span>
                 @if ($card->is_visible)
-                    <button wire:click="hide({{ $card->id }})" class="btn btn-sm btn-danger ml-3">
+                    <button wire:click="hide({{ $card->id }})" class="btn btn-sm btn-danger mx-3">
                         Hide Card
                     </button>
                 @else
-                    <button wire:click="display({{ $card->id }})" class="btn btn-sm btn-primary ml-3">
+                    <button wire:click="display({{ $card->id }})" class="btn btn-sm btn-primary mx-3">
                         Display Card
                     </button>
+                @endif
+                @if ($card->media)
+                    <a wire:click="confirmDeleteFile({{ $card->id }})" class="btn btn-sm btn-danger d-flex align-items-center">
+                        Remove Photo
+                    </a>
+                @else
+                    @livewire(
+                            'uploads.upload-url',
+                        [
+                            'model' => $card,
+                            'sourceClass' => get_class($card),
+                            'parentLivewireComponent' => 'card.card-details',
+                            'parentListener' => 'refresh',
+                            'buttonLabel' => 'Upload Photo',
+                        ],
+                        key('profile-photo-' . $card->id),
+                    )
                 @endif
             </div>
         </div>
     
         <div class="card-body pt-5">
-            <div class="table-responsive">
-                <table class="table table-rounded table-flush">
-                    <tbody>
-                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
-                            <td class="lead align-middle text-muted" style="width: 20%">
-                                Lesson
-                            </td>
-                            <td>
-                                {{ $card->lesson->title }}
-                            </td>
-                        </tr>
-                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
-                            <td class="lead align-middle text-muted" style="width: 20%">
-                                Type
-                            </td>
-                            <td>
-                                {{ $card->type }}
-                            </td>
-                        </tr>
-                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
-                            <td class="lead align-middle text-muted" style="width: 20%">
-                                Title
-                            </td>
-                            <td>
-                                {{ $card->title }}
-                            </td>
-                        </tr>
-                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
-                            <td class="lead align-middle text-muted" style="width: 20%">
-                                Content
-                            </td>
-                            <td>
-                                {{ $card->content }}
-                            </td>
-                        </tr>
-                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
-                            <td class="lead align-middle text-muted" style="width: 20%">
-                                Order
-                            </td>
-                            <td>
-                                {{ $card->order }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="row">
+                <div class="col-md-3">
+                    @if ($card->media)
+                        @php
+                            $data = json_decode($card->media, true);
+                            $cdnUrl = $data['cdnUrl'];
+                        @endphp
+                        <div class="rounded" style="
+                            width: 100%; 
+                            height: 200px; 
+                            background-size: cover;
+                            background-position: center;
+                            background-repeat: no-repeat;
+                            background-image: url('{{ $cdnUrl }}')"
+                            >
+                        </div>
+                    @else
+                        <div class="d-flex justify-content-center align-items-center bg-light-primary rounded" style="height: 200px; width: 100%">
+                            <span class="symbol-label text-primary fs-2hx fw-bold">{{ getNameInitials($card->title) }}</span>
+                        </div>
+                    @endif
+                </div>
+                <div class="col-md-9">
+                    <div class="table-responsive">
+                        <table class="table table-rounded table-flush">
+                            <tbody>
+                                <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                                    <td class="lead align-middle text-muted" style="width: 20%">
+                                        Lesson
+                                    </td>
+                                    <td>
+                                        {{ $card->lesson->title }}
+                                    </td>
+                                </tr>
+                                <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                                    <td class="lead align-middle text-muted" style="width: 20%">
+                                        Type
+                                    </td>
+                                    <td>
+                                        {{ $card->type }}
+                                    </td>
+                                </tr>
+                                <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                                    <td class="lead align-middle text-muted" style="width: 20%">
+                                        Title
+                                    </td>
+                                    <td>
+                                        {{ $card->title }}
+                                    </td>
+                                </tr>
+                                <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                                    <td class="lead align-middle text-muted" style="width: 20%">
+                                        Content
+                                    </td>
+                                    <td>
+                                        {{ $card->content }}
+                                    </td>
+                                </tr>
+                                <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                                    <td class="lead align-middle text-muted" style="width: 20%">
+                                        Order
+                                    </td>
+                                    <td>
+                                        {{ $card->order }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>  
