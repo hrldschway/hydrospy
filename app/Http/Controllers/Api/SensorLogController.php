@@ -8,83 +8,59 @@ use App\Models\SensorLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 
 class SensorLogController extends Controller
 {
-    public function create(Request $request)
-    {
-        try {
-            $data = $request->all();
+  public function create(Request $request)
+  {
+    try {
+      $sensorCode = $request->input('code');
+      if ($sensor = Sensor::where('code', $sensorCode)->first()) {
+        $sensorLog = new SensorLog();
+        $sensorLog->log_at = isset($data['log_at']) && strtotime($data['log_at']) ? $data['log_at'] : Carbon::now();
+        $sensorLog->fill([
+          'sensor_id' => $sensor->id,
+          'altitude' => $request->input('altitude'),
+          'barometric_pressure' => $request->input('barometric_pressure'),
+          'disturber_count' => $request->input('disturber_count'),
+          'gust_kph' => $request->input('gust_kph'),
+          'humidity' => $request->input('humidity'),
+          'lightning_event_count' => $request->input('lightning_count'),
+          'lightning_distance_km' => $request->input('lightning_distance'),
+          'message' => json_encode($request->all()),
+          'noise_count' => $request->input('noise_count'),
+          'rainfall_label' => $request->input('rainfall_label'),
+          'rainfall_mm' => $request->input('rainfall_mm'),
+          'sea_level_pressure' => $request->input('sea_level_pressure'),
+          'solar_radiation' => $request->input('solar_radiation'),
+          'soil_moisture' => $request->input('soil_moisture'),
+          'temperature' => $request->input('temperature'),
+          'vapor_pressure' => $request->input('vapor_pressure'),
+          'water_level' => $request->input('water_level'),
+          'wind_direction_degrees' => $request->input('wind_direction_degrees'),
+          'wind_direction_label' => $request->input('wind_direction_label'),
+          'wind_speed_kph' => $request->input('wind_speed_kph'),
+          'wind_speed_label' => $request->input('wind_speed_label'),
+        ]);
+        $sensorLog->save();
 
-            // Merge the 'message' fields into the main data array
-            if (isset($data['message']) && is_array($data['message'])) {
-                $data = array_merge($data, $data['message']);
-            }
+        DB::commit();
 
-            $validator = Validator::make($data, [
-                'sensor_code' => ['required', 'exists:sensors,code'],
-                'message' => ['nullable'],
-                'log_at' => ['nullable', 'date_format:Y-m-d H:i:s'],
-                'wind_direction_degrees' => ['nullable', 'numeric'],
-                'wind_direction_label' => ['nullable', 'string'],
-                'wind_speed_kph' => ['nullable', 'numeric'],
-                'wind_speed_label' => ['nullable', 'string'],
-                'gust_kph' => ['nullable', 'numeric'],
-                'rainfall_mm' => ['nullable', 'numeric'],
-                'rainfall_label' => ['nullable', 'string'],
-                'soil_moisture' => ['nullable', 'numeric'],
-                'temperature' => ['nullable', 'numeric'],
-                'humidity' => ['nullable', 'numeric'],
-                'barometric_pressure' => ['nullable', 'numeric'],
-                'sea_level_pressure' => ['nullable', 'numeric'],
-                'vapor_pressure' => ['nullable', 'numeric'],
-                'pressure_trend' => ['nullable', 'numeric'],
-                'lightning_distance_km' => ['nullable', 'numeric'],
-                'lightning_event_count' => ['nullable', 'numeric'],
-            ]);
-
-            if ($validator->fails()) {
-                return response()->json($validator->errors(), 422);
-            }
-
-            DB::beginTransaction();
-
-            $sensorLog = new SensorLog();
-            $sensorLog->sensor_id = Sensor::where('code', $data['sensor_code'])->value('id');
-            // $sensorLog->message = json_encode($data['message']);
-            $sensorLog->message = '';
-            $sensorLog->log_at = isset($data['log_at']) && strtotime($data['log_at']) ? $data['log_at'] : Carbon::now();
-
-            // Assign fields only if they exist in the incoming data
-            $fields = [
-                'wind_direction_degrees', 'wind_direction_label', 'wind_speed_kph',
-                'wind_speed_label', 'gust_kph', 'rainfall_mm', 'rainfall_label',
-                'soil_moisture', 'temperature', 'humidity', 'barometric_pressure',
-                'sea_level_pressure', 'vapor_pressure', 'pressure_trend',
-                'lightning_distance_km', 'lightning_event_count'
-            ];
-
-            foreach ($fields as $field) {
-                if (array_key_exists($field, $data)) {
-                    $sensorLog->$field = $data[$field];
-                }
-            }
-
-            $sensorLog->save();
-
-            DB::commit();
-
-            return response()->json([
-                'message' => 'The sensor log has been created successfully.',
-                'data' => $sensorLog
-            ]);
-        } catch (\Throwable $th) {
-            DB::rollBack();
-            return response()->json([
-                'message' => 'Something went wrong. Please try again.',
-                'error' => $th->getMessage()
-            ], 500);
-        }
+        return response()->json([
+          'message' => 'The sensor log has been created successfully.',
+          'data' => $sensorLog
+        ]);
+      } else {
+        return response()->json([
+          'message' => 'The sensor code is invalid.',
+        ], 422);
+      }
+    } catch (\Throwable $th) {
+      DB::rollBack();
+      return response()->json([
+        'message' => 'Something went wrong. Please try again.',
+        'error' => $th->getMessage()
+      ], 500);
     }
+  }
 }

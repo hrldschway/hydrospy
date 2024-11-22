@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Apps;
 
-use App\DataTables\UsersDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -12,9 +11,9 @@ class UserManagementController extends Controller
   /**
    * Display a listing of the resource.
    */
-  public function index(UsersDataTable $dataTable)
+  public function index()
   {
-    return $dataTable->render('pages/apps.user-management.users.list');
+    return view('pages/apps.user-management.users.list');
   }
 
   /**
