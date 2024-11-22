@@ -48,12 +48,12 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 
 Route::prefix('v1')->group(function () {
-	Route::apiResource('courses', CourseController::class);
-	Route::apiResource('lessons', LessonController::class);
-	Route::apiResource('cards', CardController::class);
-	Route::apiResource('quizzes', QuizController::class);
-	Route::apiResource('questions', QuestionController::class);
-	Route::apiResource('options', OptionController::class);
+  Route::apiResource('courses', CourseController::class);
+  Route::apiResource('lessons', LessonController::class);
+  Route::apiResource('cards', CardController::class);
+  Route::apiResource('quizzes', QuizController::class);
+  Route::apiResource('questions', QuestionController::class);
+  Route::apiResource('options', OptionController::class);
 
 
   Route::get('/sensors-test/{sensor}', [SensorController::class, 'show'])->name('show');
@@ -73,6 +73,9 @@ Route::prefix('v1')->group(function () {
       Route::get('sensors/search/{code}', [SensorController::class, 'searchByCode'])->name('searchByCode');
       Route::get('sensors/{sensor}/sensor-logs', [SensorController::class, 'sensorLogs'])->name('sensorLogs');
       Route::get('sensors/{sensor}/latest-log', [SensorController::class, 'latestLog'])->name('latestLog');
+
+      Route::post('sensors/{sensor}/subscribe', [SensorController::class, 'subscribeToSensor'])->name('subscribeToSensor');
+      Route::post('sensors/{sensor}/unsubscribe', [SensorController::class, 'unsubscribeFromSensor'])->name('unsubscribeFromSensor');
     });
 
     Route::name('notifications.')->group(function () {
