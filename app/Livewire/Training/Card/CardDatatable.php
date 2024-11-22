@@ -4,10 +4,12 @@ namespace App\Livewire\Training\Card;
 
 use App\Models\Card;
 use App\Models\Lesson;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
 use Rappasoft\LaravelLivewireTables\Views\Column;
+use Rappasoft\LaravelLivewireTables\Views\Columns\BooleanColumn;
 
 class CardDatatable extends DataTableComponent
 {
@@ -66,6 +68,11 @@ class CardDatatable extends DataTableComponent
         }
     }
 
+    public function builder(): Builder
+    {
+        return Card::query()->where('lesson_id', $this->lesson->id);
+    }
+
     public function columns(): array
     {
         return [
@@ -73,6 +80,8 @@ class CardDatatable extends DataTableComponent
             Column::make('Title', 'title')->searchable()->sortable(),
             Column::make('Content', 'content'),
             Column::make('Type', 'type'),
+            BooleanColumn::make('Visible', 'is_visible'),
+            Column::make('Order', 'order')->sortable(),
             Column::make('')
                 ->label(function ($row, Column $column) {
                     return view(

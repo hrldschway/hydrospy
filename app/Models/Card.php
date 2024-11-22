@@ -14,7 +14,7 @@ class Card extends Model
         'type',
         'title', 
         'content', 
-        'image_url', 
+        'media', 
         'order',
         'is_visible'
     ];
@@ -32,5 +32,10 @@ class Card extends Model
     public function cardQuestion()
     {
         return $this->hasOne(CardQuestion::class);
+    }
+
+    public function file()
+    {
+      return $this->morphOne(File::class, 'file');
     }
 }

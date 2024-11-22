@@ -3,8 +3,11 @@
 namespace App\Livewire\Uploads;
 
 use App\Models\Agency;
+use App\Models\Card;
+use App\Models\Course;
 use App\Models\Evacuation;
 use App\Models\File;
+use App\Models\Lesson;
 use App\Models\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -46,6 +49,15 @@ class UploadUrl extends Component
                 break;
             case Evacuation::class:
                 $this->model->photo_url = Arr::get($fileInfo, 'cdnUrl');
+                break;
+            case Course::class:
+                $this->model->thumbnail = Arr::get($fileInfo, 'cdnUrl');
+                break;
+            case Lesson::class:
+                $this->model->media = json_encode($fileInfo);
+                break;
+            case Card::class:
+                $this->model->media = json_encode($fileInfo);
                 break;
         }
 

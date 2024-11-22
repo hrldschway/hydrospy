@@ -91,7 +91,7 @@
                             'selectedProvince' => $provinceId,
                             'dropdownParent' => $modalId,
                             'dispatchParent' => $this::class,
-                            'rootClass' => 'col-lg-12 mb-5',
+                            'rootClass' => 'col-lg-6 mb-5',
                             'validator' => ['required', 'exists:provinces,id'],
                         ],
                         key('select-province')
@@ -106,7 +106,7 @@
                             'selectedMunicipality' => $cityId,
                             'dropdownParent' => $modalId,
                             'dispatchParent' => $this::class,
-                            'rootClass' => 'col-lg-12 mb-5'
+                            'rootClass' => 'col-lg-6 mb-5'
                         ],
                         key('select-municipality')
                     )

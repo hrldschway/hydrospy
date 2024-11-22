@@ -19,7 +19,7 @@ class CardController extends Controller
             'lesson_id' => 'required|integer',
             'title' => 'nullable|string',
             'content' => 'required|string',
-            'image_url' => 'nullable|string',
+            'media' => 'nullable|string',
             'order' => 'nullable|integer',
         ]);
 
@@ -38,8 +38,8 @@ class CardController extends Controller
             'lesson_id' => 'integer',
             'title' => 'string',
             'content' => 'string',
-            'image_url' => 'string',
-            'order' => 'integer',
+            'media' => 'string',
+            'order' => 'integer'
         ]);
 
         $card->update($validated);
