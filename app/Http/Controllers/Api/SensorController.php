@@ -63,4 +63,34 @@ class SensorController extends Controller
       ], 500);
     }
   }
+
+  public function subscribeToSensor(Request $request, Sensor $sensor)
+  {
+    if ($sensor->users()->where('user_id', $request->user()->id)->exists()) {
+      return response()->json([
+        'message' => 'You are already subscribed to this sensor.'
+      ], 400);
+    }
+
+    $sensor->users()->attach($request->user()->id);
+
+    return response()->json([
+      'message' => 'You have successfully subscribed to this sensor.'
+    ]);
+  }
+
+  public function unsubscribeFromSensor(Request $request, Sensor $sensor)
+  {
+    if ($sensor->users()->where('user_id', $request->user()->id)->doesntExist()) {
+      return response()->json([
+        'message' => 'You are not subscribed to this sensor.'
+      ], 400);
+    }
+
+    $sensor->users()->detach($request->user()->id);
+
+    return response()->json([
+      'message' => 'You have successfully unsubscribed from this sensor.'
+    ]);
+  }
 }
