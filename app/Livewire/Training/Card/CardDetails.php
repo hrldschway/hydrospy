@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Training\Card;
 
+use App\Enums\CardType;
 use App\Models\Card;
 use App\Models\CardOption;
+use App\Models\CardQuestion;
 use App\Models\Lesson;
 use Illuminate\Support\Arr;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
@@ -117,6 +119,13 @@ class CardDetails extends Component
     {
         if ($card = Card::find(Arr::get($data, 'card'))) {
             $card->is_visible = true;
+
+            if (!$card->cardQuestion && $card->type == CardType::CARD_QUESTION) {
+                $cardQuestion = new CardQuestion();
+                $cardQuestion->card_id = $card->id;
+                $cardQuestion->save();
+            }
+
             $card->save();
             
             $this->dispatch('refresh');
