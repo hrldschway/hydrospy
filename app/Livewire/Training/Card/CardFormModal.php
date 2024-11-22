@@ -14,14 +14,13 @@ class CardFormModal extends ModalComponent
 
     public $lesson;
     public $card;
-    public $title, $content, $order, $type;
+    public $title, $content, $type;
 
     protected function rules()
     {
         return [
             'title' => ['bail', 'required', 'string', 'max:255'],
             'content' => ['bail', 'required', 'string'],
-            'order' => ['bail', 'required', 'numeric', 'min:0'],
             'type' => ['bail', 'required', 'string'],
         ];
     }
@@ -31,24 +30,28 @@ class CardFormModal extends ModalComponent
         $this->lesson = Lesson::find($lessonId);
         $this->card = Card::findOrNew($cardId);
         if ($this->card->id) {
-            $this->title = $this->card->title;
+            $this->title = $this->card->title; 
             $this->content = $this->card->content;
-            $this->order = $this->card->order;
             $this->type = $this->card->type;
+        } else {
+            $this->type = CardType::DEFAULT;
         }
-        $this->type = CardType::DEFAULT;
     }
 
     public function save()
     {
         $this->validate();
         
-        $message = $this->lesson->id ? 'Card was successfully updated.' : 'Card was successfully created.';
+        $message = $this->lesson->id ? 
+            'Card was successfully updated.' : 
+            'Card was successfully created.';
+
+        $orderCount = $this->lesson->cards->count() + 1;
 
         $this->card->lesson_id = $this->lesson->id; 
         $this->card->title = $this->title;
         $this->card->content = $this->content;
-        $this->card->order = $this->order; 
+        $this->card->order = $orderCount; 
         $this->card->type = $this->type;
         $this->card->save();
 
