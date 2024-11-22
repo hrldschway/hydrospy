@@ -11,14 +11,26 @@ class Card extends Model
 
     protected $fillable = [
         'lesson_id', 
+        'type',
         'title', 
         'content', 
         'image_url', 
-        'order'
+        'order',
+        'is_visible'
     ];
 
     public function lesson()
     {
         return $this->belongsTo(Lesson::class);
+    }
+
+    public function cardOptions()
+    {
+        return $this->hasMany(CardOption::class);
+    }
+
+    public function cardQuestion()
+    {
+        return $this->hasOne(CardQuestion::class);
     }
 }

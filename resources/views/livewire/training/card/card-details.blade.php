@@ -1,0 +1,166 @@
+<div>
+    <div class="card card-custom mb-6">
+        <div class="card-header flex-wrap">
+            <div class="card-title">
+                <h3 class="card-label">
+                    Card Details
+                </h3>
+            </div>
+            <div class="card-toolbar">
+                <span wire:click="$dispatch('openModal', { component: 'training.card.card-form-modal', arguments: { lessonId: {{ $lesson->id }}, cardId: {{ $card->id }}} })"
+                    class="cursor-pointer">
+                    <i class="ki-duotone ki-notepad-edit text-hover-primary fs-2x">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                </span>
+                @if ($card->is_visible)
+                    <button wire:click="hide({{ $card->id }})" class="btn btn-sm btn-danger ml-3">
+                        Hide Card
+                    </button>
+                @else
+                    <button wire:click="display({{ $card->id }})" class="btn btn-sm btn-primary ml-3">
+                        Display Card
+                    </button>
+                @endif
+            </div>
+        </div>
+    
+        <div class="card-body pt-5">
+            <div class="table-responsive">
+                <table class="table table-rounded table-flush">
+                    <tbody>
+                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                            <td class="lead align-middle text-muted" style="width: 20%">
+                                Lesson
+                            </td>
+                            <td>
+                                {{ $card->lesson->title }}
+                            </td>
+                        </tr>
+                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                            <td class="lead align-middle text-muted" style="width: 20%">
+                                Type
+                            </td>
+                            <td>
+                                {{ $card->type }}
+                            </td>
+                        </tr>
+                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                            <td class="lead align-middle text-muted" style="width: 20%">
+                                Title
+                            </td>
+                            <td>
+                                {{ $card->title }}
+                            </td>
+                        </tr>
+                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                            <td class="lead align-middle text-muted" style="width: 20%">
+                                Content
+                            </td>
+                            <td>
+                                {{ $card->content }}
+                            </td>
+                        </tr>
+                        <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
+                            <td class="lead align-middle text-muted" style="width: 20%">
+                                Order
+                            </td>
+                            <td>
+                                {{ $card->order }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>  
+
+    @if ($card->type == App\Enums\CardType::CARD_OPTION)
+        <div class="card card-custom mb-6">
+            <div class="card-header flex-wrap">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Card Options
+                    </h3>
+                </div>
+        
+                <div class="card-toolbar">
+                    <button wire:click="$dispatch('openModal', { component: 'training.card.card-option.card-option-form-modal', arguments: { cardId: {{ $card->id }}} })"
+                        class="btn btn-sm text-center btn-primary" type="button">
+                        Add Card Option
+                    </button>
+                </div>
+            </div>
+        
+            <div class="card-body pt-5">
+                <div class="table-responsive">
+                    <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
+                        <thead>
+                            <th class="text-uppercase fw-bold text-muted">
+                                Title
+                            </th>
+                            <th class="text-uppercase fw-bold text-muted">
+                                Correct
+                            </th>
+                            <th></th>
+                        </thead>
+                        <tbody>  
+                            @foreach ($cardOptions as $cardOption)
+                                <tr>
+                                    <td>
+                                        {{ $cardOption->title }}
+                                    </td>  
+                                    <td>
+                                        @if($cardOption->is_correct)
+                                            <i class="ki-duotone ki-toggle-on text-success fs-2x">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                        @else
+                                            <i wire:click="update({{ $cardOption->id }})" 
+                                                class="ki-duotone ki-toggle-off fs-2x cursor-pointer">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                        @endif
+                                    </td>  
+                                    <td class="text-end">
+                                        <span wire:click="$dispatch('openModal', { component: 'training.card.card-option.card-option-form-modal', arguments: { cardId: {{ $card->id }}, cardOptionId: {{ $cardOption->id }}} })" 
+                                            class="cursor-pointer me-2"
+                                            title="Edit card option" data-bs-toggle="tooltip">
+                                            {!! getIcon('notepad-edit', 'text-hover-primary fs-3', '', 'i') !!}
+                                        </span>
+                                        <span wire:click="delete({{ $cardOption->id }})" class="cursor-pointer"
+                                            title="Delete card option" data-bs-toggle="tooltip">
+                                            {!! getIcon('trash', 'text-hover-danger fs-3', '', 'i') !!}
+                                        </span>
+                                    </td>    
+                                </tr>
+                            @endforeach                
+                        </tbody>
+                    </table>
+                </div>
+        
+                @if ($cardOptions->isEmpty())
+                    <div class="d-flex flex-column justify-content-center gap-5">
+                        <span class="text-center">
+                            <i class="fa-duotone fa-solid fa-user fs-5x"></i>
+                        </span>
+                        <div class="text-center">
+                            <h4 class="lead">
+                                No Card Options Associated with this Evacuation Center
+                            </h4>
+                        </div>
+                    </div>
+                @endif
+        
+                @if (method_exists($cardOptions, 'links'))
+                    <div class="d-flex justify-content-center">
+                        {{ $cardOptions->links() }}
+                    </div>
+                @endif
+            </div>
+        </div> 
+    @endif
+</div>

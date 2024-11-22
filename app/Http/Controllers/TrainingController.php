@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Card;
 use App\Models\Category;
 use App\Models\Course;
 use App\Models\Lesson;
@@ -41,13 +42,13 @@ class TrainingController extends Controller
         return view('pages.training.courses.show', compact('course'));
     }
 
-    public function lessons()
-    {
-        return view('pages.training.lessons.index');
-    }
-
     public function lessonDetails(Lesson $lesson)
     {
         return view('pages.training.lessons.show', compact('lesson'));
+    }
+
+    public function cardDetails(Card $card)
+    {
+        return view('pages.training.cards.show', compact('card'));
     }
 }

@@ -12,6 +12,6 @@ Breadcrumbs::for('trainings.lessons', function (BreadcrumbTrail $trail) {
 
 // Home > Lessons > Lesson Details
 Breadcrumbs::for('trainings.lessonDetails', function (BreadcrumbTrail $trail, Lesson $lesson) {
-    $trail->parent('trainings.lessons');
+    $trail->parent('trainings.courseDetails', $lesson->course);
     $trail->push($lesson->title, route('trainings.lessonDetails', $lesson));
 });
