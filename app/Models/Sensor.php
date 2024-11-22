@@ -12,76 +12,81 @@ use Yajra\Address\Entities\Province;
 
 class Sensor extends Model
 {
-    use HasAddress, HasFactory;
+  use HasAddress, HasFactory;
 
-    protected $fillable = [
-        'sensor_group_id',
-        'code',
-        'type',
-        'end_user',
-        'street',
-        'barangay_id',
-        'city_id',
-        'province_id',
-        'region_id',
-        'date_installed',
-        'warranty',
-        'features',
-        'latitude',
-        'longitude'
-    ];
+  protected $fillable = [
+    'sensor_group_id',
+    'code',
+    'type',
+    'end_user',
+    'street',
+    'barangay_id',
+    'city_id',
+    'province_id',
+    'region_id',
+    'date_installed',
+    'warranty',
+    'features',
+    'latitude',
+    'longitude'
+  ];
 
-    protected $casts = [
-        'date_installed' => 'date'
-    ];
+  protected $casts = [
+    'date_installed' => 'date'
+  ];
 
-    public function barangay()
-    {
-        return $this->belongsTo(Barangay::class);
-    }
+  public function users()
+  {
+    return $this->belongsToMany(User::class)->withTimestamps();
+  }
 
-    public function city()
-    {
-        return $this->belongsTo(City::class);
-    }
+  public function barangay()
+  {
+    return $this->belongsTo(Barangay::class);
+  }
 
-    public function province()
-    {
-        return $this->belongsTo(Province::class);
-    }
+  public function city()
+  {
+    return $this->belongsTo(City::class);
+  }
 
-    public function sensorLogs()
-    {
-        return $this->hasMany(SensorLog::class);
-    }
+  public function province()
+  {
+    return $this->belongsTo(Province::class);
+  }
 
-    public function notifications()
-    {
-        return $this->morphToMany(Notification::class, 'notificationable');
-    }
+  public function sensorLogs()
+  {
+    return $this->hasMany(SensorLog::class);
+  }
 
-    public function pinnedSensors()
-    {
-        return $this->hasMany(PinnedSensor::class);
-    }
+  public function notifications()
+  {
+    return $this->morphToMany(Notification::class, 'notificationable');
+  }
 
-    public function sensorGroup()
-    {
-        return $this->belongsTo(SensorGroup::class);
-    }
+  public function pinnedSensors()
+  {
+    return $this->hasMany(PinnedSensor::class);
+  }
 
-    public function sensorSetting()
-    {
-        return $this->hasOne(SensorSetting::class);
-    }
+  public function sensorGroup()
+  {
+    return $this->belongsTo(SensorGroup::class);
+  }
 
-    public function incidentReports()
-    {
-        return $this->hasMany(IncidentReport::class);
-    }
+  public function sensorSetting()
+  {
+    return $this->hasOne(SensorSetting::class);
+  }
 
-    protected static function booted()
-    {
-        static::addGlobalScope(new AddressScope);
-    }
+  public function incidentReports()
+  {
+    return $this->hasMany(IncidentReport::class);
+  }
+
+  protected static function booted()
+  {
+    static::addGlobalScope(new AddressScope);
+  }
 }
