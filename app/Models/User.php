@@ -57,6 +57,11 @@ class User extends Authenticatable implements MustVerifyEmail
     'last_login_at' => 'datetime',
   ];
 
+  public function sensors()
+  {
+    return $this->belongsToMany(Sensor::class)->withTimestamps();
+  }
+
   public function addresses()
   {
     return $this->hasMany(Address::class);
