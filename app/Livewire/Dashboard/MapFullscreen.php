@@ -72,7 +72,8 @@ class MapFullscreen extends Component
             })
             ->leftJoin('report_types', function ($join) {
                 $join->on('report_types.id', '=', 'incident_reports.report_type_id');
-            });
+            })
+            ->where('incident_reports.report_at', '>=', now()->subDays(7));
 
         return $query;
     }
