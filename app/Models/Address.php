@@ -11,6 +11,7 @@ class Address extends Model
 
   protected $fillable = [
     'user_id',
+    'region_id',
     'province_id',
     'city_id',
     'barangay_id',
