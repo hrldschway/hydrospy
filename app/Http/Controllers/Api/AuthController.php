@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\AddressResource;
 use App\Http\Resources\UserResource;
+use App\Models\Address;
 use App\Models\User;
 use Exception;
 use Illuminate\Http\Request;
@@ -137,12 +139,13 @@ class AuthController extends Controller
           if (!Barangay::where('city_id', $request->city_id)->where('id', $value)->exists()) {
             $fail('Please select a barangay within the same city.');
           }
-        }]
+        }],
+        'street' => ['nullable', 'string', 'max:255']
       ],
       [
         'province_id.required' => 'Please select your province.',
         'city_id.required' => 'Please select your city.',
-        'barangay_id.required' => 'Please select your barangay.'
+        'barangay_id.required' => 'Please select your barangay.',
       ]
     );
 
@@ -150,13 +153,13 @@ class AuthController extends Controller
       return response()->json($validator->errors(), 422);
     }
 
-    $user = $request->user();
-    if ($user) {
+    if ($user = $request->user()) {
       try {
         $user->fill([
           'province_id' => Province::where('province_id', $request->province_id)->value('id'),
           'city_id' => City::where('city_id', $request->city_id)->value('id'),
-          'barangay_id' => $request->barangay_id
+          'barangay_id' => $request->barangay_id,
+          'street' => $request->street
         ])->save();
 
         return response()->json([
@@ -164,12 +167,89 @@ class AuthController extends Controller
           'user' => new UserResource($user)
         ]);
       } catch (Exception $e) {
-        return response()->json(['message' => 'Something went wrong. Please try again later.', 'error' => $e->getMessage()], 500);
+        return response()->json([
+          'message' => 'Something went wrong. Please try again later.',
+          'error' => $e->getMessage()
+        ], 500);
       }
     }
     return response()->json([
       'message' => 'You are not authorized to perform this action.',
-      'code' => 401,
+    ], 401);
+  }
+
+  public function subscribeToAddresses(Request $request)
+  {
+    $validator = Validator::make(
+      $request->all(),
+      [
+        'address' => ['required', 'array'],
+        'address.*.province_id' => ['required', 'exists:provinces,province_id'],
+        'address.*.city_id' => ['required', 'exists:cities,city_id', function ($attr, $value, $fail) use ($request) {
+          $index = explode('.', $attr)[1];
+          if (!City::where('province_id', $request->address[$index]['province_id'])->where('city_id', $value)->exists()) {
+            $fail('Please select a city within the same province.');
+          }
+        }],
+        'address.*.barangay_id' => ['required', 'exists:barangays,id', function ($attr, $value, $fail) use ($request) {
+          $index = explode('.', $attr)[1];
+          if (!Barangay::where('city_id', $request->address[$index]['city_id'])->where('id', $value)->exists()) {
+            $fail('Please select a barangay within the same city.');
+          }
+        }],
+        'address.*' => [function ($attr, $value, $fail) use ($request) {
+          $index = explode('.', $attr)[1];
+          $provinceId = $request->address[$index]['province_id'];
+          $cityId = $request->address[$index]['city_id'];
+          $barangayId = $request->address[$index]['barangay_id'];
+          $street = $request->address[$index]['street'];
+          if (Address::where('province_id', $provinceId)->where('city_id', $cityId)
+            ->where('barangay_id', $barangayId)->where('street', $street)->exists()
+          ) {
+            $fail('You are already subscribed to this address.');
+          }
+        }]
+      ],
+      [
+        'address.required' => 'Please provide at least one address.',
+        'province_id.*.required' => 'Please select a province.',
+        'city_id.*.required' => 'Please select a city.',
+        'barangay_id.*.required' => 'Please select a barangay.'
+      ]
+    );
+
+    if ($validator->fails()) {
+      return response()->json($validator->errors(), 422);
+    }
+
+    if ($user = $request->user()) {
+      $user->addresses()->createMany($request->address);
+
+      return response()->json([
+        'message' => 'Addresses subscribed successfully.',
+        'addresses' => AddressResource::collection($user->addresses)
+      ]);
+    }
+
+    return response()->json([
+      'message' => 'You are not authorized to perform this action.',
+    ], 401);
+  }
+
+  public function unsubscribeFromAddress(Request $request)
+  {
+    if ($user = $request->user()) {
+      $address = Address::find($request->address_id);
+      if ($address) {
+        $address->delete();
+      }
+      return response()->json([
+        'message' => 'Address removed successfully.'
+      ]);
+    }
+
+    return response()->json([
+      'message' => 'You are not authorized to perform this action.',
     ], 401);
   }
 }
