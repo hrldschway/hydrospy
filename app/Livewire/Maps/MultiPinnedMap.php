@@ -24,7 +24,7 @@ class MultiPinnedMap extends Component
         $this->sensor = $this->getSensors()->first();
         $this->incidentReports = $isDisplayIncidentReports ? $this->getIncidentReports()->get() : null;
         $this->sensorGroupId = $sensorGroupId;
-        $this->irIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ffbf00&icon=exclamation&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
+        $this->irIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ff003d&icon=exclamation&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
         $this->wrIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ff003d&icon=cloud&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
         $this->awsIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23538cd7&icon=cloud-sun-rain&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
         $this->fewsIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23538cd7&icon=tint&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';

@@ -7,11 +7,8 @@ use App\Enums\ReportType;
 use App\Enums\SensorTypeEnum;
 use App\Models\IncidentReport;
 use App\Models\Sensor;
-use App\Models\SensorLog;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
