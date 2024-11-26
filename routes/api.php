@@ -47,7 +47,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
   return $request->user();
 });
 
-
 Route::prefix('v1')->group(function () {
   Route::apiResource('courses', CourseController::class);
   Route::apiResource('lessons', LessonController::class);
@@ -55,7 +54,6 @@ Route::prefix('v1')->group(function () {
   Route::apiResource('quizzes', QuizController::class);
   Route::apiResource('questions', QuestionController::class);
   Route::apiResource('options', OptionController::class);
-
 
   Route::get('/sensors-test/{sensor}', [SensorController::class, 'show'])->name('show');
 
@@ -126,6 +124,12 @@ Route::prefix('v1')->group(function () {
       Route::post('pinned-sensors/pin', [PinnedSensorController::class, 'pinSensor']);
 
       Route::delete('pinned-sensors/unpin', [PinnedSensorController::class, 'unpinSensor'])->name('unpinSensor');
+    });
+
+    Route::name('users.')->group(function () {
+      Route::post('subscribe-to-addresses', [AuthController::class, 'subscribeToAddresses'])->name('subscribeToAddresses');
+
+      Route::delete('unsubscribe-from-address', [AuthController::class, 'unsubscribeFromAddress'])->name('unsubscribeFromAddress');
     });
   });
 
