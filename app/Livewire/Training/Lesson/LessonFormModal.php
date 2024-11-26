@@ -13,15 +13,14 @@ class LessonFormModal extends ModalComponent
 
     public $course;
     public $lesson;
-    public $title, $content, $duration, $order;
+    public $title, $content, $duration;
 
     protected function rules()
     {
         return [
             'title' => ['bail', 'required', 'string', 'max:255'],
             'content' => ['bail', 'required', 'string'],
-            'duration' => ['bail', 'required', 'numeric', 'min:0'],
-            'order' => ['bail', 'required', 'numeric', 'min:0']
+            'duration' => ['bail', 'required', 'numeric', 'min:0']
         ];
     }
 
@@ -33,7 +32,6 @@ class LessonFormModal extends ModalComponent
             $this->title = $this->lesson->title;
             $this->content = $this->lesson->content;
             $this->duration = $this->lesson->duration;
-            $this->order = $this->lesson->order;
         }
     }
 
@@ -41,13 +39,17 @@ class LessonFormModal extends ModalComponent
     {
         $this->validate();
         
-        $message = $this->lesson->id ? 'Lesson was successfully updated.' : 'Lesson was successfully created.';
+        $message = $this->lesson->id ? 
+        'Lesson was successfully updated.' : 
+        'Lesson was successfully created.';
+
+        $orderCount = $this->course->lessons->count() + 1;
 
         $this->lesson->course_id = $this->course->id; 
         $this->lesson->title = $this->title;
         $this->lesson->content = $this->content;
         $this->lesson->duration = $this->duration; 
-        $this->lesson->order = $this->order; 
+        $this->lesson->order = $orderCount; 
         $this->lesson->save();
 
         $this->dispatch('refreshDatatable')->to(LessonDatatable::class);

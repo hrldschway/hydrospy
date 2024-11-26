@@ -20,7 +20,6 @@ class CourseController extends Controller
             'description' => 'required|string',
             'level' => 'nullable|string',
             'category_id' => 'required|integer',
-            'author_id' => 'required|integer',
             'thumbnail' => 'nullable|string',
         ]);
 
@@ -40,7 +39,6 @@ class CourseController extends Controller
             'description' => 'string',
             'level' => 'string',
             'category_id' => 'integer',
-            'author_id' => 'integer',
             'thumbnail' => 'string',
         ]);
 

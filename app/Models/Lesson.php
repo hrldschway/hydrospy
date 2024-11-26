@@ -13,7 +13,7 @@ class Lesson extends Model
         'course_id', 
         'title', 
         'content', 
-        'video_url', 
+        'media', 
         'duration', 
         'order'
     ];
@@ -28,8 +28,8 @@ class Lesson extends Model
         return $this->hasMany(Card::class);
     }
 
-    public function quizzes()
+    public function file()
     {
-        return $this->hasOne(Quiz::class);
+      return $this->morphOne(File::class, 'file');
     }
 }
