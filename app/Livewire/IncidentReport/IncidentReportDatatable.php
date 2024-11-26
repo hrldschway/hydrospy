@@ -4,7 +4,6 @@ namespace App\Livewire\IncidentReport;
 
 use App\Enums\IncidentReportStatus;
 use App\Models\IncidentReport;
-use App\Models\Scopes\AddressScope;
 use Illuminate\Database\Eloquent\Builder;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
@@ -26,11 +25,20 @@ class IncidentReportDatatable extends DataTableComponent
         ];
     }
 
+    public function builder(): Builder
+    {
+        return IncidentReport::query()->orderBy('report_at', 'desc');
+    }
+
     public function filters(): array
     {
         return [
-            DateRangeFilter::make('Date Reported')
+            DateRangeFilter::make('Report Period')
                 ->setFilterPillValues([0 => 'minDate', 1 => 'maxDate'])
+                ->setFilterDefaultValue([
+                    'minDate' => now()->subDays(7)->format('Y-m-d'),
+                    'maxDate' => now()->format('Y-m-d')
+                ])
                 ->filter(function (Builder $builder, array $dateRange) {
                     $this->dispatch('updateDateRangeFilter', [
                         'minDate' => $dateRange['minDate'] . " 00:00:00",
