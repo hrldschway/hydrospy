@@ -7,5 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Address extends Model
 {
-    use HasFactory;
+  use HasFactory;
+
+  protected $fillable = [
+    'user_id',
+    'province_id',
+    'city_id',
+    'barangay_id',
+    'street'
+  ];
+
+  public function user()
+  {
+    return $this->belongsTo(User::class);
+  }
 }
