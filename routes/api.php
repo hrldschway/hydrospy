@@ -39,6 +39,7 @@ Route::name('api.auth.')->prefix('auth')->group(function () {
 
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
     Route::post('profile-photo', [AuthController::class, 'profilePhoto'])->name('profile-photo');
+    Route::post('user-address', [AuthController::class, 'userAddress'])->name('userAddress');
   });
 });
 
