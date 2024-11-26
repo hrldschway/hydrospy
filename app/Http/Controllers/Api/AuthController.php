@@ -5,10 +5,14 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Yajra\Address\Entities\Barangay;
+use Yajra\Address\Entities\City;
+use Yajra\Address\Entities\Province;
 
 class AuthController extends Controller
 {
@@ -116,5 +120,56 @@ class AuthController extends Controller
         'error' => $th->getMessage()
       ], 500);
     }
+  }
+
+  public function userAddress(Request $request)
+  {
+    $validator = Validator::make(
+      $request->all(),
+      [
+        'province_id' => ['required', 'exists:provinces,province_id'],
+        'city_id' => ['required', 'exists:cities,city_id', function ($attr, $value, $fail) use ($request) {
+          if (!City::where('province_id', $request->province_id)->where('city_id', $value)->exists()) {
+            $fail('Please select a city within the same province.');
+          }
+        }],
+        'barangay_id' => ['required', 'exists:barangays,id', function ($attr, $value, $fail) use ($request) {
+          if (!Barangay::where('city_id', $request->city_id)->where('id', $value)->exists()) {
+            $fail('Please select a barangay within the same city.');
+          }
+        }]
+      ],
+      [
+        'province_id.required' => 'Please select your province.',
+        'city_id.required' => 'Please select your city.',
+        'barangay_id.required' => 'Please select your barangay.'
+      ]
+    );
+
+    if ($validator->fails()) {
+      return response()->json($validator->errors(), 422);
+    }
+
+    $user = $request->user();
+    if ($user) {
+      try {
+        $user->fill([
+          'province_id' => Province::where('province_id', $request->province_id)->value('id'),
+          'city_id' => City::where('city_id', $request->city_id)->value('id'),
+          'barangay_id' => $request->barangay_id
+        ])->save();
+
+        return response()->json([
+          'message' => 'Your address has been set.',
+          'user' => new UserResource($user)
+        ]);
+      } catch (Exception $e) {
+        return response()->json(['message' => 'Something went wrong. Please try again later.', 'error' => $e->getMessage()], 500);
+      }
+    }
+    return response()->json([
+      'message' => 'You are not authorized to perform this action.',
+      'code' => 401,
+    ], 401);
   }
 }
