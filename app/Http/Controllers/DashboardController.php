@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\IncidentReportStatus;
+use App\Enums\ReportType;
 use App\Enums\SensorTypeEnum;
+use App\Models\IncidentReport;
 use App\Models\Sensor;
 use App\Models\SensorLog;
 use App\Models\User;
@@ -35,8 +38,19 @@ class DashboardController extends Controller
         return $query;
     }
 
+    public function getSituationalReports()
+    {
+        return IncidentReport::where('status', IncidentReportStatus::ACCEPTED)
+                    ->where('report_at', '>=', now()->subDays(7));
+    }
+
     public function index()
     {
+        $totalSituationalReports = $this->getSituationalReports()->count();
+
+        $totalIncidentReports = $this->getSituationalReports()->where('report_type', ReportType::INCIDENT_REPORT)->count();
+        $totalWeatherReports = $this->getSituationalReports()->where('report_type', ReportType::WEATHER_REPORT)->count();
+
         addVendors(['amcharts', 'amcharts-maps', 'amcharts-stock']);
         $usersCount = $this->getUsers()->count();
         $activeUsers = $this->getUsers()->take(6)->get();
@@ -52,6 +66,9 @@ class DashboardController extends Controller
 
         return view('pages/dashboards.index', 
             compact(
+                'totalSituationalReports',
+                'totalIncidentReports',
+                'totalWeatherReports',
                 'activeUsers', 
                 'usersCount', 
                 'allUsers', 

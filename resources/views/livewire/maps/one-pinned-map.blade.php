@@ -25,7 +25,7 @@
             });
 
             var marker = L.marker([model.latitude, model.longitude], {
-                icon: markerIcon,
+                icon: model.icon ? model.icon : markerIcon,
                 title: model.name + ' ' + (model.report_type ? '(' + model.report_type + ')' : '(Evacuation Center)'),
                 alt: 'Marker Alternative Text',
                 popup: 'Marker Popup Content'

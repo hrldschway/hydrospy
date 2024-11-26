@@ -185,14 +185,13 @@
                 </div>
         
                 @if ($cardOptions->isEmpty())
-                    <div class="d-flex flex-column justify-content-center gap-5">
-                        <span class="text-center">
-                            <i class="fa-duotone fa-solid fa-user fs-5x"></i>
-                        </span>
-                        <div class="text-center">
-                            <h4 class="lead">
-                                No Card Options Associated with this Evacuation Center
-                            </h4>
+                    <div class="d-flex justify-content-center align-items-center h-100 w-100 mt-5">
+                        <div class="d-flex flex-column align-items-center">
+                            <i class="ki-duotone ki-delete-folder fs-5x">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            <span class="text-muted fs-7 mb-1">There are currently no card options for this card.</span>
                         </div>
                     </div>
                 @endif
