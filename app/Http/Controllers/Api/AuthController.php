@@ -10,11 +10,13 @@ use App\Models\User;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Yajra\Address\Entities\Barangay;
 use Yajra\Address\Entities\City;
 use Yajra\Address\Entities\Province;
+use Yajra\Address\Entities\Region;
 
 class AuthController extends Controller
 {
@@ -156,11 +158,26 @@ class AuthController extends Controller
     if ($user = $request->user()) {
       try {
         $user->fill([
-          'province_id' => Province::where('province_id', $request->province_id)->value('id'),
-          'city_id' => City::where('city_id', $request->city_id)->value('id'),
+          'region_id' => Region::select('id')->where(
+            'region_id',
+            Province::select('region_id')->where('province_id', $request->province_id)->value('region_id')
+          )->value('id'),
+          'province_id' => Province::select('id')->where('province_id', $request->province_id)->value('id'),
+          'city_id' => City::select('id')->where('city_id', $request->city_id)->value('id'),
           'barangay_id' => $request->barangay_id,
           'street' => $request->street
         ])->save();
+
+        $user->addresses()->create([
+          'region_id' => Region::select('id')->where(
+            'region_id',
+            Province::select('region_id')->where('province_id', $request->province_id)->value('region_id')
+          )->value('id'),
+          'province_id' => Province::select('id')->where('province_id', $request->province_id)->value('id'),
+          'city_id' => City::select('id')->where('city_id', $request->city_id)->value('id'),
+          'barangay_id' => $request->barangay_id,
+          'street' => $request->street
+        ]);
 
         return response()->json([
           'message' => 'Your address has been set.',
@@ -203,8 +220,14 @@ class AuthController extends Controller
           $cityId = $request->address[$index]['city_id'];
           $barangayId = $request->address[$index]['barangay_id'];
           $street = $request->address[$index]['street'];
-          if (Address::where('province_id', $provinceId)->where('city_id', $cityId)
-            ->where('barangay_id', $barangayId)->where('street', $street)->exists()
+          if (Address::where(
+            'province_id',
+            Province::select('id')->where('province_id', $provinceId)->value('id')
+          )->where(
+            'city_id',
+            City::select('id')->where('city_id', $cityId)->value('id')
+          )->where('barangay_id', $barangayId)->where('street', $street)
+            ->where('user_id', object_get($request->user(), 'id'))->exists()
           ) {
             $fail('You are already subscribed to this address.');
           }
@@ -223,12 +246,35 @@ class AuthController extends Controller
     }
 
     if ($user = $request->user()) {
-      $user->addresses()->createMany($request->address);
+      $addresses = collect($request->address)->map(function ($address) {
+        return [
+          'region_id' => Region::select('id')->where(
+            'region_id',
+            Province::select('region_id')->where('province_id', $address['province_id'])->value('region_id')
+          )->value('id'),
+          'province_id' => Province::select('id')->where('province_id', $address['province_id'])->value('id'),
+          'city_id' => City::select('id')->where('city_id', $address['city_id'])->value('id'),
+          'barangay_id' => $address['barangay_id'],
+          'street' => $address['street']
+        ];
+      });
 
-      return response()->json([
-        'message' => 'Addresses subscribed successfully.',
-        'addresses' => AddressResource::collection($user->addresses)
-      ]);
+      try {
+        DB::beginTransaction();
+        $user->addresses()->createMany($addresses);
+        DB::commit();
+
+        return response()->json([
+          'message' => 'Addresses subscribed successfully.',
+          'addresses' => AddressResource::collection($user->addresses)
+        ]);
+      } catch (Exception $e) {
+        DB::rollBack();
+        return response()->json([
+          'message' => 'Something went wrong. Please try again later.',
+          'error' => $e->getMessage()
+        ], 500);
+      }
     }
 
     return response()->json([
