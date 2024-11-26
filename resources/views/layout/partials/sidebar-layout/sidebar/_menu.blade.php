@@ -115,7 +115,7 @@
                 </span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item">
-                        <a class="menu-link {{ request()->routeIs('trainings.courses') ? 'active' : '' }}"
+                        <a class="menu-link {{ request()->routeIs('trainings.courses', 'trainings.courseDetails', 'trainings.lessonDetails', 'trainings.cardDetails') ? 'active' : '' }}"
                             href="{{ route('trainings.courses') }}">
                             <span class="menu-bullet">
                                 <span class="bullet bullet-dot"></span>

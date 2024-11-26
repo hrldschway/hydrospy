@@ -1,5 +1,5 @@
-<div class="h-100 w-100">
-    <div id="map" class="w-100 h-100 position-relative">
+<div class="h-100 w-100" style="top: 0; left: 0; right: 0; bottom: 0; position: absolute;">
+    <div id="map" class="w-100 h-100 position-relative rounded">
         <a href="{{ route('mapFullscreen') }}" class="cursor-pointer position-absolute" data-toggle="tooltip" data-title="Fullscreen map" 
             style="bottom: 10px; left: 10px; z-index:999" title="View fullscreen" data-bs-toggle="tooltip">
             <i class="fas fa-expand text-primary fs-2x"></i>
@@ -22,6 +22,13 @@
 
             const irIcon = L.icon({
                 iconUrl: @this.get('irIcon'),
+                iconSize: [31, 46],
+                iconAnchor: [15.5, 42],
+                popupAnchor: [0, -45]
+            });
+
+            const wrIcon = L.icon({
+                iconUrl: @this.get('wrIcon'),
                 iconSize: [31, 46],
                 iconAnchor: [15.5, 42],
                 popupAnchor: [0, -45]
@@ -71,9 +78,18 @@
             });
             
             $.each(incidentReports, function(index, incidentReport) { 
+                switch (incidentReport.type) {
+                    case 'Incident Report':
+                        markerIcon = irIcon;
+                        break;
+                    case 'Weather Report':
+                        markerIcon = wrIcon;
+                        break;
+                }
+
                 var marker = L.marker([incidentReport.latitude, incidentReport.longitude], {
-                    icon: irIcon,
-                    title: incidentReport.user_name + ' ' + (incidentReport.report_type ? '(' + incidentReport.report_type + ')' : '(Unknown Incident)'),
+                    icon: markerIcon,
+                    title: incidentReport.type + ' from ' + incidentReport.name + ' ' + (incidentReport.report_type ? '(' + incidentReport.report_type + ')' : '(Unknown Incident)'),
                     alt: 'Marker Alternative Text',
                     popup: 'Marker Popup Content'
                 });

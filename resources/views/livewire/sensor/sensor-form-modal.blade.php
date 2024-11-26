@@ -106,8 +106,8 @@
                         <span class="input-group-text">
                             <i class="fa-solid fa-location-dot text-dark"></i>
                         </span>
-                        <textarea wire:model.blur="street" type="text" rows="4" placeholder="Enter street"
-                            class="form-control @if ($errors->has('street')) is-invalid @endif"></textarea>
+                        <input wire:model.blur="street" type="text" placeholder="Enter street"
+                            class="form-control @if ($errors->has('street')) is-invalid @endif">
                     </div>
                     @error('street')
                         <strong class="text-danger">
@@ -116,7 +116,7 @@
                     @enderror
                 </div>
 
-                <div class="col-lg-6">
+                <div class="col-lg-6 mb-5">
                     <div class="form-group mb-2">
                         <label class="required fw-semibold fs-6 mb-2">
                             End User
@@ -134,8 +134,10 @@
                             </strong>
                         @enderror
                     </div>
+                </div>
 
-                    <div class="form-group mb-2">
+                <div class="col-md-6 mb-5">
+                    <div class="form-group">
                         <label class="required fw-semibold fs-6 mb-2">
                             Date
                         </label>
