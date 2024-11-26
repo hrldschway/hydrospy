@@ -29,6 +29,7 @@ class User extends Authenticatable implements MustVerifyEmail
     'barangay_id',
     'city_id',
     'province_id',
+    'region_id',
     'name',
     'email',
     'password',
