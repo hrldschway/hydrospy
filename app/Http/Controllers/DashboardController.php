@@ -68,7 +68,6 @@ class DashboardController extends Controller
 
         $installedSensors = $this->installedSensors($fewsSensorsCount, $ssewsSensorsCount, $awsSensorsCount, $lewsSensorsCount);
 
-        $totalSentNotifications = $this->getNotifications()->count();
         $todaysSentNotifications = $this->getNotifications()->whereDate('schedule_at', Carbon::today()->format('Y-m-d'))->count();
 
         return view('pages/dashboards.index', 
@@ -85,7 +84,6 @@ class DashboardController extends Controller
                 'ssewsSensorsCount',
                 'lewsSensorsCount',
                 'installedSensors',
-                'totalSentNotifications',
                 'todaysSentNotifications'
             )
         );

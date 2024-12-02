@@ -117,23 +117,7 @@
         <div class="col-md-4 mb-md-5 mb-xl-5">
             <div class="card card-flush h-md-50 mb-5 mb-xl-5">
                 <div class="card-body">
-                    <div class="d-flex flex-column justify-content-between h-100">
-                        <i class="ki-duotone ki-notification text-primary fs-5x ms-n1">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                            <span class="path3"></span>
-                        </i>
-                
-                        <div class="d-flex flex-column">
-                            <div class="text-gray-900 fw-bolder fs-2x mb-1">           
-                                {{ formattedNumber($totalSentNotifications) }}                  
-                            </div>
-                    
-                            <div class="fw-semibold text-gray-500">
-                               Total Notifications Sent      
-                            </div>
-                        </div>
-                    </div>
+                    @livewire('dashboard.aws-stats')
                 </div>
             </div>
             
