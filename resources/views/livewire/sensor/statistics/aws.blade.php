@@ -254,7 +254,7 @@
                         <div class="aws-stats-item-details">
                             <div class="aws-stats-item-details-title">
                                 <span class="aws-stats-item-details-title-main">
-                                    0
+                                    No data
                                 </span>
                             </div>
                             <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/75bac159-fa7e-4998-8737-22cbdbf31ef8/" alt="">
@@ -267,7 +267,7 @@
             </div>
         </div>
     @endif
-    <div class="row mb-6">
+    {{-- <div class="row mb-6">
         <div class="col-md-4">
             <div style="width:100%;">
                 {!! $awsOne->render() !!}
@@ -283,8 +283,8 @@
                 {!! $awsThree->render() !!}
             </div>
         </div>
-    </div>
-    <div class="row mb-6">
+    </div> --}}
+    {{-- <div class="row mb-6">
         <div class="col-md-4">
             <div style="width:100%;">
                 {!! $awsFour->render() !!}
@@ -300,7 +300,7 @@
                 {!! $awsSix->render() !!}
             </div>
         </div>
-    </div>
+    </div> --}}
 
     <style>
         .aws {
