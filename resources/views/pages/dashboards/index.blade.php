@@ -7,7 +7,7 @@
     @endsection
     
     <div class="row g-5 g-xl-5 mb-5 mb-xl-5">
-        <div class="col-md-3 mb-md-5 mb-xl-5">
+        <div class="col-md-4 mb-md-5 mb-xl-5">
             <div class="card card-flush bgi-no-repeat bgi-size-contain bgi-position-x-end h-md-50 mb-5 mb-xl-5" style="background-color: #F1416C;background-image:url('assets/media/patterns/vector-1.png')">
                 <div class="card-header pt-5">
                     <div class="card-title d-flex flex-column">
@@ -64,7 +64,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-md-5 mb-xl-5">
+        <div class="col-md-4 mb-md-5 mb-xl-5">
             <div class="card card-flush h-md-50 mb-5 mb-xl-5">
                 <div class="card-header pt-5">
                     <div class="card-title d-flex flex-column">
@@ -107,14 +107,61 @@
             
             <div class="card card-flush h-lg-50">
                 <div class="card-header pt-5">
-                    <h3 class="card-title text-gray-800 fw-bold">Recently Active Sensors</h3>
+                    <h3 class="card-title text-gray-500 fw-bold">Recently Active Sensors</h3>
                 </div>
                 <div class="card-body pt-0">
                     @livewire('dashboard.recently-active-sensors')
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4 mb-md-5 mb-xl-5">
+            <div class="card card-flush h-md-50 mb-5 mb-xl-5">
+                <div class="card-body">
+                    <div class="d-flex flex-column justify-content-between h-100">
+                        <i class="ki-duotone ki-notification text-primary fs-5x ms-n1">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                            <span class="path3"></span>
+                        </i>
+                
+                        <div class="d-flex flex-column">
+                            <div class="text-gray-900 fw-bolder fs-2x mb-1">           
+                                {{ formattedNumber($totalSentNotifications) }}                  
+                            </div>
+                    
+                            <div class="fw-semibold text-gray-500">
+                               Total Notifications Sent      
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card card-flush h-md-50 mb-5 mb-xl-5">
+                <div class="card-body">
+                    <div class="d-flex flex-column justify-content-between h-100">
+                        <i class="ki-duotone ki-notification text-success fs-5x ms-n1">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                            <span class="path3"></span>
+                        </i>
+                
+                        <div class="d-flex flex-column">
+                            <div class="text-gray-900 fw-bolder fs-2x mb-1">           
+                                {{ formattedNumber($todaysSentNotifications) }}                  
+                            </div>
+                    
+                            <div class="fw-semibold text-gray-500">
+                               Notifications Sent Today      
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="height: 500px;">
+        <div class="col-md-12">
             <div class="card card-flush h-md-100" style="position: relative;">
                 @livewire('dashboard.map')
             </div>

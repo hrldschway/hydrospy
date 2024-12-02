@@ -6,8 +6,10 @@ use App\Enums\IncidentReportStatus;
 use App\Enums\ReportType;
 use App\Enums\SensorTypeEnum;
 use App\Models\IncidentReport;
+use App\Models\Notification;
 use App\Models\Sensor;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -41,6 +43,11 @@ class DashboardController extends Controller
                     ->where('report_at', '>=', now()->subDays(7));
     }
 
+    public function getNotifications()
+    {
+        return Notification::where('is_sent', 1);
+    }
+
     public function index()
     {
         $totalSituationalReports = $this->getSituationalReports()->count();
@@ -61,6 +68,9 @@ class DashboardController extends Controller
 
         $installedSensors = $this->installedSensors($fewsSensorsCount, $ssewsSensorsCount, $awsSensorsCount, $lewsSensorsCount);
 
+        $totalSentNotifications = $this->getNotifications()->count();
+        $todaysSentNotifications = $this->getNotifications()->whereDate('schedule_at', Carbon::today()->format('Y-m-d'))->count();
+
         return view('pages/dashboards.index', 
             compact(
                 'totalSituationalReports',
@@ -75,6 +85,8 @@ class DashboardController extends Controller
                 'ssewsSensorsCount',
                 'lewsSensorsCount',
                 'installedSensors',
+                'totalSentNotifications',
+                'todaysSentNotifications'
             )
         );
     }
