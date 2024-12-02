@@ -104,6 +104,36 @@
                 </a>
             </div>
 
+            <div class="menu-item">
+                <a class="menu-link {{ request()->routeIs('advisories.*') ? 'active' : '' }}"
+                    href="{{ route('advisories.index') }}">
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-message"></i>
+                    </span>
+                    <span class="menu-title">Advisories</span>
+                </a>
+            </div>
+
+            <div class="menu-item">
+                <a class="menu-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}"
+                    href="{{ route('notifications.index') }}">
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </span>
+                    <span class="menu-title">Notifications</span>
+                </a>
+            </div>
+
+            <div class="menu-item">
+                <a class="menu-link {{ request()->routeIs('text-messages.*') ? 'active' : '' }}"
+                    href="{{ route('text-messages.index') }}">
+                    <span class="menu-icon">
+                        <i class="fa-solid fa-comment-sms"></i>
+                    </span>
+                    <span class="menu-title">Text Messages</span>
+                </a>
+            </div>
+
             <div data-kt-menu-trigger="click"
                 class="menu-item menu-accordion {{ request()->routeIs('trainings.*') ? 'here show' : '' }}">
                 <span class="menu-link">
@@ -133,36 +163,6 @@
                         </a>
                     </div>
                 </div>
-            </div>
-
-            <div class="menu-item">
-                <a class="menu-link {{ request()->routeIs('advisories.*') ? 'active' : '' }}"
-                    href="{{ route('advisories.index') }}">
-                    <span class="menu-icon">
-                        <i class="fa-solid fa-message"></i>
-                    </span>
-                    <span class="menu-title">Advisories</span>
-                </a>
-            </div>
-
-            <div class="menu-item">
-                <a class="menu-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}"
-                    href="{{ route('notifications.index') }}">
-                    <span class="menu-icon">
-                        <i class="fa-solid fa-bell"></i>
-                    </span>
-                    <span class="menu-title">Notifications</span>
-                </a>
-            </div>
-
-            <div class="menu-item">
-                <a class="menu-link {{ request()->routeIs('text-messages.*') ? 'active' : '' }}"
-                    href="{{ route('text-messages.index') }}">
-                    <span class="menu-icon">
-                        <i class="fa-solid fa-comment-sms"></i>
-                    </span>
-                    <span class="menu-title">Text Messages</span>
-                </a>
             </div>
 
             <div class="menu-item pt-5">

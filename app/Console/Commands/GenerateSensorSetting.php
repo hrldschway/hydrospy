@@ -52,6 +52,7 @@ class GenerateSensorSetting extends Command
                     $sensorSetting->barometric_pressure = 1013;
                     $sensorSetting->sea_level_pressure = 1013;
                     $sensorSetting->vapor_pressure = 20;
+                    $sensorSetting->pressure_trend = 20;
                     $sensorSetting->lightning_distance_km = 2;
                     $sensorSetting->lightning_event_count = 4;
                     $sensorSetting->solar_radiation = 1000;

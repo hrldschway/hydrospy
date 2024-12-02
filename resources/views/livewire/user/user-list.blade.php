@@ -6,7 +6,7 @@
 
         <div class="card-toolbar">
             <div class="d-flex justify-content-end" data-kt-user-table-toolbar="base">
-                <button onclick="Livewire.dispatch('openModal', { component: 'user.user-form-modal' })"
+                <button onclick="Livewire.dispatch('openModal', { component: 'user.form' })"
                     class="btn btn-light-primary">
                     {!! getIcon('plus', 'fs-2', '', 'i') !!}
                     Add User
