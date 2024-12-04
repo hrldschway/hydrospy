@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Sensor\Statistics;
 
+use App\Enums\SensorTypeEnum;
 use App\Models\Sensor;
+use App\Models\SensorLog;
 use Livewire\Component;
 
 class Fews extends Component
@@ -12,6 +14,14 @@ class Fews extends Component
     public function mount($sensorId)
     {
         $this->sensor = Sensor::find($sensorId);
+    }
+
+    public function getSensorLatestLog()
+    {
+        return SensorLog::select('water_level')
+            ->whereHas('sensor', function ($query) {
+                $query->where('type', SensorTypeEnum::FLOOD_EARLY_WARNING_SYSTEM);
+            });
     }
 
     public function levelOne()
@@ -161,6 +171,8 @@ class Fews extends Component
         $fewsFive = $this->levelFive();
         $fewsSix = $this->levelSix();
 
+        $sensorLog = $this->getSensorLatestLog()->first();
+
         return view('livewire.sensor.statistics.fews', 
             compact(
                 'fewsOne',
@@ -168,7 +180,8 @@ class Fews extends Component
                 'fewsThree',
                 'fewsFour',
                 'fewsFive',
-                'fewsSix'
+                'fewsSix',
+                'sensorLog'
             )
         );
     }

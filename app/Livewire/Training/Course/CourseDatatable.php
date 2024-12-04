@@ -81,7 +81,6 @@ class CourseDatatable extends DataTableComponent
                 ')
                 ->html(),
             Column::make('Title', 'title')->searchable()->sortable(),
-            Column::make('Description', 'description'),
             Column::make('Category', 'category.name')->searchable()->sortable(),
             Column::make('', 'actions')
                 ->label(function ($row, Column $column) {

@@ -77,7 +77,6 @@ class LessonDatatable extends DataTableComponent
         return [
             Column::make('ID', 'id')->hideIf(true),
             Column::make('Title', 'title')->searchable()->sortable(),
-            Column::make('Content', 'content'),
             Column::make('Order', 'order')->sortable(),
             Column::make('')
                 ->label(function ($row, Column $column) {
