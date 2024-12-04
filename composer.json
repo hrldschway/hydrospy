@@ -12,6 +12,7 @@
         "diglactic/laravel-breadcrumbs": "^8.1",
         "guzzlehttp/guzzle": "^7.2",
         "icehouse-ventures/laravel-chartjs": "^3.0",
+        "irazasyed/telegram-bot-sdk": "^3.14",
         "jantinnerezo/livewire-alert": "^3.0",
         "laravel/framework": "^10.0",
         "laravel/sanctum": "3.3.3",
