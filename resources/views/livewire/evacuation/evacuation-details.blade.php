@@ -179,7 +179,7 @@
         <div class="card-header flex-wrap">
             <div class="card-title">
                 <h3 class="card-label">
-                    Location of Evacuation
+                    Location of Evacuation Center
                 </h3>
             </div>
         </div>
