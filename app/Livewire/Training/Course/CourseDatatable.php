@@ -64,7 +64,6 @@ class CourseDatatable extends DataTableComponent
         return [
             Column::make('ID', 'id')->hideIf(true),
             Column::make('Title', 'title')->searchable()->sortable(),
-            Column::make('Description', 'description'),
             Column::make('Category', 'category.name')->searchable()->sortable(),
             Column::make('Level', 'level')->searchable()->sortable(),
             Column::make('')
