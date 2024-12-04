@@ -82,6 +82,7 @@ Route::prefix('v1')->group(function () {
       Route::get('notifications/{notification}/send', [NotificationController::class, 'sendPushNotification'])->name('sendPushNotification');
 
       Route::post('notifications/store-expo-push-token', [NotificationController::class, 'storeExpoPushToken'])->name('storeExpoPushToken');
+      Route::post('notifications/{notification}/telegram/send', [NotificationController::class, 'sendTelegramNotification'])->name('sendTelegramNotification');
     });
 
     Route::name('incident-reports.')->group(function () {
@@ -127,6 +128,8 @@ Route::prefix('v1')->group(function () {
     });
 
     Route::name('users.')->group(function () {
+      Route::get('generate-telegram-token', [AuthController::class, 'generateTelegramLink'])->name('generateTelegramLink');
+
       Route::post('subscribe-to-addresses', [AuthController::class, 'subscribeToAddresses'])->name('subscribeToAddresses');
 
       Route::delete('unsubscribe-from-address', [AuthController::class, 'unsubscribeFromAddress'])->name('unsubscribeFromAddress');
