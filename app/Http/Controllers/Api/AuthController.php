@@ -7,6 +7,7 @@ use App\Http\Resources\AddressResource;
 use App\Http\Resources\UserResource;
 use App\Models\Address;
 use App\Models\User;
+use App\Traits\LinkTelegram;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,6 +21,8 @@ use Yajra\Address\Entities\Region;
 
 class AuthController extends Controller
 {
+  use LinkTelegram;
+
   public function register(Request $request)
   {
     $validator = Validator::make($request->all(), [
@@ -291,6 +294,21 @@ class AuthController extends Controller
       }
       return response()->json([
         'message' => 'Address removed successfully.'
+      ]);
+    }
+
+    return response()->json([
+      'message' => 'You are not authorized to perform this action.',
+    ], 401);
+  }
+
+  public function generateTelegramLink(Request $request)
+  {
+    if ($user = $request->user()) {
+      $telegramLink = $this->createTelegramDeepLink($user);
+
+      return response()->json([
+        'link' => $telegramLink
       ]);
     }
 

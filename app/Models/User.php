@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Accessors\UserAccessor;
 use App\Traits\HasAddress;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Notifications\Notification;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 use Yajra\Address\Entities\Barangay;
@@ -16,8 +17,7 @@ use Yajra\Address\Entities\Province;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-  use HasAddress, HasApiTokens, HasFactory, Notifiable;
-  use HasRoles;
+  use HasAddress, HasApiTokens, HasFactory, HasRoles, Notifiable, UserAccessor;
 
   /**
    * The attributes that are mass assignable.
@@ -87,34 +87,6 @@ class User extends Authenticatable implements MustVerifyEmail
   public function notifications()
   {
     return $this->belongsToMany(Notification::class)->withTimestamps();
-  }
-
-  protected function name(): Attribute
-  {
-    return Attribute::make(
-      set: fn(string $value) => trim($value)
-    );
-  }
-
-  protected function email(): Attribute
-  {
-    return Attribute::make(
-      set: fn(string $value) => trim($value)
-    );
-  }
-
-  public function getProfilePhotoUrlAttribute()
-  {
-    if ($this->profile_photo_path) {
-      return asset('storage/' . $this->profile_photo_path);
-    }
-
-    return $this->profile_photo_path;
-  }
-
-  public function getDefaultAddressAttribute()
-  {
-    return $this->addresses?->first();
   }
 
   public function pinnedSensors()

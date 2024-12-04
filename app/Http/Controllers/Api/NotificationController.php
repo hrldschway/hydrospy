@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\NotificationCollection;
-use App\Http\Resources\NotificationResource;
 use App\Models\ExpoPushToken;
 use App\Models\Notification;
 use ExpoSDK\Expo;
 use ExpoSDK\ExpoMessage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Validator;
 use Closure;
 use Exception;
@@ -24,7 +24,10 @@ class NotificationController extends Controller
         $request->all(),
         [
           'token' => [
-            'bail', 'required', 'string', 'regex:/^ExponentPushToken\[([a-zA-Z0-9\S]{22})]$/',
+            'bail',
+            'required',
+            'string',
+            'regex:/^ExponentPushToken\[([a-zA-Z0-9\S]{22})]$/',
             function (string $attribute, mixed $value, Closure $fail) use ($request) {
               if ($hasExistingRecord = ExpoPushToken::where('user_id', object_get($request->user(), 'id'))
                 ->where('token', $value)->exists()
@@ -100,5 +103,14 @@ class NotificationController extends Controller
     $notifications = $notifications->paginate();
 
     return response()->json(new NotificationCollection($notifications));
+  }
+
+  public function sendTelegramNotification(Notification $notification, Request $request)
+  {
+    Artisan::call('telegram:send-notification', ['notification' => $notification->id]);
+
+    return response()->json([
+      'message' => 'Your notification has been sent.'
+    ]);
   }
 }
