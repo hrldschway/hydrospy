@@ -78,7 +78,6 @@ class CardDatatable extends DataTableComponent
         return [
             Column::make('ID', 'id')->hideIf(true),
             Column::make('Title', 'title')->searchable()->sortable(),
-            Column::make('Content', 'content'),
             Column::make('Type', 'type'),
             BooleanColumn::make('Visible', 'is_visible'),
             Column::make('Order', 'order')->sortable(),
