@@ -63,11 +63,26 @@ class CourseDatatable extends DataTableComponent
     {
         return [
             Column::make('ID', 'id')->hideIf(true),
+            Column::make('', 'thumbnail')
+                ->format(fn ($value, $row, Column $column) => '
+                     <div class="d-flex align-items-center ml-2">
+                        <a>
+                            ' . ($row->thumbnail ? '
+                                <div class="me-3" style="width: 50px; height: 50px; background-image: url(' . $row->thumbnail . '); background-size: cover; background-position: center; border-radius: 50%;"></div>
+                            ' : '
+                                <div class="symbol symbol-circle symbol-50px overflow-hidden me-3">
+                                    <div class="symbol-label fs-5 bg-light-primary text-primary ' . getNameInitials($row->title) . '">
+                                        ' . substr($row->title, 0, 1) . '
+                                    </div>
+                                </div>
+                            ') . '
+                        </a>
+                    </div>
+                ')
+                ->html(),
             Column::make('Title', 'title')->searchable()->sortable(),
-            Column::make('Description', 'description'),
             Column::make('Category', 'category.name')->searchable()->sortable(),
-            Column::make('Level', 'level')->searchable()->sortable(),
-            Column::make('')
+            Column::make('', 'actions')
                 ->label(function ($row, Column $column) {
                     return view(
                         'livewire.training.course.course-datatable',

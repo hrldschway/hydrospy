@@ -105,7 +105,7 @@
 </head>
 <body>
     <div class="w-100 text-center mb-5">
-        <span class="w-100 title">INCIDENT SUMMARY REPORT</span>
+        <span class="w-100 title">SITUATIONAL REPORT SUMMARY</span>
     </div>
     <table class="w-100 m-0 p-0">
         <thead>

@@ -26,6 +26,13 @@
                 popupAnchor: [0, -45]
             });
 
+            const wrIcon = L.icon({
+                iconUrl: @this.get('wrIcon'),
+                iconSize: [31, 46],
+                iconAnchor: [15.5, 42],
+                popupAnchor: [0, -45]
+            });
+
             const awsIcon = L.icon({
                 iconUrl: @this.get('awsIcon'),
                 iconSize: [31, 46],
@@ -71,8 +78,17 @@
             });
             
             $.each(incidentReports, function(index, incidentReport) { 
+                switch (incidentReport.type) {
+                    case 'Incident Report':
+                        markerIcon = irIcon;
+                        break;
+                    case 'Weather Report':
+                        markerIcon = wrIcon;
+                        break;
+                }
+
                 var marker = L.marker([incidentReport.latitude, incidentReport.longitude], {
-                    icon: irIcon,
+                    icon: markerIcon,
                     title: incidentReport.user_name + ' ' + (incidentReport.report_type ? '(' + incidentReport.report_type + ')' : '(Unknown Incident)'),
                     alt: 'Marker Alternative Text',
                     popup: 'Marker Popup Content'

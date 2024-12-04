@@ -3,8 +3,8 @@
 namespace App\Livewire\IncidentReport;
 
 use App\Enums\IncidentReportStatus;
+use App\Enums\ReportType;
 use App\Models\IncidentReport;
-use App\Models\Scopes\AddressScope;
 use Illuminate\Database\Eloquent\Builder;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
@@ -26,11 +26,20 @@ class IncidentReportDatatable extends DataTableComponent
         ];
     }
 
+    public function builder(): Builder
+    {
+        return IncidentReport::query()->orderBy('report_at', 'desc');
+    }
+
     public function filters(): array
     {
         return [
-            DateRangeFilter::make('Date Reported')
+            DateRangeFilter::make('Report Period')
                 ->setFilterPillValues([0 => 'minDate', 1 => 'maxDate'])
+                ->setFilterDefaultValue([
+                    'minDate' => now()->subDays(7)->format('Y-m-d'),
+                    'maxDate' => now()->format('Y-m-d')
+                ])
                 ->filter(function (Builder $builder, array $dateRange) {
                     $this->dispatch('updateDateRangeFilter', [
                         'minDate' => $dateRange['minDate'] . " 00:00:00",
@@ -52,6 +61,16 @@ class IncidentReportDatatable extends DataTableComponent
                     $this->dispatch('updateStatus', $value);
                     $builder->where('incident_reports.status', $value);
                 }),
+
+            SelectFilter::make('Type')
+                ->options([
+                    ReportType::WEATHER_REPORT => ReportType::WEATHER_REPORT,
+                    ReportType::INCIDENT_REPORT => ReportType::INCIDENT_REPORT
+                ])
+                ->filter(function (Builder $builder, string $value) {
+                    $this->dispatch('updateType', $value);
+                    $builder->where('incident_reports.report_type', $value);
+                }),
         ];
     }
 
@@ -67,7 +86,8 @@ class IncidentReportDatatable extends DataTableComponent
         return [
             Column::make('ID', 'id')->hideIf(true),
             Column::make('Report Type', 'reportType.name')->searchable()->sortable(),
-            Column::make('Status', 'status')->searchable()->sortable(),
+            Column::make('Type', 'report_type'),
+            Column::make('Status', 'status'),
             DateColumn::make('Date Reported', 'report_at')->outputFormat('F j, Y h:i:s A')->sortable(),
             Column::make('')
                 ->label(function ($row, Column $column) {

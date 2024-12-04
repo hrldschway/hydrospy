@@ -13,6 +13,7 @@ class MultiPinnedFullscreenMap extends Component
     public $sensorGroupId;
     public $incidentReports;
     public $irIcon;
+    public $wrIcon;
     public $awsIcon;
     public $fewsIcon;
     public $ssewsIcon;
@@ -23,7 +24,8 @@ class MultiPinnedFullscreenMap extends Component
         $this->sensor = $this->getSensors()->first();
         $this->incidentReports = $isDisplayIncidentReports ? $this->getIncidentReports()->get() : null;
         $this->sensorGroupId = $sensorGroupId;
-        $this->irIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ffbf00&icon=exclamation&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
+        $this->irIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ff003d&icon=exclamation&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
+        $this->wrIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ff003d&icon=cloud&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
         $this->awsIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23538cd7&icon=cloud-sun-rain&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
         $this->fewsIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23538cd7&icon=tint&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
         $this->ssewsIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23538cd7&icon=water&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
@@ -64,7 +66,12 @@ class MultiPinnedFullscreenMap extends Component
                 'latitude', 
                 'longitude'
             )
-            ->join('users', 'users.id', '=', 'incident_reports.user_id')
+            ->leftJoin('users', function ($join) {
+                $join->on('users.id', '=', 'incident_reports.user_id');
+            })
+            ->leftJoin('sensors', function ($join) {
+                $join->on('sensors.id', '=', 'incident_reports.sensor_id');
+            })
             ->leftJoin('report_types', function ($join) {
                 $join->on('report_types.id', '=', 'incident_reports.report_type_id');
             });

@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\IncidentReportStatus;
+use App\Enums\ReportType;
 use App\Enums\SensorTypeEnum;
+use App\Models\IncidentReport;
+use App\Models\Notification;
 use App\Models\Sensor;
-use App\Models\SensorLog;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -35,8 +37,24 @@ class DashboardController extends Controller
         return $query;
     }
 
+    public function getSituationalReports()
+    {
+        return IncidentReport::where('status', IncidentReportStatus::ACCEPTED)
+                    ->where('report_at', '>=', now()->subDays(7));
+    }
+
+    public function getNotifications()
+    {
+        return Notification::where('is_sent', 1);
+    }
+
     public function index()
     {
+        $totalSituationalReports = $this->getSituationalReports()->count();
+
+        $totalIncidentReports = $this->getSituationalReports()->where('report_type', ReportType::INCIDENT_REPORT)->count();
+        $totalWeatherReports = $this->getSituationalReports()->where('report_type', ReportType::WEATHER_REPORT)->count();
+
         addVendors(['amcharts', 'amcharts-maps', 'amcharts-stock']);
         $usersCount = $this->getUsers()->count();
         $activeUsers = $this->getUsers()->take(6)->get();
@@ -50,8 +68,13 @@ class DashboardController extends Controller
 
         $installedSensors = $this->installedSensors($fewsSensorsCount, $ssewsSensorsCount, $awsSensorsCount, $lewsSensorsCount);
 
+        $todaysSentNotifications = $this->getNotifications()->whereDate('schedule_at', Carbon::today()->format('Y-m-d'))->count();
+
         return view('pages/dashboards.index', 
             compact(
+                'totalSituationalReports',
+                'totalIncidentReports',
+                'totalWeatherReports',
                 'activeUsers', 
                 'usersCount', 
                 'allUsers', 
@@ -61,6 +84,7 @@ class DashboardController extends Controller
                 'ssewsSensorsCount',
                 'lewsSensorsCount',
                 'installedSensors',
+                'todaysSentNotifications'
             )
         );
     }
