@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Models\User;
+use Exception;
 use Illuminate\Support\Str;
 
 trait LinkTelegram
@@ -26,7 +27,7 @@ trait LinkTelegram
   public function createTelegramDeepLink(User $user)
   {
     if (!env('TELEGRAM_BOT_NAME')) {
-      throw ('Setup your telegram bot account.');
+      throw new Exception('Setup your telegram bot account.');
     }
     $token = $this->generateTelegramToken($user);
     return 'https://t.me/' . env('TELEGRAM_BOT_NAME') . '?start=' . $token;
