@@ -41,24 +41,29 @@ class GetTelegramUpdates extends Command
   protected function handleStartCommand(array $update)
   {
     $telegramService = app(TelegramService::class);
-
     $chatId = $update['message']['chat']['id'];
     $text = $update['message']['text'];
 
-    if (preg_match('/start (.*)/', $text, $matches)) {
-      $token = $matches[1];
+    if (!preg_match('/start (.*)/', $text, $matches)) {
+      $this->error('No valid telegram token found.');
+      return;
+    }
 
-      $user = User::where('telegram_token', $token)->first();
+    $token = $matches[1];
+    $user = User::where('telegram_token', $token)->first();
 
-      if ($user) {
-        $user->telegram_id = $chatId;
-        $user->save();
+    if (!$user) {
+      $this->error('No user exists with this telegram token.');
+      return;
+    }
 
-        $telegramService->sendMessage(
-          $update['message']['chat']['id'],
-          'Your telegram account is now associated to your HydroSpy account.'
-        );
-      }
+    if ($user->telegram_id) {
+      $telegramService->sendMessage($chatId, 'The user already has a bound Telegram account.');
+    } else {
+      $user->telegram_id = $chatId;
+      $user->save();
+
+      $telegramService->sendMessage($chatId, 'Your Telegram account is now associated with your HydroSpy account.');
     }
   }
 }

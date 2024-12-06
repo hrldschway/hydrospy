@@ -128,7 +128,7 @@ Route::prefix('v1')->group(function () {
     });
 
     Route::name('users.')->group(function () {
-      Route::get('generate-telegram-token', [AuthController::class, 'generateTelegramLink'])->name('generateTelegramLink');
+      Route::get('subscribe-to-telegram', [AuthController::class, 'generateTelegramLink'])->name('generateTelegramLink');
 
       Route::post('subscribe-to-addresses', [AuthController::class, 'subscribeToAddresses'])->name('subscribeToAddresses');
 
