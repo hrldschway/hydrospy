@@ -10,6 +10,13 @@ trait LinkTelegram
   public function generateTelegramToken(User $user)
   {
     $token = Str::random(32);
+    $tokenExists = User::where('telegram_token', $token)->exists();
+
+    while ($tokenExists) {
+      $token = Str::random(32);
+      $tokenExists = User::where('telegram_token', $token)->exists();
+    }
+
     $user->telegram_token = $token;
     $user->save();
 
