@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Advisory;
 
+use App\Jobs\SendTelegramMessage;
 use App\Models\Advisory;
 use App\Models\File;
 use Illuminate\Support\Arr;
@@ -10,101 +11,126 @@ use Livewire\Component;
 
 class AdvisoryDetails extends Component
 {
-    use LivewireAlert;
+  use LivewireAlert;
 
-    public $advisory;
-    public $isVisible;
+  public $advisory;
+  public $isVisible;
 
-    protected function rules()
-    {
-        return ['isVisible' => ['bail', 'boolean']];
-    }
+  protected function rules()
+  {
+    return ['isVisible' => ['bail', 'boolean']];
+  }
 
-    protected function getListeners()
-    {
-        return [
-            'refresh' => '$refresh',
-            'checkVisibility',
-            'uncheckVisibility'
-        ];
-    }
+  protected function getListeners()
+  {
+    return [
+      'refresh' => '$refresh',
+      'checkVisibility',
+      'uncheckVisibility'
+    ];
+  }
 
-    public function mount($advisoryId)
-    {
-        $this->advisory = Advisory::find($advisoryId);
-        $this->isVisible = $this->advisory->is_visible;
-    }
+  public function mount($advisoryId)
+  {
+    $this->advisory = Advisory::find($advisoryId);
+    $this->isVisible = $this->advisory->is_visible;
+  }
 
-    public function uncheck(Advisory $advisory)
-    {
-      $this->alert('warning', 'Turn Off Visibility', [
+  public function uncheck(Advisory $advisory)
+  {
+    $this->alert('warning', 'Turn Off Visibility', [
+      'position' => 'center',
+      'timer' => '',
+      'toast' => false,
+      'text' => 'Are you sure you want to do this?',
+      'showConfirmButton' => true,
+      'onConfirmed' => 'uncheckVisibility',
+      'confirmButtonText' => 'CONFIRM',
+      'cancelButtonText' => 'CANCEL',
+      'reverseButtons' => true,
+      'showCancelButton' => true,
+      'onDismissed' => '',
+      'data' => ['advisory' => $advisory->id]
+    ]);
+  }
+
+  public function uncheckVisibility($data)
+  {
+    if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
+      $advisory->is_visible = false;
+      $advisory->save();
+
+      $this->dispatch('refresh');
+      return $this->alert('success', 'Advisory visibility has been turned off.', [
         'position' => 'center',
-        'timer' => '',
+        'timer' => 3000,
         'toast' => false,
-        'text' => 'Are you sure you want to do this?',
-        'showConfirmButton' => true,
-        'onConfirmed' => 'uncheckVisibility',
-        'confirmButtonText' => 'CONFIRM',
-        'cancelButtonText' => 'CANCEL',
-        'reverseButtons' => true,
-        'showCancelButton' => true,
-        'onDismissed' => '',
-        'data' => ['advisory' => $advisory->id]
       ]);
     }
-  
-    public function uncheckVisibility($data)
-    {
-      if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
-        $advisory->is_visible = false;
-        $advisory->save();
-  
-        $this->dispatch('refresh');
-        return $this->alert('success', 'Advisory visibility has been turned off.', [
-          'position' => 'center',
-          'timer' => 3000,
-          'toast' => false,
-        ]);
-      }
-    }
+  }
 
-    public function check(Advisory $advisory)
-    {
-      $this->alert('warning', 'Turn On Visibility', [
+  public function check(Advisory $advisory)
+  {
+    $this->alert('warning', 'Turn On Visibility', [
+      'position' => 'center',
+      'timer' => '',
+      'toast' => false,
+      'text' => 'Are you sure you want to do this?',
+      'showConfirmButton' => true,
+      'onConfirmed' => 'checkVisibility',
+      'confirmButtonText' => 'CONFIRM',
+      'cancelButtonText' => 'CANCEL',
+      'reverseButtons' => true,
+      'showCancelButton' => true,
+      'onDismissed' => '',
+      'data' => ['advisory' => $advisory->id]
+    ]);
+  }
+
+  public function checkVisibility($data)
+  {
+    if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
+      $advisory->is_visible = true;
+      $advisory->save();
+
+      $this->dispatch('refresh');
+      return $this->alert('success', 'Advisory visibility has been turned on.', [
         'position' => 'center',
-        'timer' => '',
+        'timer' => 3000,
         'toast' => false,
-        'text' => 'Are you sure you want to do this?',
-        'showConfirmButton' => true,
-        'onConfirmed' => 'checkVisibility',
-        'confirmButtonText' => 'CONFIRM',
-        'cancelButtonText' => 'CANCEL',
-        'reverseButtons' => true,
-        'showCancelButton' => true,
-        'onDismissed' => '',
-        'data' => ['advisory' => $advisory->id]
       ]);
     }
-  
-    public function checkVisibility($data)
-    {
-      if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
-            $advisory->is_visible = true;
-            $advisory->save();
-    
-            $this->dispatch('refresh');
-            return $this->alert('success', 'Advisory visibility has been turned on.', [
-                'position' => 'center',
-                'timer' => 3000,
-                'toast' => false,
-            ]);
-        }
+  }
+
+  public function sendNotification()
+  {
+    if ($this->advisory->is_sent) {
+      $this->alert('error', 'Advisory Has Been Sent', [
+        'position' => 'center',
+        'timer' => '1500',
+        'toast' => false,
+        'text' => 'You cannot resend advisory.',
+      ]);
+      return;
     }
 
-    public function render()
-    {
-        $files = File::where('file_id', $this->advisory->id)->where('file_type', Advisory::class)->get();
+    $this->advisory->is_sent = true;
+    $this->advisory->save();
 
-        return view('livewire.advisory.advisory-details', compact('files'));
-    }
+    SendTelegramMessage::dispatch($this->advisory);
+
+    $this->alert('success', 'User Notifications Sent Successfully', [
+      'position' => 'center',
+      'timer' => 3000,
+      'toast' => false,
+      'text' => 'All registered users have been notified of the advisory.',
+    ]);
+  }
+
+  public function render()
+  {
+    $files = File::where('file_id', $this->advisory->id)->where('file_type', Advisory::class)->get();
+
+    return view('livewire.advisory.advisory-details', compact('files'));
+  }
 }
