@@ -1,4 +1,4 @@
-<div class="card card-custom mb-4">
+<div class="card card-custom mb-6">
     <div class="card-header flex-wrap">
         <div class="card-title">
             <h3 class="card-label">

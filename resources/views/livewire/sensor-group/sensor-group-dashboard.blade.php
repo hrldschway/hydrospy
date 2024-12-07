@@ -197,7 +197,27 @@
                                 <span class="fw-bold text-uppercase">{{ date('M j, Y h:i:s A', strtotime($sensorLog->created_at)) }}</span>
                             </span>
                             <div class="weather-stats">
-                                <div class="weather-stats-item card">
+                                <div class="weather-stats-item">
+                                    <div class="weather-stats-item-details">
+                                        <div class="weather-stats-item-details-title">
+                                            <span class="weather-stats-item-details-title-main">
+                                                @if($sensorLog && $sensorLog->rainfall_mm != null)
+                                                    {{ formattedNumber($sensorLog->rainfall_mm) }}<span class="text-muted">mm</span>
+                                                @else
+                                                    No data
+                                                @endif
+                                            </span>
+                                            <span class="weather-stats-item-details-title-sub">
+                                                {{ $sensorLog->rainfall_label }}
+                                            </span>
+                                        </div>
+                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/e37c8f9e-d56b-4a7f-ae5a-b3b3f7711cbc/" alt="">
+                                    </div>
+                                    <span class="weather-stats-item-label">
+                                        Rainfall
+                                    </span>
+                                </div>
+                                <div class="weather-stats-item">
                                     <div class="weather-stats-item-details">
                                         <div class="weather-stats-item-details-title">
                                             <span class="weather-stats-item-details-title-main">
@@ -251,27 +271,7 @@
                                         <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/5b82db0c-f272-4b23-9a06-bf74169f5f02/" alt="">
                                     </div>
                                     <span class="weather-stats-item-label">
-                                        Gust
-                                    </span>
-                                </div>
-                                <div class="weather-stats-item">
-                                    <div class="weather-stats-item-details">
-                                        <div class="weather-stats-item-details-title">
-                                            <span class="weather-stats-item-details-title-main">
-                                                @if($sensorLog && $sensorLog->rainfall_mm != null)
-                                                    {{ formattedNumber($sensorLog->rainfall_mm) }}<span class="text-muted">mm</span>
-                                                @else
-                                                    No data
-                                                @endif
-                                            </span>
-                                            <span class="weather-stats-item-details-title-sub">
-                                                {{ $sensorLog->rainfall_label }}
-                                            </span>
-                                        </div>
-                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/e37c8f9e-d56b-4a7f-ae5a-b3b3f7711cbc/" alt="">
-                                    </div>
-                                    <span class="weather-stats-item-label">
-                                        Rainfall
+                                        Wind Gust
                                     </span>
                                 </div>
                                 <div class="weather-stats-item">
@@ -329,6 +329,57 @@
                                     <div class="weather-stats-item-details">
                                         <div class="weather-stats-item-details-title">
                                             <span class="weather-stats-item-details-title-main">
+                                                @if($sensorLog && $sensorLog->heat_index != null)
+                                                    {{ formattedNumber($sensorLog->heat_index) }}
+                                                @else
+                                                    No data
+                                                @endif
+                                            </span>
+                                        </div>
+                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/75bac159-fa7e-4998-8737-22cbdbf31ef8/" alt="">
+                                    </div>
+                                    <span class="weather-stats-item-label">
+                                        Heat Index
+                                    </span>
+                                </div>
+                                <div class="weather-stats-item">
+                                    <div class="weather-stats-item-details">
+                                        <div class="weather-stats-item-details-title">
+                                            <span class="weather-stats-item-details-title-main">
+                                                @if($sensorLog && $sensorLog->solar_radiation != null)
+                                                    {{ formattedNumber($sensorLog->solar_radiation) }}
+                                                @else
+                                                    No data
+                                                @endif
+                                            </span>
+                                        </div>
+                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/b35cdce1-f8a8-4a59-a5d2-84cce372f8b9/" alt="">
+                                    </div>
+                                    <span class="weather-stats-item-label">
+                                        Solar Radiation
+                                    </span>
+                                </div>
+                                <div class="weather-stats-item">
+                                    <div class="weather-stats-item-details">
+                                        <div class="weather-stats-item-details-title">
+                                            <span class="weather-stats-item-details-title-main">
+                                                @if($sensorLog && $sensorLog->lightning_distance_km != null)
+                                                    {{ formattedNumber($sensorLog->lightning_distance_km) }}
+                                                @else
+                                                    No data
+                                                @endif
+                                            </span>
+                                        </div>
+                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/0d825905-d6ec-48ac-905d-2b8423f77446/" alt="">
+                                    </div>
+                                    <span class="weather-stats-item-label">
+                                        Lightning Distance
+                                    </span>
+                                </div>
+                                <div class="weather-stats-item">
+                                    <div class="weather-stats-item-details">
+                                        <div class="weather-stats-item-details-title">
+                                            <span class="weather-stats-item-details-title-main">
                                                 @if($sensorLog && $sensorLog->barometric_pressure != null)
                                                     {{ formattedNumber($sensorLog->barometric_pressure) }}
                                                 @else
@@ -380,34 +431,17 @@
                                     <div class="weather-stats-item-details">
                                         <div class="weather-stats-item-details-title">
                                             <span class="weather-stats-item-details-title-main">
-                                                @if($sensorLog && $sensorLog->vapor_pressure != null)
-                                                    {{ formattedNumber($sensorLog->vapor_pressure) }}
+                                                @if($sensorLog && $sensorLog->altitude != null)
+                                                    {{ formattedNumber($sensorLog->altitude) }}
                                                 @else
                                                     No data
                                                 @endif
                                             </span>
                                         </div>
-                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/5d15c5df-cb1d-49af-b604-1ce9a000b625/" alt="">
+                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/23e0cf27-f9d0-4945-a8b9-f52cfd9b4246/" alt="">
                                     </div>
                                     <span class="weather-stats-item-label">
-                                        Pressure Trend
-                                    </span>
-                                </div>
-                                <div class="weather-stats-item">
-                                    <div class="weather-stats-item-details">
-                                        <div class="weather-stats-item-details-title">
-                                            <span class="weather-stats-item-details-title-main">
-                                                @if($sensorLog && $sensorLog->lightning_distance_km != null)
-                                                    {{ formattedNumber($sensorLog->lightning_distance_km) }}
-                                                @else
-                                                    No data
-                                                @endif
-                                            </span>
-                                        </div>
-                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/0d825905-d6ec-48ac-905d-2b8423f77446/" alt="">
-                                    </div>
-                                    <span class="weather-stats-item-label">
-                                        Lightning Distance
+                                        Altitude
                                     </span>
                                 </div>
                                 <div class="weather-stats-item">
@@ -425,40 +459,6 @@
                                     </div>
                                     <span class="weather-stats-item-label">
                                         Lightning Event Count
-                                    </span>
-                                </div>
-                                <div class="weather-stats-item">
-                                    <div class="weather-stats-item-details">
-                                        <div class="weather-stats-item-details-title">
-                                            <span class="weather-stats-item-details-title-main">
-                                                @if($sensorLog && $sensorLog->solar_radiation != null)
-                                                    {{ formattedNumber($sensorLog->solar_radiation) }}
-                                                @else
-                                                    No data
-                                                @endif
-                                            </span>
-                                        </div>
-                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/b35cdce1-f8a8-4a59-a5d2-84cce372f8b9/" alt="">
-                                    </div>
-                                    <span class="weather-stats-item-label">
-                                        Solar Radiation
-                                    </span>
-                                </div>
-                                <div class="weather-stats-item">
-                                    <div class="weather-stats-item-details">
-                                        <div class="weather-stats-item-details-title">
-                                            <span class="weather-stats-item-details-title-main">
-                                                @if($sensorLog && $sensorLog->heat_index != null)
-                                                    {{ formattedNumber($sensorLog->heat_index) }}
-                                                @else
-                                                    No data
-                                                @endif
-                                            </span>
-                                        </div>
-                                        <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/75bac159-fa7e-4998-8737-22cbdbf31ef8/" alt="">
-                                    </div>
-                                    <span class="weather-stats-item-label">
-                                        Heat Index
                                     </span>
                                 </div>
                             </div>

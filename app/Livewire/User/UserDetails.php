@@ -52,7 +52,7 @@ class UserDetails extends Component
             }
             $user->save();
 
-            $this->dispatch('refresh');
+            $this->dispatch('refresh')->to(UserDetails::class);
 
             $this->alert('success', '', [
                 'position' => 'center',

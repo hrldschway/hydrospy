@@ -27,7 +27,7 @@ class GenerateWeatherReport extends Command
     'Barometric Pressure',
     'Sea Level Pressure',
     'Vapor Pressure',
-    'Pressure Trend',
+    'Altitude',
     'Lightning Distance',
     'Lightning Event Count',
     'Solar Radiation',
@@ -197,9 +197,9 @@ class GenerateWeatherReport extends Command
               and avoid strenuous activity.';
           break;
 
-        case 'Pressure Trend':
+        case 'Altitude':
           $incidentReport->details = 'Severe Weather Alert: A rapid drop in atmospheric pressure to '
-            . formattedNumber($uncheckedSensorLog->pressure_trend) . ' mbars indicates the potential for 
+            . formattedNumber($uncheckedSensorLog->altitude) . ' mbars indicates the potential for 
               severe weather, including strong winds, heavy rain, and thunderstorms. Seek shelter immediately.';
           break;
 

@@ -1,49 +1,58 @@
-<div class="card">
-    <div class="card-header">
-        <h3 class="card-title">
-            {{ $inputLabel }}
-        </h3>
-    </div>
-    <div class="card-body">
-        <form method="POST" wire:submit.prevent="save">
-
-            <div class="form-group">
+<div>
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">
+                {{ $inputLabel }}
+            </h3>
+            <div class="card-toolbar">
+                <a wire:click="$dispatch('closeModal')" class="btn btn-icon btn-sm btn-active-color-danger">
+                    <i class="ki-duotone ki-cross fs-1 text-danger"><span class="path1">
+                        </span><span class="path2"></span>
+                    </i>
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <form method="POST" wire:submit.prevent="save">
+    
                 <div class="form-group">
-                    <div class="input-group" id="date-input-picker" data-td-target-input="nearest"
-                        data-td-target-toggle="nearest" @if ($errors->has('date')) is-invalid @endif>
-                        <input wire:model.blur="date" id="date-input-picker_input" type="text" class="form-control"
-                            data-td-target="#date-input-picker" />
-                        <span class="input-group-text" data-td-target="#date-input-picker"
-                            data-td-toggle="datetimepicker">
-                            <i class="ki-duotone ki-calendar fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                        </span>
+                    <div class="form-group">
+                        <div class="input-group" id="date-input-picker" data-td-target-input="nearest"
+                            data-td-target-toggle="nearest" @if ($errors->has('date')) is-invalid @endif>
+                            <input wire:model.blur="date" id="date-input-picker_input" type="text" class="form-control"
+                                data-td-target="#date-input-picker" />
+                            <span class="input-group-text" data-td-target="#date-input-picker"
+                                data-td-toggle="datetimepicker">
+                                <i class="ki-duotone ki-calendar fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                            </span>
+                        </div>
+    
+                        @error('date')
+                            <strong class="text-danger">
+                                {{ $message }}
+                            </strong>
+                        @enderror
                     </div>
-
-                    @error('date')
-                        <strong class="text-danger">
-                            {{ $message }}
-                        </strong>
-                    @enderror
                 </div>
-            </div>
-
-            <!--begin::Actions-->
-            <div class="text-end pt-5">
-                <button type="reset" class="btn btn-light me-3" aria-label="Close" wire:loading.attr="disabled"
-                    wire:target="save">Cancel</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="indicator-label" wire:loading.remove wire:target="save">Save</span>
-                    <span class="indicator-progress" wire:loading wire:target="save">
-                        Saving...
-                        <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
-                    </span>
-                </button>
-            </div>
-            <!--end::Actions-->
-        </form>
+    
+                <!--begin::Actions-->
+                <div class="text-end pt-5">
+                    <button type="reset" class="btn btn-light me-3" aria-label="Close"
+                    wire:loading.attr="disabled">Reset</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="indicator-label" wire:loading.remove wire:target="save">Save</span>
+                        <span class="indicator-progress" wire:loading wire:target="save">
+                            Saving...
+                            <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                        </span>
+                    </button>
+                </div>
+                <!--end::Actions-->
+            </form>
+        </div>
     </div>
 </div>
 

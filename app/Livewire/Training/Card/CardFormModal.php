@@ -41,17 +41,18 @@ class CardFormModal extends ModalComponent
     public function save()
     {
         $this->validate();
-        
-        $message = $this->lesson->id ? 
-            'Card was successfully updated.' : 
-            'Card was successfully created.';
 
-        $orderCount = $this->lesson->cards->count() + 1;
+        if ($this->card->id) {
+            $message = 'Card was successfully updated.';
+        } else {
+            $message = 'Card was successfully created.';
+            $orderCount = $this->lesson->cards->count() + 1;
+            $this->card->order = $orderCount; 
+        }
 
         $this->card->lesson_id = $this->lesson->id; 
         $this->card->title = $this->title;
         $this->card->content = $this->content;
-        $this->card->order = $orderCount; 
         $this->card->type = $this->type;
         $this->card->save();
 
