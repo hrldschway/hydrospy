@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\NotificationCollection;
+use App\Jobs\SendTelegramNotificationJob;
 use App\Models\ExpoPushToken;
 use App\Models\Notification;
 use ExpoSDK\Expo;
@@ -107,7 +108,7 @@ class NotificationController extends Controller
 
   public function sendTelegramNotification(Notification $notification, Request $request)
   {
-    Artisan::call('telegram:send-notification', ['notification' => $notification->id]);
+    SendTelegramNotificationJob::dispatch($notification);
 
     return response()->json([
       'message' => 'Your notification has been sent.'
