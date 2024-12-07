@@ -32,7 +32,7 @@ class SensorLogResource extends JsonResource
       'barometric_pressure' => $this->barometric_pressure,
       'sea_level_pressure' => $this->sea_level_pressure,
       'vapor_pressure' => $this->vapor_pressure,
-      'pressure_trend' => $this->pressure_trend,
+      'altitude' => $this->altitude,
       'lightning_distance_km' => $this->lightning_distance_km,
       'lightning_event_count' => $this->lignthing_event_count,
       'solar_radiation' => $this->solar_radiation
