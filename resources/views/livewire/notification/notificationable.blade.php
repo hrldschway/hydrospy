@@ -35,7 +35,11 @@
         @if ($notificationables->isEmpty())
             <div class="d-flex flex-column justify-content-center gap-5">
                 <span class="text-center">
-                    <i class="fa-duotone fa-solid fa-user fs-5x"></i>
+                    @if (class_basename($modelClass) == 'User')
+                        <i class="fa-duotone fa-solid fa-user fs-5x"></i>
+                    @else
+                        <i class="fa-duotone fa-solid fa-tower-broadcast fs-5x"></i>
+                    @endif
                 </span>
                 <div class="text-center">
                     <h4 class="lead">
