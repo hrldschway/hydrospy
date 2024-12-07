@@ -64,7 +64,6 @@ class CategoryDatatable extends DataTableComponent
         return [
             Column::make('ID', 'id')->hideIf(true),
             Column::make('Name', 'name')->searchable()->sortable(),
-            Column::make('Description', 'description'),
             Column::make('')
                 ->label(function ($row, Column $column) {
                     return view(

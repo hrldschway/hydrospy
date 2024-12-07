@@ -448,7 +448,11 @@
                                     <div class="weather-stats-item-details">
                                         <div class="weather-stats-item-details-title">
                                             <span class="weather-stats-item-details-title-main">
-                                                No data
+                                                @if($sensorLog && $sensorLog->heat_index != null)
+                                                    {{ formattedNumber($sensorLog->heat_index) }}
+                                                @else
+                                                    No data
+                                                @endif
                                             </span>
                                         </div>
                                         <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/75bac159-fa7e-4998-8737-22cbdbf31ef8/" alt="">
