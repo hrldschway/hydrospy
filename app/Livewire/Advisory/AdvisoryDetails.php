@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Advisory;
 
+use App\Jobs\SendTelegramMessage;
 use App\Models\Advisory;
 use App\Models\File;
 use Illuminate\Support\Arr;
@@ -38,22 +39,22 @@ class AdvisoryDetails extends Component
 
     public function uncheck(Advisory $advisory)
     {
-      $this->alert('warning', 'Turn Off Visibility', [
-        'position' => 'center',
-        'timer' => '',
-        'toast' => false,
-        'text' => 'Are you sure you want to do this?',
-        'showConfirmButton' => true,
-        'onConfirmed' => 'uncheckVisibility',
-        'confirmButtonText' => 'CONFIRM',
-        'cancelButtonText' => 'CANCEL',
-        'reverseButtons' => true,
-        'showCancelButton' => true,
-        'onDismissed' => '',
-        'data' => ['advisory' => $advisory->id]
-      ]);
+        $this->alert('warning', 'Turn Off Visibility', [
+            'position' => 'center',
+            'timer' => '',
+            'toast' => false,
+            'text' => 'Are you sure you want to do this?',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'uncheckVisibility',
+            'confirmButtonText' => 'CONFIRM',
+            'cancelButtonText' => 'CANCEL',
+            'reverseButtons' => true,
+            'showCancelButton' => true,
+            'onDismissed' => '',
+            'data' => ['advisory' => $advisory->id]
+        ]);
     }
-  
+
     public function uncheckVisibility($data)
     {
         if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
@@ -62,9 +63,9 @@ class AdvisoryDetails extends Component
 
             $this->dispatch('refresh');
             return $this->alert('success', 'Advisory visibility has been turned off.', [
-            'position' => 'center',
-            'timer' => 3000,
-            'toast' => false,
+                'position' => 'center',
+                'timer' => 3000,
+                'toast' => false,
             ]);
         }
     }
@@ -86,13 +87,13 @@ class AdvisoryDetails extends Component
             'data' => ['advisory' => $advisory->id]
         ]);
     }
-  
+
     public function checkVisibility($data)
     {
-      if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
+        if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
             $advisory->is_visible = true;
             $advisory->save();
-    
+
             $this->dispatch('refresh');
             return $this->alert('success', 'Advisory visibility has been turned on.', [
                 'position' => 'center',
@@ -102,6 +103,31 @@ class AdvisoryDetails extends Component
         }
     }
 
+    public function sendNotification()
+    {
+        if ($this->advisory->is_sent) {
+            $this->alert('error', 'Advisory Has Been Sent', [
+                'position' => 'center',
+                'timer' => '1500',
+                'toast' => false,
+                'text' => 'You cannot resend advisory.',
+            ]);
+            return;
+        }
+        
+        $this->advisory->is_sent = true;
+        $this->advisory->save();
+
+        SendTelegramMessage::dispatch($this->advisory);
+
+        $this->alert('success', 'User Notifications Sent Successfully', [
+        'position' => 'center',
+        'timer' => 3000,
+        'toast' => false,
+        'text' => 'All registered users have been notified of the advisory.',
+        ]);
+    }
+  
     public function delete(File $file)
     {
         $this->alert('warning', 'Delete Advisory Image', [
@@ -136,7 +162,7 @@ class AdvisoryDetails extends Component
     {
         $files = File::where('file_id', $this->advisory->id)
             ->where('file_type', Advisory::class)
-                ->get();
+            ->get();
 
         return view('livewire.advisory.advisory-details', 
             compact('files'));

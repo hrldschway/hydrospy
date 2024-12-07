@@ -108,4 +108,9 @@ class User extends Authenticatable implements MustVerifyEmail
   {
     return $this->hasMany(IncidentReport::class);
   }
+
+  public function routeNotificationForTelegram()
+  {
+    return $this->telegram_id;
+  }
 }
