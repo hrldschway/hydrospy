@@ -68,9 +68,9 @@ class CourseDatatable extends DataTableComponent
                      <div class="d-flex align-items-center ml-2">
                         <a>
                             ' . ($row->thumbnail ? '
-                                <div class="me-3" style="width: 50px; height: 50px; background-image: url(' . $row->thumbnail . '); background-size: cover; background-position: center; border-radius: 50%;"></div>
+                                <div class="me-3" style="width: 50px; height: 50px; background-image: url(' . $row->thumbnail . '); background-size: cover; background-position: center; border-radius: 5px;"></div>
                             ' : '
-                                <div class="symbol symbol-circle symbol-50px overflow-hidden me-3">
+                                <div class="symbol symbol-50px overflow-hidden me-3">
                                     <div class="symbol-label fs-5 bg-light-primary text-primary ' . getNameInitials($row->title) . '">
                                         ' . substr($row->title, 0, 1) . '
                                     </div>
