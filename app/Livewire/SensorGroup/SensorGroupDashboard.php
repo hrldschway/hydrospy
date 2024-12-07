@@ -50,7 +50,7 @@ class SensorGroupDashboard extends Component
                 'sensor_logs.barometric_pressure',
                 'sensor_logs.sea_level_pressure',
                 'sensor_logs.vapor_pressure',
-                'sensor_logs.pressure_trend',
+                'sensor_logs.altitude',
                 'sensor_logs.lightning_distance_km',
                 'sensor_logs.lightning_event_count',
                 'sensor_logs.solar_radiation',
