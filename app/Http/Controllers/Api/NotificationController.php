@@ -4,13 +4,12 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\NotificationCollection;
-use App\Jobs\SendTelegramNotificationJob;
+use App\Jobs\SendTelegramMessage;
 use App\Models\ExpoPushToken;
 use App\Models\Notification;
 use ExpoSDK\Expo;
 use ExpoSDK\ExpoMessage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Validator;
 use Closure;
 use Exception;
@@ -108,7 +107,7 @@ class NotificationController extends Controller
 
   public function sendTelegramNotification(Notification $notification, Request $request)
   {
-    SendTelegramNotificationJob::dispatch($notification);
+    SendTelegramMessage::dispatch($notification);
 
     return response()->json([
       'message' => 'Your notification has been sent.'
