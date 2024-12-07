@@ -103,9 +103,9 @@
             <div class="row">
                 @foreach ($files as $file)
                     <div class="col-md-4 mb-6">
-                        <a href="{{ $file->url }}" target="_blank">
-                            <div class="advisory-images" style="background-image: url({{ $file->url }})"></div>
-                        </a>
+                        <div class="advisory-images" style="background-image: url({{ $file->url }})">
+                            <i wire:click="delete({{ $file->id }})" class="fa-solid fa-trash fs-2 text-danger delete-btn cursor-pointer"></i>
+                        </div>
                     </div>
                 @endforeach
             </div>
@@ -114,14 +114,23 @@
     <style>
         .advisory-images {
             width: 100%;
+            z-index: 1;
             max-height: 200px;
             min-height: 200px;
             margin-right: 15px;
+            position: relative;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
                 rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+        }
+
+        .delete-btn {
+            top: 10px;
+            right: 10px;
+            position: absolute;
+            z-index: 99;
         }
     </style>
 </div>
