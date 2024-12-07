@@ -27,7 +27,7 @@ class SensorLog extends Model
     'barometric_pressure',
     'sea_level_pressure',
     'vapor_pressure',
-    'pressure_trend',
+    'altitude',
     'lightning_distance_km',
     'lightning_event_count',
     'solar_radiation',
