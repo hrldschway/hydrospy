@@ -8,8 +8,15 @@
 
             <div class="menu-item">
                 <a class="menu-link {{ request()->routeIs('index') ? 'active' : '' }}" href="{{ route('index') }}">
-                    <span class="menu-icon">{!! getIcon('home', 'fs-2') !!}</span>
-                    <span class="menu-title">Home</span>
+                    <span class="menu-icon">
+                        <i class="ki-duotone ki-element-11 fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                            <span class="path3"></span>
+                            <span class="path4"></span>
+                        </i>
+                    </span>
+                    <span class="menu-title">Dashboard</span>
                 </a>
             </div>
 
