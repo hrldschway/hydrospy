@@ -25,7 +25,8 @@ class AdvisoryDetails extends Component
         return [
             'refresh' => '$refresh',
             'checkVisibility',
-            'uncheckVisibility'
+            'uncheckVisibility',
+            'deleteImage'
         ];
     }
 
@@ -55,35 +56,35 @@ class AdvisoryDetails extends Component
   
     public function uncheckVisibility($data)
     {
-      if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
-        $advisory->is_visible = false;
-        $advisory->save();
-  
-        $this->dispatch('refresh');
-        return $this->alert('success', 'Advisory visibility has been turned off.', [
-          'position' => 'center',
-          'timer' => 3000,
-          'toast' => false,
-        ]);
-      }
+        if ($advisory = Advisory::find(Arr::get($data, 'advisory'))) {
+            $advisory->is_visible = false;
+            $advisory->save();
+
+            $this->dispatch('refresh');
+            return $this->alert('success', 'Advisory visibility has been turned off.', [
+            'position' => 'center',
+            'timer' => 3000,
+            'toast' => false,
+            ]);
+        }
     }
 
     public function check(Advisory $advisory)
     {
-      $this->alert('warning', 'Turn On Visibility', [
-        'position' => 'center',
-        'timer' => '',
-        'toast' => false,
-        'text' => 'Are you sure you want to do this?',
-        'showConfirmButton' => true,
-        'onConfirmed' => 'checkVisibility',
-        'confirmButtonText' => 'CONFIRM',
-        'cancelButtonText' => 'CANCEL',
-        'reverseButtons' => true,
-        'showCancelButton' => true,
-        'onDismissed' => '',
-        'data' => ['advisory' => $advisory->id]
-      ]);
+        $this->alert('warning', 'Turn On Visibility', [
+            'position' => 'center',
+            'timer' => '',
+            'toast' => false,
+            'text' => 'Are you sure you want to do this?',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'checkVisibility',
+            'confirmButtonText' => 'CONFIRM',
+            'cancelButtonText' => 'CANCEL',
+            'reverseButtons' => true,
+            'showCancelButton' => true,
+            'onDismissed' => '',
+            'data' => ['advisory' => $advisory->id]
+        ]);
     }
   
     public function checkVisibility($data)
@@ -101,10 +102,43 @@ class AdvisoryDetails extends Component
         }
     }
 
+    public function delete(File $file)
+    {
+        $this->alert('warning', 'Delete Advisory Image', [
+            'position' => 'center',
+            'timer' => '',
+            'toast' => false,
+            'text' => 'Are you sure you want to do this?',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'deleteImage',
+            'confirmButtonText' => 'Delete',
+            'showCancelButton' => true,
+            'onDismissed' => '',
+            'reverseButtons' => true,
+            'data' => ['file' => $file->id]
+        ]);
+    }
+
+    public function deleteImage($data)
+    {
+        if ($file = File::find(Arr::get($data, 'file'))) {
+            $file->delete();
+
+            return $this->alert('success', 'The advisory image was successfully deleted.', [
+                'position' => 'center',
+                'timer' => 3000,
+                'toast' => false,
+            ]);
+        }
+    }
+
     public function render()
     {
-        $files = File::where('file_id', $this->advisory->id)->where('file_type', Advisory::class)->get();
+        $files = File::where('file_id', $this->advisory->id)
+            ->where('file_type', Advisory::class)
+                ->get();
 
-        return view('livewire.advisory.advisory-details', compact('files'));
+        return view('livewire.advisory.advisory-details', 
+            compact('files'));
     }
 }
