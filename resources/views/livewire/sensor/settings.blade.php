@@ -233,18 +233,18 @@
                         </td>
                     </tr> 
                 @endif
-                @if ($sensorSetting->pressure_trend)              
+                @if ($sensorSetting->altitude)              
                     <tr>                       
                         <td style="width: 25%">
-                            PRESSURE TREND:
+                            Altitude:
                         </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->pressure_trend) }}
+                            {{ formattedNumber($sensorSetting->altitude) }}
                         </td>
                         <td class="text-end"> 
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
-                                <a wire:click="$dispatch('openModal', { component: 'sensor-setting.sensor-setting-form-modal', arguments: { sensorSettingId: {{ $sensorSetting->id }}, column: 'pressure_trend'} })"
+                                <a wire:click="$dispatch('openModal', { component: 'sensor-setting.sensor-setting-form-modal', arguments: { sensorSettingId: {{ $sensorSetting->id }}, column: 'altitude'} })"
                                     class="app-engage-btn app-engage-btn-toggle-off text-hover-primary p-0" 
                                     title="Update threshold" data-bs-toggle="tooltip">			
                                     <i class="ki-duotone ki-notepad-edit fs-1 cursor-pointer">
