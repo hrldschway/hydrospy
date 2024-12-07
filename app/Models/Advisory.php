@@ -22,7 +22,8 @@ class Advisory extends Model
     'title',
     'details',
     'date_published',
-    'is_visible'
+    'is_visible',
+    'is_sent'
   ];
 
   protected $casts = [
@@ -41,17 +42,17 @@ class Advisory extends Model
 
   public function barangay()
   {
-      return $this->belongsTo(Barangay::class);
+    return $this->belongsTo(Barangay::class);
   }
 
   public function city()
   {
-      return $this->belongsTo(City::class);
+    return $this->belongsTo(City::class);
   }
 
   public function province()
   {
-      return $this->belongsTo(Province::class);
+    return $this->belongsTo(Province::class);
   }
 
   public function files()

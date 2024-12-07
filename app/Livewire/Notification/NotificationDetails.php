@@ -2,15 +2,15 @@
 
 namespace App\Livewire\Notification;
 
-use App\Jobs\SendTelegramNotificationJob;
+use App\Jobs\SendTelegramMessage;
 use App\Models\ExpoPushToken;
 use App\Models\Notification;
 use Carbon\Carbon;
-use Exception;
 use ExpoSDK\Expo;
 use ExpoSDK\ExpoMessage;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
+use Exception;
 
 class NotificationDetails extends Component
 {
@@ -72,7 +72,7 @@ class NotificationDetails extends Component
         }
         return;
       } else {
-        SendTelegramNotificationJob::dispatch($notification);
+        SendTelegramMessage::dispatch($notification);
         $notification->is_sent = true;
         $notification->schedule_at = Carbon::now();
         $notification->save();
