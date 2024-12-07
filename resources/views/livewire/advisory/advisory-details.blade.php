@@ -6,6 +6,19 @@
                     Advisory Details
                 </h3>
             </div>
+            <div class="card-toolbar">
+                <button wire:click="sendNotification" wire:loading.attr="disabled" wire:target="sendNotification"
+                    class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="Send Notification" @if ($advisory->is_sent) disabled @endif>
+                    <i class="ki-duotone ki-send">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    <div wire:loading wire:target="sendNotification">
+                        Sending Notification...
+                    </div>
+                </button>
+            </div>
         </div>
 
         <div class="card-body">
