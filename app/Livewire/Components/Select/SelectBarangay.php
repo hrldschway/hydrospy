@@ -41,7 +41,7 @@ class SelectBarangay extends Component
       ->to($this->dispatchParent);
   }
 
-  public function mount($dropdownParent, $dispatchParent, $rootClass, $cityId = null, $selectedBarangay = null)
+  public function mount($dropdownParent, $dispatchParent, $rootClass = null, $cityId = null, $selectedBarangay = null)
   {
     $this->dropdownParent = $dropdownParent;
     $this->dispatchParent = $dispatchParent;
