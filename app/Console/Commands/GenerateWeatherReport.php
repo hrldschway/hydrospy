@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Enums\IncidentReportStatus;
 use App\Enums\ReportType;
+use App\Jobs\SendTelegramMessage;
 use App\Models\IncidentReport;
 use App\Models\Notification;
 use App\Models\ReportType as ModelsReportType;
@@ -258,5 +259,7 @@ class GenerateWeatherReport extends Command
     $notification->sensors()->attach($sensor);
 
     $this->sendNotification($notification);
+
+    SendTelegramMessage::dispatch($notification);
   }
 }
