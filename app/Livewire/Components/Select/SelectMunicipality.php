@@ -40,7 +40,7 @@ class SelectMunicipality extends Component
     $this->dispatch('selectedCityChanged', ['selectedCity' => $value])->to($this->dispatchParent);
   }
 
-  public function mount($dropdownParent, $dispatchParent, $rootClass, $provinceId = null, $selectedMunicipality = null)
+  public function mount($dropdownParent, $dispatchParent, $rootClass = null, $provinceId = null, $selectedMunicipality = null)
   {
     $this->dropdownParent = $dropdownParent;
     $this->dispatchParent = $dispatchParent;
