@@ -14,17 +14,6 @@
 
         <div class="d-flex flex-column">
             <div class="d-flex align-items-center mb-1">
-                <span class="text-gray-500">Precipitation:&nbsp;</span>
-                <span class="text-gray-800">
-                    @if ($latestAwsData)
-                        {{ formattedNumber($latestAwsData->barometric_pressure) }}
-                        <span class="text-gray-500">mbar</span>
-                    @else
-                        No Data
-                    @endif
-                </span>
-            </div>
-            <div class="d-flex align-items-center mb-1">
                 <span class="text-gray-500">Humidity:&nbsp;</span>
                 <span class="text-gray-800">
                     @if ($latestAwsData)
@@ -50,6 +39,9 @@
                 @if ($latestAwsData)
                     {{ Carbon\Carbon::parse($latestAwsData->created_at)->format('l, h:i A') }}
                 @endif
+            </span>
+            <span class="text-primary">
+                {{ $latestAwsData->sensor->code }}
             </span>
         </div>
     </div>

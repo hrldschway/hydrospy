@@ -2,6 +2,7 @@
 
 namespace App\Livewire\SensorGroup;
 
+use App\Enums\SensorTypeEnum;
 use App\Models\SensorGroup;
 use App\Models\SensorLog;
 use Illuminate\Support\Facades\Auth;
@@ -14,6 +15,13 @@ class SensorGroupDashboard extends Component
     use LivewireAlert;
 
     public $sensorGroup;
+    
+    protected function getListeners()
+    {
+        return [
+            'refresh' => '$refresh'
+        ];
+    }
 
     public function mount($sensorGroupId)
     {
@@ -25,7 +33,8 @@ class SensorGroupDashboard extends Component
         return SensorLog::where('sensor_id', $sensorId);
     }
 
-    public function refresh() {
+    public function refresh() 
+    {
         $this->getSensorLatestLog();
     }
 
@@ -59,6 +68,7 @@ class SensorGroupDashboard extends Component
             )
             ->join('sensors', 'sensors.id', 'sensor_logs.sensor_id')
             ->where('sensors.sensor_group_id', $this->sensorGroup->id)
+            ->where('sensors.type', SensorTypeEnum::AUTOMATED_WEATHER_STATION)
             ->where(function ($query) {
                 $query->whereIn(
                 'sensor_logs.id',

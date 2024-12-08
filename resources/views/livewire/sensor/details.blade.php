@@ -77,7 +77,28 @@
                             </span>
                         </button>
                     </td>
-                </tr>                      
+                </tr>     
+                @if($sensor->type == App\Enums\SensorTypeEnum::AUTOMATED_WEATHER_STATION)             
+                    <tr>                       
+                        <td style="width: 25%">
+                            Pinned to Dashboard:
+                        </td>    
+
+                        <td>
+                            @if($sensor->is_pinned)
+                                <i wire:click="unpin({{ $sensor->id }})" class="ki-duotone ki-toggle-on text-success fs-2x cursor-pointer">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                            @else
+                                <i wire:click="pin({{ $sensor->id }})" class="ki-duotone ki-toggle-off fs-2x cursor-pointer">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                            @endif
+                        </td>
+                    </tr>      
+                @endif                   
                 <tr>                       
                     <td style="width: 25%">
                         Latitude:
