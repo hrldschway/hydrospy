@@ -11,6 +11,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EvacuationController;
 use App\Http\Controllers\IncidentReportController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PublicController;
 use App\Http\Controllers\SensorController;
 use App\Http\Controllers\SensorGroupController;
 use App\Http\Controllers\TextMessageController;
@@ -118,6 +119,10 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('/user-management/roles', RoleManagementController::class);
     Route::resource('/user-management/permissions', PermissionManagementController::class);
   });
+});
+
+Route::name('public.')->group(function () {
+  Route::get('hydrospy-app/register', [PublicController::class, 'registerAppUser'])->name('registerAppUser');
 });
 
 Route::get('/error', function () {
