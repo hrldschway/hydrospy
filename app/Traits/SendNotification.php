@@ -26,7 +26,7 @@ trait SendNotification
       }, [$notification->data]);
 
       $expoTokens = ExpoPushToken::select('token')
-        ->whereIn('user_id', $this->getExpoTokens($notification))
+        ->whereIn('user_id', $this->getUserIds($notification))
         ->pluck('token');
 
       $notification->is_sent = true;
@@ -43,7 +43,7 @@ trait SendNotification
     }
   }
 
-  private function getExpoTokens(Notification $notification)
+  private function getUserIds(Notification $notification)
   {
     $notificationableTypes = DB::table('notificationables')
       ->where('notification_id', $notification->id)

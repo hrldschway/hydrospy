@@ -9,8 +9,11 @@ use App\Models\Notification;
 use App\Models\ReportType as ModelsReportType;
 use App\Models\Sensor;
 use App\Models\SensorLog;
+use App\Models\User;
+use App\Notifications\NotificationNotification;
 use App\Traits\SendNotification;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Notification as FacadesNotification;
 use Illuminate\Support\Str;
 
 class GenerateWeatherReport extends Command
@@ -27,7 +30,6 @@ class GenerateWeatherReport extends Command
     'Barometric Pressure',
     'Sea Level Pressure',
     'Vapor Pressure',
-    'Altitude',
     'Lightning Distance',
     'Lightning Event Count',
     'Solar Radiation',
@@ -98,7 +100,7 @@ class GenerateWeatherReport extends Command
     $this->info('Weather report generated successfully.');
   }
 
-  private function checkAndGenerateReport($reportType, $uncheckedSensorLog)
+  private function checkAndGenerateReport(string $reportType, SensorLog $uncheckedSensorLog)
   {
     $settingField = strtolower(str_replace(' ', '_', $reportType)) . '_setting';
     $valueField = strtolower(str_replace(' ', '_', $reportType));
@@ -111,7 +113,7 @@ class GenerateWeatherReport extends Command
     $uncheckedSensorLog->save();
   }
 
-  public function generateWeatherReport($reportType, $uncheckedSensorLog)
+  public function generateWeatherReport(string $reportType, SensorLog $uncheckedSensorLog)
   {
     $sensor = $uncheckedSensorLog->sensor;
 
@@ -142,18 +144,18 @@ class GenerateWeatherReport extends Command
 
       switch ($reportType) {
         case 'Wind Speed':
-          $incidentReport->details = 'High Wind Warning: Wind speed reaching '
-            . formattedNumber($uncheckedSensorLog->wind_speed_kph) . ' kph have been reported. Seek shelter immediately.';
+          $incidentReport->details = 'High Wind Warning: Wind speed reaching ' . formattedNumber($uncheckedSensorLog->wind_speed_kph)
+            . ' kph have been reported. Seek shelter immediately.';
           break;
 
         case 'Gust':
-          $incidentReport->details = 'High Wind Warning: Wind gust reaching '
-            . formattedNumber($uncheckedSensorLog->gust_kph) . ' kph have been reported. Seek shelter immediately.';
+          $incidentReport->details = 'High Wind Warning: Wind gust reaching ' . formattedNumber($uncheckedSensorLog->gust_kph)
+            . ' kph have been reported. Seek shelter immediately.';
           break;
 
         case 'Water Level':
-          $incidentReport->details = 'High Water Level Warning: Water level reaching level of '
-            . formattedNumber($uncheckedSensorLog->water_level) . ' have been reported. Seek shelter immediately.';
+          $incidentReport->details = 'High Water Level Warning: Water level reaching level of ' . formattedNumber($uncheckedSensorLog->water_level)
+            . ' have been reported. Seek shelter immediately.';
           break;
 
         case 'Rainfall':
@@ -197,12 +199,6 @@ class GenerateWeatherReport extends Command
               and avoid strenuous activity.';
           break;
 
-        case 'Altitude':
-          $incidentReport->details = 'Severe Weather Alert: A rapid drop in atmospheric pressure to '
-            . formattedNumber($uncheckedSensorLog->altitude) . ' mbars indicates the potential for 
-              severe weather, including strong winds, heavy rain, and thunderstorms. Seek shelter immediately.';
-          break;
-
         case 'Lightning Distance':
           $incidentReport->details = 'Lightning Alert: Lightning has been detected at a distance of '
             . formattedNumber($uncheckedSensorLog->lightning_distance) . ' km. Seek shelter immediately.';
@@ -226,11 +222,11 @@ class GenerateWeatherReport extends Command
           break;
       }
       $incidentReport->save();
-      $this->generateWeatherReportNotification($sensor, $reportType, $incidentReport->details);
+      $this->generateWeatherReportNotification($sensor, $reportType, trim(preg_replace('/\s+/', ' ', $incidentReport->details)));
 
       $this->info('Weather report generated successfully for ' . Str::lower($reportType) . '.');
     } else {
-      $this->info('Weather report has already existing report for ' . $reportType . ' for the last 30 minutes.');
+      $this->warn('Weather report has already existing report for ' . $reportType . ' for the last 30 minutes.');
     }
   }
 
@@ -258,5 +254,9 @@ class GenerateWeatherReport extends Command
     $notification->sensors()->attach($sensor);
 
     $this->sendNotification($notification);
+
+    $users = User::select('id', 'telegram_id')->whereIn('id', $this->getUserIds($notification))->get();
+
+    FacadesNotification::send($users, new NotificationNotification($notification));
   }
 }

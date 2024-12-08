@@ -20,7 +20,6 @@ class SensorLogController extends Controller
         $sensorLog->log_at = isset($data['log_at']) && strtotime($data['log_at']) ? $data['log_at'] : Carbon::now();
         $sensorLog->fill([
           'sensor_id' => $sensor->id,
-          'altitude' => $request->input('altitude'),
           'barometric_pressure' => $request->input('barometric_pressure'),
           'disturber_count' => $request->input('disturber_count'),
           'gust_kph' => $request->input('wind_gust'),
