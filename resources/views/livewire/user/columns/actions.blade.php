@@ -9,7 +9,7 @@
         </i>
     </a>
     
-    @if(auth()->user()->hasAnyRole(['Super']))
+    @if(auth()->user()->hasAnyRole(['Super Admin']))
         <a wire:click="$dispatch('openModal', { component: 'user.form', arguments: { userId: {{ $user->id }} } })"
             class="app-engage-btn app-engage-btn-toggle-off text-hover-primary p-0 me-3" title="Update user"
             data-bs-toggle="tooltip">

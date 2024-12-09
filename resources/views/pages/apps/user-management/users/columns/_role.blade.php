@@ -7,13 +7,13 @@
         </div>
     @endforeach
     <div class="d-flex d-inline-block align-items-center">
-        {{-- @if(auth()->user()->hasAnyRole(['Super Admin'])) --}}
+        @if(auth()->user()->hasAnyRole(['Super Admin']))
             <button
                 onclick="Livewire.dispatch('openModal', { component: 'user.attach-role', arguments: { userId: {{ $user->id }} } })"
                 type="button" class="badge badge-lg badge-light-primary d-block mb-2">
                 <i class="fa-solid fa-plus"></i>
                 Attach Role
             </button>
-        {{-- @endif --}}
+        @endif
     </div>
 </div>
