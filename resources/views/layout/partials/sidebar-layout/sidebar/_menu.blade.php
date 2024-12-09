@@ -195,28 +195,30 @@
                         </a>
                     </div>
 
-                    <div class="menu-item">
-                        <a class="menu-link {{ request()->routeIs('user-management.roles.*') ? 'active' : '' }}"
-                            href="{{ route('user-management.roles.index') }}">
-                            <span class="menu-bullet">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">Roles</span>
-                        </a>
-                    </div>
+                    
+                    @if(auth()->user()->hasAnyRole(['Super Admin']))
+                        <div class="menu-item">
+                            <a class="menu-link {{ request()->routeIs('user-management.roles.*') ? 'active' : '' }}"
+                                href="{{ route('user-management.roles.index') }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Roles</span>
+                            </a>
+                        </div>
 
-                    <div class="menu-item">
-                        <a class="menu-link {{ request()->routeIs('user-management.permissions.*') ? 'active' : '' }}"
-                            href="{{ route('user-management.permissions.index') }}">
-                            <span class="menu-bullet">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">Permissions</span>
-                        </a>
-                    </div>
+                        <div class="menu-item">
+                            <a class="menu-link {{ request()->routeIs('user-management.permissions.*') ? 'active' : '' }}"
+                                href="{{ route('user-management.permissions.index') }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Permissions</span>
+                            </a>
+                        </div>
+                    @endif
                 </div>
             </div>
-
         </div>
     </div>
 </div>
