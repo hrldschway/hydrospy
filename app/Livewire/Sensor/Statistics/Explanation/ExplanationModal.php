@@ -7,12 +7,10 @@ use LivewireUI\Modal\ModalComponent;
 class ExplanationModal extends ModalComponent
 {
     public $modalTitle;
-    public $maxWidth = '4xl';
 
-    public function mount($title, $maxWidth)
+    public function mount($title)
     {
         $this->modalTitle = $title;
-        $this->maxWidth = $maxWidth;
     }
 
     public static function modalMaxWidth(): string

@@ -1,4 +1,4 @@
-<div wire:poll="refresh">
+<div wire:poll.60s="refresh">
     @if($sensorLog)
         <div class="row mb-6">
             <div class="aws">
@@ -13,16 +13,22 @@
                                         No data
                                     @endif
                                 </span>
-                                <span wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Rainfall', maxWidth: '4xl'} })" 
-                                    class="aws-stats-item-details-title-sub cursor-pointer">
+                                <span class="aws-stats-item-details-title-sub">
                                     {{ $sensorLog->rainfall_label }}
                                 </span>
                             </div>
                             <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/e37c8f9e-d56b-4a7f-ae5a-b3b3f7711cbc/" alt="">
                         </div>
-                        <span class="aws-stats-item-label">
-                            Rainfall
-                        </span>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="aws-stats-item-label">
+                                Rainfall
+                            </span>
+                            <i wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Rainfall' } })" class="ki-duotone ki-information-4 fs-2 cursor-pointer">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                            </i>
+                        </div>
                     </div>
                     <div class="aws-stats-item">
                         <div class="aws-stats-item-details">
@@ -60,9 +66,16 @@
                             </div>
                             <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5c555ad0-b003-4f49-8f49-c639193b3476/" alt="">
                         </div>
-                        <span class="aws-stats-item-label">
-                            Wind Speed
-                        </span>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="aws-stats-item-label">
+                                Wind Speed
+                            </span>
+                            <i wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Wind Speed' } })" class="ki-duotone ki-information-4 fs-2 cursor-pointer">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                            </i>
+                        </div>
                     </div>
                     <div class="aws-stats-item">
                         <div class="aws-stats-item-details">
@@ -93,22 +106,22 @@
                                 </span>
                                 @switch($sensorLog->soil_moisture)
                                     @case($sensorLog->soil_moisture >= 0 && $sensorLog->soil_moisture <= 25)
-                                        <span wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Soil Moisture', maxWidth: '4xl'} })" class="aws-stats-item-details-title-sub text-xsmall cursor-pointer">
+                                        <span class="aws-stats-item-details-title-sub text-xsmall">
                                             Critical - Needs Water
                                         </span>
                                         @break
                                     @case($sensorLog->soil_moisture >= 26 && $sensorLog->soil_moisture <= 40)
-                                        <span wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Soil Moisture', maxWidth: '4xl'} })" class="aws-stats-item-details-title-sub text-nowrap cursor-pointer">
+                                        <span class="aws-stats-item-details-title-sub text-nowrap">
                                             Monitor Closely
                                         </span>
                                         @break
                                     @case($sensorLog->soil_moisture >= 41 && $sensorLog->soil_moisture <= 80)
-                                        <span wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Soil Moisture', maxWidth: '4xl'} })" class="aws-stats-item-details-title-sub cursor-pointer">
+                                        <span class="aws-stats-item-details-title-sub">
                                             Healthy Zone
                                         </span>
                                         @break
                                     @case($sensorLog->soil_moisture >= 81 && $sensorLog->soil_moisture <= 100)
-                                        <span wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Soil Moisture', maxWidth: '4xl'} })" class="aws-stats-item-details-title-sub text-small cursor-pointer">
+                                        <span class="aws-stats-item-details-title-sub text-small">
                                             Critical - Too Wet
                                         </span>
                                         @break
@@ -116,9 +129,16 @@
                             </div>
                             <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/da319abd-4cff-400c-bdef-640753e674f9/" alt="">
                         </div>
-                        <span class="aws-stats-item-label">
-                            Soil Moisture
-                        </span>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="aws-stats-item-label">
+                                Soil Moisture
+                            </span>
+                            <i wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Soil Moisture', maxWidth: '4xl'} })" class="ki-duotone ki-information-4 fs-2 cursor-pointer">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                            </i>
+                        </div>
                     </div>
                     <div class="aws-stats-item">
                         <div class="aws-stats-item-details">
@@ -293,6 +313,23 @@
                             Lightning Event Count
                         </span>
                     </div>
+                    <div class="aws-stats-blank bg-gray-500">
+                        {{-- <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->lightning_event_count != null)
+                                        {{ formattedNumber($sensorLog->lightning_event_count) }}
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b7e53c75-b24b-40c8-9ad7-4f53d3baf6dd/" alt="">
+                        </div>
+                        <span class="aws-stats-item-label">
+                            Lightning Event Count
+                        </span> --}}
+                    </div>
                 </div>
             </div>
         </div>
@@ -350,6 +387,14 @@
             columns: 5 21%;
             gap: 10px;
         }
+        .aws-stats-blank {
+            width: 19%;
+            background-color: #eee;
+            border-radius: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+        }
+
         .aws-stats-item {
             width: 19%;
             padding: 20px;

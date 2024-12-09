@@ -65,7 +65,7 @@
                         {{ $sensor->warranty }}
                     </td>
                 </tr>                              
-                <tr>                       
+                {{-- <tr>                       
                     <td style="width: 25%">
                         Features:
                     </td>    
@@ -77,7 +77,7 @@
                             </span>
                         </button>
                     </td>
-                </tr>     
+                </tr>      --}}
                 @if($sensor->type == App\Enums\SensorTypeEnum::AUTOMATED_WEATHER_STATION)             
                     <tr>                       
                         <td style="width: 25%">

@@ -1,4 +1,4 @@
-<div wire:poll="refresh">
+<div wire:poll.60s="refresh">
     <div class="d-flex flex-column justify-content-between h-100">
         <div class="d-flex align-items-center mb-3">
             <i class="fa-solid fa-cloud-sun-rain text-primary fs-4x ms-n1 me-3"></i>
@@ -40,9 +40,11 @@
                     {{ Carbon\Carbon::parse($latestAwsData->created_at)->format('l, h:i A') }}
                 @endif
             </span>
-            <span class="text-primary">
-                {{ $latestAwsData->sensor->code }}
-            </span>
+            <a href="{{ route('sensors.show', $latestAwsData->sensor->id) }}">
+                <span class="text-primary">
+                    {{ $latestAwsData->sensor->code }}
+                </span>
+            </a>
         </div>
     </div>
 </div>

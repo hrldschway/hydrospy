@@ -11,15 +11,15 @@ class AwsStats extends Component
 {
     public function getAwsStats()
     {
-        $isPinnedSensorId = Sensor::where('is_pinned', true)
+        $isPinnedSensor = Sensor::where('is_pinned', true)
             ->where('type', SensorTypeEnum::AUTOMATED_WEATHER_STATION)
-            ->first()->id;
+            ->first();
 
-        return SensorLog::whereHas('sensor', function ($query) use ($isPinnedSensorId) {
-            $query->when($isPinnedSensorId, function ($query) use ($isPinnedSensorId) {
-                $query->where('id', $isPinnedSensorId);
+        return SensorLog::whereHas('sensor', function ($query) use ($isPinnedSensor) {
+            $query->when($isPinnedSensor, function ($query) use ($isPinnedSensor) {
+                $query->where('id', $isPinnedSensor->id);
             })->where('type', SensorTypeEnum::AUTOMATED_WEATHER_STATION);
-        })->orderByDesc('created_at');
+        })->orderBy('date_installed');
     }
 
     public function refresh()

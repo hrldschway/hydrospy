@@ -7,13 +7,15 @@
                 </h3>
             </div>
             <div class="card-toolbar">
-                <span wire:click="$dispatch('openModal', { component: 'user.form', arguments: { userId: {{ $user->id }}} })"
-                    class="cursor-pointer me-3">
-                    <i class="ki-duotone ki-notepad-edit text-hover-primary fs-2x">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                </span>
+                @if(auth()->user()->hasAnyRole(['Super Admin']))
+                    <span wire:click="$dispatch('openModal', { component: 'user.form', arguments: { userId: {{ $user->id }}} })"
+                        class="cursor-pointer me-3">
+                        <i class="ki-duotone ki-notepad-edit text-hover-primary fs-2x">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                    </span>
+                @endif
                 @if ($user->profile_photo_path)
                     <a wire:click="confirmDeleteFile({{ $user->id }})" class="btn btn-sm btn-danger d-flex align-items-center">
                         Remove Photo
@@ -85,24 +87,26 @@
                                         {{ $user->address }}
                                     </td>
                                     <td class="text-end" style="width: 10%">
-                                        <button wire:click="$dispatch('openModal', { component: 'user.address-form', arguments: { userId: {{ $user->id }} } })" href="#" class="">
-                                            @if ($user->address == null)
-                                                <span class="menu-icon" data-kt-element="icon">
-                                                    <i class="ki-duotone ki-message-add fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                        <span class="path3"></span>
-                                                    </i>
-                                                </span>
-                                            @else
-                                                <span class="menu-icon" data-kt-element="icon">
-                                                    <i class="ki-duotone ki-message-edit fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
-                                                </span>
-                                            @endif
-                                        </button>
+                                        @if(auth()->user()->hasAnyRole(['Super Admin']))
+                                            <button wire:click="$dispatch('openModal', { component: 'user.address-form', arguments: { userId: {{ $user->id }} } })" href="#" class="">
+                                                @if ($user->address == null)
+                                                    <span class="menu-icon" data-kt-element="icon">
+                                                        <i class="ki-duotone ki-message-add fs-2">
+                                                            <span class="path1"></span>
+                                                            <span class="path2"></span>
+                                                            <span class="path3"></span>
+                                                        </i>
+                                                    </span>
+                                                @else
+                                                    <span class="menu-icon" data-kt-element="icon">
+                                                        <i class="ki-duotone ki-message-edit fs-2">
+                                                            <span class="path1"></span>
+                                                            <span class="path2"></span>
+                                                        </i>
+                                                    </span>
+                                                @endif
+                                            </button>
+                                        @endif
                                     </td>
                                 </tr>
                                 <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">

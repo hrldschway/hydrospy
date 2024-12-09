@@ -3,21 +3,21 @@
         <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
             <thead>
                 <th class="text-uppercase fw-bold text-muted">
-                    Message
+                    Date
                 </th>
                 <th class="text-uppercase fw-bold text-muted">
-                    Date
+                    Data
                 </th>
             </thead>
             <tbody>  
                 @foreach ($sensorLogs as $sensorLog)
                     <tr>
+                        <td class="text-nowrap">
+                            {{ date('F j, Y h:i:s A', strtotime($sensorLog->created_at)) }}    
+                        </td>    
                         <td>
                             {{ $sensorLog->message }}    
                         </td>  
-                        <td>
-                            {{ date('F j, Y h:i:s A', strtotime($sensorLog->created_at)) }}    
-                        </td>    
                     </tr>
                 @endforeach                
             </tbody>
