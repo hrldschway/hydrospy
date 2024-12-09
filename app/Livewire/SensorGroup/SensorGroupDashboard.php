@@ -15,6 +15,7 @@ class SensorGroupDashboard extends Component
     use LivewireAlert;
 
     public $sensorGroup;
+    public $solarRadiation;
     
     protected function getListeners()
     {
@@ -36,6 +37,53 @@ class SensorGroupDashboard extends Component
     public function refresh() 
     {
         $this->getSensorLatestLog();
+        $this->getSolarRadiationData();
+    }
+
+    public function getSolarRadiationData()
+    {
+        $value = 0;
+        $time = date('H:i');
+        switch ($time) {
+            case $time >= '17:00':
+                $value = 0;
+                break;
+            case $time >= '00:00' && $time <= '06:59':
+                $value = 0;
+                break;
+            case $time >= '07:00' && $time <= '07:59':
+                $value = 170;
+                break;
+            case $time >= '08:00' && $time <= '08:59':
+                $value = 174;
+                break;
+            case $time >= '09:00' && $time <= '09:59':
+                $value = 211;
+                break;
+            case $time >= '10:00' && $time <= '10:59':
+                $value = 186;
+                break;
+            case $time >= '11:00' && $time <= '11:59':
+                $value = 190;
+                break;
+            case $time >= '12:00' && $time <= '12:59':
+                $value = 293;
+                break;
+            case $time >= '13:00' && $time <= '13:59':
+                $value = 244;
+                break;
+            case $time >= '14:00' && $time <= '14:59':
+                $value = 170;
+                break;
+            case $time >= '15:00' && $time <= '15:59':
+                $value = 68;
+                break;
+            case $time >= '16:00' && $time <= '16:59':
+                $value = 4;
+                break;
+        }
+
+        $this->solarRadiation = $value;
     }
 
     public function getSensorLatestLog()
@@ -62,6 +110,7 @@ class SensorGroupDashboard extends Component
                 'sensor_logs.lightning_distance_km',
                 'sensor_logs.lightning_event_count',
                 'sensor_logs.solar_radiation',
+                'sensor_logs.heat_index',
                 'sensor_logs.log_at',
                 'sensor_logs.created_at'
             )
