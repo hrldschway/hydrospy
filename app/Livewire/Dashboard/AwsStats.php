@@ -19,7 +19,7 @@ class AwsStats extends Component
             $query->when($isPinnedSensor, function ($query) use ($isPinnedSensor) {
                 $query->where('id', $isPinnedSensor->id);
             })->where('type', SensorTypeEnum::AUTOMATED_WEATHER_STATION);
-        })->orderBy('date_installed');
+        })->orderByDesc('created_at');
     }
 
     public function refresh()
