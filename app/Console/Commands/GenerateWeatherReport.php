@@ -180,26 +180,26 @@ class GenerateWeatherReport extends Command
 
         case 'Barometric Pressure':
           $incidentReport->details = 'Rapid Pressure Drop Warning: A significant drop in barometric pressure to '
-            . formattedNumber($uncheckedSensorLog->barometric_pressure) . ' hPa may indicate incoming 
+            . formattedNumber($uncheckedSensorLog->barometric_pressure) . ' mbars may indicate incoming 
             severe weather. Please monitor weather updates and be prepared for potential storms.';
           break;
 
         case 'Sea Level Pressure':
           $incidentReport->details = 'Severe Weather Alert: Sea level pressure has reached '
-            . formattedNumber($uncheckedSensorLog->sea_level_pressure) . ' hPa, indicating the potential for 
+            . formattedNumber($uncheckedSensorLog->sea_level_pressure) . ' mbars, indicating the potential for 
             severe weather. Seek shelter immediately.';
           break;
 
         case 'Vapor Pressure':
           $incidentReport->details = 'Extreme Humidity Alert: Vapor pressure has reached '
-            . formattedNumber($uncheckedSensorLog->vapor_pressure) . 'hPa, creating extremely humid conditions. 
+            . formattedNumber($uncheckedSensorLog->vapor_pressure) . ', creating extremely humid conditions. 
               Heat-related illnesses are likely. Stay indoors in air-conditioned areas, drink plenty of fluids, 
               and avoid strenuous activity.';
           break;
 
         case 'Altitude':
           $incidentReport->details = 'Severe Weather Alert: A rapid drop in atmospheric pressure to '
-            . formattedNumber($uncheckedSensorLog->altitude) . ' hPa indicates the potential for 
+            . formattedNumber($uncheckedSensorLog->altitude) . ' mbars indicates the potential for 
               severe weather, including strong winds, heavy rain, and thunderstorms. Seek shelter immediately.';
           break;
 
