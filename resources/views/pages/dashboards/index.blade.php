@@ -9,21 +9,8 @@
     <div class="row g-5 g-xl-5 mb-5 mb-xl-5">
         <div class="col-md-4 mb-md-5 mb-xl-5">
             <div class="card card-flush bgi-no-repeat bgi-size-contain bgi-position-x-end h-md-50 mb-5 mb-xl-5" style="background-color: #F1416C;background-image:url('assets/media/patterns/vector-1.png')">
-                <div class="card-header pt-5">
-                    <div class="card-title d-flex flex-column">
-                        <span class="fs-2hx fw-bold text-white me-2 lh-1 ls-n2">{{ $totalSituationalReports }}</span>
-                        <span class="text-white opacity-75 pt-1 fw-semibold fs-6">Total Situational Reports (Last 7 Days)</span>
-                    </div>
-                </div>
-                <div class="card-body d-flex flex-column justify-content-end pt-0">
-                    <div class="d-flex align-items-center">
-                        <span class="fs-6 fw-bolder text-white d-block mb-2">Total Incident Reports: &nbsp;</span>
-                        <span class="fs-6 fw-bolder text-white d-block mb-2">{{ $totalIncidentReports }}</span>
-                    </div>
-                    <div class="d-flex align-items-center">
-                        <span class="fs-6 fw-bolder text-white d-block mb-2">Total Weather Reports: &nbsp;</span>
-                        <span class="fs-6 fw-bolder text-white d-block mb-2">{{ $totalWeatherReports }}</span>
-                    </div>
+                <div class="card-body">
+                    @livewire('dashboard.report-stats')
                 </div>
             </div>
 
