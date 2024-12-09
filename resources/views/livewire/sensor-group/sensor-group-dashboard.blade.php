@@ -184,11 +184,7 @@
                                 <div class="weather-stats-item-details">
                                     <div class="weather-stats-item-details-title">
                                         <span class="weather-stats-item-details-title-main">
-                                            @if($sensorLog && $sensorLog->solar_radiation != null)
-                                                {{ formattedNumber($sensorLog->solar_radiation) }}<span class="text-muted">W/m&sup2;</span>
-                                            @else
-                                                No data
-                                            @endif
+                                            {{ formattedNumber($solarRadiation) }}<span class="text-muted">W/m&sup2;</span>
                                         </span>
                                     </div>
                                     <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/b35cdce1-f8a8-4a59-a5d2-84cce372f8b9/" alt="">
