@@ -117,7 +117,7 @@
                                     <div class="weather-stats-item-details-title">
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->soil_moisture != null)
-                                                {{ formattedNumber($sensorLog->soil_moisture) }}
+                                                {{ formattedNumber($sensorLog->soil_moisture) }}<span class="text-muted">%</span>
                                             @else
                                                 No data
                                             @endif
@@ -198,7 +198,7 @@
                                     <div class="weather-stats-item-details-title">
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->lightning_distance_km != null)
-                                                {{ formattedNumber($sensorLog->lightning_distance_km) }}
+                                                {{ formattedNumber($sensorLog->lightning_distance_km) }}<span class="text-muted">km</span>
                                             @else
                                                 No data
                                             @endif
@@ -215,7 +215,7 @@
                                     <div class="weather-stats-item-details-title">
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->barometric_pressure != null)
-                                                {{ formattedNumber($sensorLog->barometric_pressure) }}
+                                                {{ formattedNumber($sensorLog->barometric_pressure) }}<span class="text-muted">hPa</span>
                                             @else
                                                 No data
                                             @endif
@@ -232,7 +232,7 @@
                                     <div class="weather-stats-item-details-title">
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->sea_level_pressure != null)
-                                                {{ formattedNumber($sensorLog->sea_level_pressure) }}
+                                                {{ formattedNumber($sensorLog->sea_level_pressure) }}<span class="text-muted">hPa</span>
                                             @else
                                                 No data
                                             @endif
@@ -249,7 +249,7 @@
                                     <div class="weather-stats-item-details-title">
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->vapor_pressure != null)
-                                                {{ formattedNumber($sensorLog->vapor_pressure) }}
+                                                {{ formattedNumber($sensorLog->vapor_pressure) }}<span class="text-muted">hPa</span>
                                             @else
                                                 No data
                                             @endif
@@ -350,7 +350,7 @@
         }
         
         .weather-stats-item-details-title-main {
-            font-size: 30px;
+            font-size: 25px;
             font-weight: bold;
         }
         
