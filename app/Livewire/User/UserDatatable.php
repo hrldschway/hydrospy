@@ -73,11 +73,11 @@ class UserDatatable extends DataTableComponent
         ->label(function ($row, Column $column) {
           return view('pages.apps.user-management.users.columns._user', ['user' => $row])->render();
         })->html(),
-      // Column::make('Role')
-      //   ->label(function ($row, Column $column) {
-      //     $roles = $row->roles()->select('name')->pluck('name');
-      //     return view('pages.apps.user-management.users.columns._role', ['user' => $row, 'roles' => $roles])->render();
-      //   })->html(),
+      Column::make('Role')
+        ->label(function ($row, Column $column) {
+          $roles = $row->roles()->select('name')->pluck('name');
+          return view('pages.apps.user-management.users.columns._role', ['user' => $row, 'roles' => $roles])->render();
+        })->html(),
       Column::make('Last Login')
         ->label(function ($row, Column $column) {
           return sprintf('<div class="badge badge-light fw-bold">%s</div>', $row->last_login_at ? $row->last_login_at->diffForHumans() : $row->updated_at->diffForHumans());
