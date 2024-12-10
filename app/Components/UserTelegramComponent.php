@@ -16,7 +16,7 @@ class UserTelegramComponent extends StepComponent
   public function stepInfo(): array
   {
     return [
-      'label' => 'Subscribe To Telegram',
+      'label' => 'Thank You!',
     ];
   }
 
