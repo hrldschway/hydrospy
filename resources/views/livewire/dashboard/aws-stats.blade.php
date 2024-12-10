@@ -40,11 +40,13 @@
                     {{ Carbon\Carbon::parse($latestAwsData->created_at)->format('l, h:i A') }}
                 @endif
             </span>
-            <a href="{{ route('sensors.show', $latestAwsData->sensor->id) }}">
-                <span class="text-primary">
-                    {{ $latestAwsData->sensor->code }}
-                </span>
-            </a>
+            @if ($latestAwsData)
+                <a href="{{ route('sensors.show', $latestAwsData->sensor->id) }}">
+                    <span class="text-primary">
+                        {{ $latestAwsData->sensor->code }}
+                    </span>
+                </a>
+            @endif
         </div>
     </div>
 </div>
