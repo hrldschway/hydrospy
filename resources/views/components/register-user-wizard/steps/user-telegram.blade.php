@@ -9,7 +9,7 @@
             You're now able to receive notifications from HydroSpy App
         </p>
         <div class="text-center">
-            <a href="{{ $telegramLink }}" target="_blank" class="btn btn-primary mb-2">
+            <a href="{{ $telegramLink }}" target="_blank" class="btn btn-primary sm:mb-2">
                 Subscribe to Telegram
             </a>
             <a href={{ route('index') }} class="btn btn-primary">
