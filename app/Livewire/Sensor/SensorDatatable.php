@@ -79,16 +79,19 @@ class SensorDatatable extends DataTableComponent
       Column::make('ID', 'id')->hideIf(true),
       Column::make('Code', 'code')->searchable()->sortable(),
       Column::make('Type', 'type'),
+      Column::make('Address')
+        ->label(function ($row, Column $column) {
+          return view('livewire.sensor.sensor-address', ['sensor' => $row])->render();
+        })->html(),
       Column::make('End User', 'end_user'),
       Column::make('Date Installed', 'date_installed')
         ->format(fn ($value, $row, Column $column) => '
             <div class="d-flex align-items-center">
-              <a>
-                  ' . date('F j, Y', strtotime($row->date_installed)) . '
+              <a class="text-nowrap text-uppercase">
+                  ' . date('M-d-Y', strtotime($row->date_installed)) . '
               </a>
             </div>
-      ')
-    ->html(),
+        ')->html(),
       Column::make('')
         ->label(function ($row, Column $column) {
           return view('livewire.sensor.sensor-datatable', ['sensor' => $row])->render();
