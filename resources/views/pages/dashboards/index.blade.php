@@ -133,7 +133,7 @@
     </div>
     <div class="row" style="height: 500px;">
         <div class="col-md-12">
-            <div class="card card-flush h-md-100" style="position: relative;">
+            <div class="card card-flush h-100" style="position: relative;">
                 @livewire('dashboard.map')
             </div>
         </div>
