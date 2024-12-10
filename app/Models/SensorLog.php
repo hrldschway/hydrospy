@@ -21,6 +21,8 @@ class SensorLog extends Model
     'gust_kph',
     'rainfall_mm',
     'rainfall_label',
+    'precipitation_percentage',
+    'precipitation_rate_mm_per_hour',
     'soil_moisture',
     'temperature',
     'humidity',
