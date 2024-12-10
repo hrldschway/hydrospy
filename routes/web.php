@@ -37,18 +37,6 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/map-fullscreen', [DashboardController::class, 'mapFullscreen'])->name('mapFullscreen');
   Route::get('/fullscreen-map/{modelType}/{modelId}', [DashboardController::class, 'fullscreenMap'])->name('fullscreenMap');
 
-  Route::name('provinces.')->group(function () {
-    Route::get('addresses/provinces', [AddressController::class, 'getProvinces'])->name('index');
-  });
-
-  Route::name('cities.')->group(function () {
-    Route::get('addresses/cities', [AddressController::class, 'getMunicipalities'])->name('index');
-  });
-
-  Route::name('barangays.')->group(function () {
-    Route::get('addresses/barangays', [AddressController::class, 'getBarangays'])->name('index');
-  });
-
   Route::name('notifications.')->group(function () {
     Route::get('notifications', [NotificationController::class, 'index'])->name('index');
     Route::get('notifications/{notification}', [NotificationController::class, 'show'])->name('show');
@@ -123,6 +111,18 @@ Route::middleware(['auth'])->group(function () {
 
 Route::name('public.')->group(function () {
   Route::get('hydrospy-app/register', [PublicController::class, 'registerAppUser'])->name('registerAppUser');
+
+  Route::name('provinces.')->group(function () {
+    Route::get('addresses/provinces', [AddressController::class, 'getProvinces'])->name('index');
+  });
+
+  Route::name('cities.')->group(function () {
+    Route::get('addresses/cities', [AddressController::class, 'getMunicipalities'])->name('index');
+  });
+
+  Route::name('barangays.')->group(function () {
+    Route::get('addresses/barangays', [AddressController::class, 'getBarangays'])->name('index');
+  });
 });
 
 Route::get('/error', function () {
