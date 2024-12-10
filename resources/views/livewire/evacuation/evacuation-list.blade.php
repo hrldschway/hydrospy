@@ -1,7 +1,7 @@
 <div class="card">
     <div class="card-header border-0 pt-6">
         <div class="card-title">
-            Evacuations
+            Evacuation Centers
         </div>
 
         <div class="card-toolbar">
@@ -9,7 +9,7 @@
                 <button onclick="Livewire.dispatch('openModal', { component: 'evacuation.evacuation-form-modal' })"
                     class="btn btn-light-primary">
                     {!! getIcon('plus', 'fs-2', '', 'i') !!}
-                    Add Evacuation
+                    Add Evacuation Center
                 </button>
             </div>
         </div>

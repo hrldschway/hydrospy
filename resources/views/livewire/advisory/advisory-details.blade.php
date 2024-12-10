@@ -51,20 +51,16 @@
                         </tr>
                         <tr class="py-3 fw-semibold border-bottom border-gray-300 fs-6">
                             <td class="lead align-middle" style="width: 20%">
-                                Is Visible?
+                                Published
                             </td>
                             <td>
-                                @if ($advisory->is_visible)
-                                    <i wire:click="uncheck({{ $advisory->id }})" data-title="Turn off visibility"
-                                        data-toggle="tooltip"
-                                        class="ki-duotone ki-check-square cursor-pointer fs-2x text-success">
+                                @if($advisory->is_visible)
+                                    <i wire:click="uncheck({{ $advisory->id }})" class="ki-duotone ki-toggle-on text-success fs-2x cursor-pointer">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                 @else
-                                    <i wire:click="check({{ $advisory->id }})" data-title="Turn on visibility"
-                                        data-toggle="tooltip"
-                                        class="ki-duotone ki-cross-square cursor-pointer fs-2x text-danger">
+                                    <i wire:click="check({{ $advisory->id }})" class="ki-duotone ki-toggle-off fs-2x cursor-pointer">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>

@@ -1,4 +1,4 @@
-<div wire:poll="refresh">
+<div wire:poll.60s="refresh">
     <div class="d-flex flex-column justify-content-between h-100">
         <div class="d-flex align-items-center mb-3">
             <i class="fa-solid fa-cloud-sun-rain text-primary fs-4x ms-n1 me-3"></i>
@@ -13,17 +13,6 @@
         </div>
 
         <div class="d-flex flex-column">
-            <div class="d-flex align-items-center mb-1">
-                <span class="text-gray-500">Precipitation:&nbsp;</span>
-                <span class="text-gray-800">
-                    @if ($latestAwsData)
-                        {{ formattedNumber($latestAwsData->barometric_pressure) }}
-                        <span class="text-gray-500">mbar</span>
-                    @else
-                        No Data
-                    @endif
-                </span>
-            </div>
             <div class="d-flex align-items-center mb-1">
                 <span class="text-gray-500">Humidity:&nbsp;</span>
                 <span class="text-gray-800">
@@ -51,6 +40,11 @@
                     {{ Carbon\Carbon::parse($latestAwsData->created_at)->format('l, h:i A') }}
                 @endif
             </span>
+            <a href="{{ route('sensors.show', $latestAwsData->sensor->id) }}">
+                <span class="text-primary">
+                    {{ $latestAwsData->sensor->code }}
+                </span>
+            </a>
         </div>
     </div>
 </div>

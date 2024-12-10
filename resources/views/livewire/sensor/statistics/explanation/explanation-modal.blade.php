@@ -13,6 +13,19 @@
     </div>
     <div class="card-body">
         @switch($modalTitle)
+            @case('Rainfall')
+                <span class="fs-6">
+                    The rain gauge uses a tipping bucket mechanism to measure rainfall.
+                    Each "tip" of the bucket corresponds to 0.2794 mm of rainfall. The 
+                    system counts the number of tips and calculates the total rainfall in 
+                    millimeters. This calibration is based on the physical design of the Sensor
+                    Weather Meter Kit. The output is measured in millimeters (mm), a global 
+                    standard for reporting rainfall, where 1mm equals 1 liter of water per 
+                    square meter. Incremental Rainfall is calculated as the difference between
+                    the current and previous readings, ensuring accurate update.
+                </span>
+                @break
+
             @case('Soil Moisture')
                 <div class="d-flex flex-column">
                     <span class="fs-4 fw-bolder mb-2">
@@ -133,17 +146,123 @@
                 </div>
                 @break
 
-            @case('Rainfall')
-                <span class="fs-6">
-                    The rain gauge uses a tipping bucket mechanism to measure rainfall.
-                    Each "tip" of the bucket corresponds to 0.2794 mm of rainfall. The 
-                    system counts the number of tips and calculates the total rainfall in 
-                    millimeters. This calibration is based on the physical design of the Sensor
-                    Weather Meter Kit. The output is measured in millimeters (mm), a global 
-                    standard for reporting rainfall, where 1mm equals 1 liter of water per 
-                    square meter. Incremental Rainfall is calculated as the difference between
-                    the current and previous readings, ensuring accurate update.
-                </span>
+            @case('Wind Speed')
+                <table class="table table-row-dashed align-middle gs-0 gy-3 my-0">
+                    <thead>
+                        <th class=" fw-bold text-muted">
+                            Wind Speed (kph)
+                        </th>
+                        <th class="text-uppercase fw-bold text-muted">
+                            Category
+                        </th>
+                    </thead>
+                    <tbody>  
+                        <tr>
+                            <td>
+                                Less than 1
+                            </td>
+                            <td>
+                                Calm
+                            </td>
+                        </tr>  
+                        <tr>
+                            <td>
+                                Less than or equal to 5
+                            </td>
+                            <td>
+                                Light Air
+                            </td>
+                        </tr>  
+                        <tr>
+                            <td>
+                                Less than or equal to 11
+                            </td>
+                            <td>
+                                Light Breeze
+                            </td>
+                        </tr>     
+                        <tr>
+                            <td>
+                                Less than or equal to 19
+                            </td>
+                            <td>
+                                Gentle Breeze
+                            </td>
+                        </tr>     
+                        <tr>
+                            <td>
+                                Less than or equal to 28
+                            </td>
+                            <td>
+                                Moderate Breeze
+                            </td>
+                        </tr>     
+                        <tr>
+                            <td>
+                                Less than or equal to 38
+                            </td>
+                            <td>
+                                Fresh Breeze
+                            </td>
+                        </tr>     
+                        <tr>
+                            <td>
+                                Less than or equal to 49
+                            </td>
+                            <td>
+                                Strong Breeze
+                            </td>
+                        </tr>     
+                        <tr>
+                            <td>
+                                Less than or equal to 61
+                            </td>
+                            <td>
+                                Near Gale
+                            </td>
+                        </tr>      
+                        <tr>
+                            <td>
+                                Less than or equal to 74
+                            </td>
+                            <td>
+                                Gale
+                            </td>
+                        </tr>       
+                        <tr>
+                            <td>
+                                Less than or equal to 88
+                            </td>
+                            <td>
+                                Severe Gale
+                            </td>
+                        </tr>       
+                        <tr>
+                            <td>
+                                Less than or equal to 102
+                            </td>
+                            <td>
+                                Storm
+                            </td>
+                        </tr>      
+                        <tr>
+                            <td>
+                                Less than or equal to 117
+                            </td>
+                            <td>
+                                Violent Storm
+                            </td>
+                        </tr>      
+                        <tr>
+                            <td>
+                                Greater than 117
+                            </td>
+                            <td>
+                                Hurricane Force
+                            </td>
+                        </tr>             
+                    </tbody>
+                </table>
                 @break
         
             @default

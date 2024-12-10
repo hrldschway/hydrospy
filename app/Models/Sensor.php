@@ -27,6 +27,7 @@ class Sensor extends Model
     'date_installed',
     'warranty',
     'features',
+    'is_pinned',
     'latitude',
     'longitude'
   ];
