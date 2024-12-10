@@ -34,6 +34,23 @@
                         <div class="aws-stats-item-details">
                             <div class="aws-stats-item-details-title">
                                 <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->precipitation_percentage != null)
+                                        {{ formattedNumber($sensorLog->precipitation_percentage) }}<span class="text-muted">%</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/6a77366f-ffd0-4a4d-8da5-a95df94618d4/" alt="">
+                        </div>
+                        <span class="aws-stats-item-label">
+                            Precipitation
+                        </span>
+                    </div>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->wind_direction_degrees != null)
                                         {{ formattedNumber($sensorLog->wind_direction_degrees) }}<span class="text-muted">&deg;</span>
                                     @else
@@ -98,52 +115,6 @@
                         <div class="aws-stats-item-details">
                             <div class="aws-stats-item-details-title">
                                 <span class="aws-stats-item-details-title-main">
-                                    @if($sensorLog && $sensorLog->soil_moisture != null)
-                                        {{ formattedNumber($sensorLog->soil_moisture) }}<span class="text-muted">%</span>
-                                    @else
-                                        No data
-                                    @endif
-                                </span>
-                                @switch($sensorLog->soil_moisture)
-                                    @case($sensorLog->soil_moisture >= 0 && $sensorLog->soil_moisture <= 25)
-                                        <span class="aws-stats-item-details-title-sub text-xsmall">
-                                            Critical - Needs Water
-                                        </span>
-                                        @break
-                                    @case($sensorLog->soil_moisture >= 26 && $sensorLog->soil_moisture <= 40)
-                                        <span class="aws-stats-item-details-title-sub text-nowrap">
-                                            Monitor Closely
-                                        </span>
-                                        @break
-                                    @case($sensorLog->soil_moisture >= 41 && $sensorLog->soil_moisture <= 80)
-                                        <span class="aws-stats-item-details-title-sub">
-                                            Healthy Zone
-                                        </span>
-                                        @break
-                                    @case($sensorLog->soil_moisture >= 81 && $sensorLog->soil_moisture <= 100)
-                                        <span class="aws-stats-item-details-title-sub text-small">
-                                            Critical - Too Wet
-                                        </span>
-                                        @break
-                                @endswitch
-                            </div>
-                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/da319abd-4cff-400c-bdef-640753e674f9/" alt="">
-                        </div>
-                        <div class="d-flex justify-content-between align-items-end">
-                            <span class="aws-stats-item-label">
-                                Soil Moisture
-                            </span>
-                            <i wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Soil Moisture', maxWidth: '4xl'} })" class="ki-duotone ki-information-4 fs-2 cursor-pointer">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                                <span class="path3"></span>
-                            </i>
-                        </div>
-                    </div>
-                    <div class="aws-stats-item">
-                        <div class="aws-stats-item-details">
-                            <div class="aws-stats-item-details-title">
-                                <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->temperature != null)
                                         {{ formattedNumber($sensorLog->temperature) }}<span class="text-muted">&deg;C</span>
                                     @else
@@ -190,9 +161,16 @@
                             </div>
                             <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/75bac159-fa7e-4998-8737-22cbdbf31ef8/" alt="">
                         </div>
-                        <span class="aws-stats-item-label">
-                            Heat Index
-                        </span>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="aws-stats-item-label">
+                                Heat Index
+                            </span>
+                            <i wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Heat Index' } })" class="ki-duotone ki-information-4 fs-2 cursor-pointer">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                            </i>
+                        </div>
                     </div>
                     <div class="aws-stats-item">
                         <div class="aws-stats-item-details">
@@ -206,6 +184,138 @@
                         <span class="aws-stats-item-label">
                             Solar Radiation
                         </span>
+                    </div>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->soil_moisture != null)
+                                        {{ formattedNumber($sensorLog->soil_moisture) }}<span class="text-muted">%</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                                @switch($sensorLog->soil_moisture)
+                                    @case($sensorLog->soil_moisture >= 0 && $sensorLog->soil_moisture <= 25)
+                                        <span class="aws-stats-item-details-title-sub text-xsmall">
+                                            Critical - Needs Water
+                                        </span>
+                                        @break
+                                    @case($sensorLog->soil_moisture >= 26 && $sensorLog->soil_moisture <= 40)
+                                        <span class="aws-stats-item-details-title-sub text-nowrap">
+                                            Monitor Closely
+                                        </span>
+                                        @break
+                                    @case($sensorLog->soil_moisture >= 41 && $sensorLog->soil_moisture <= 80)
+                                        <span class="aws-stats-item-details-title-sub">
+                                            Healthy Zone
+                                        </span>
+                                        @break
+                                    @case($sensorLog->soil_moisture >= 81 && $sensorLog->soil_moisture <= 100)
+                                        <span class="aws-stats-item-details-title-sub text-small">
+                                            Critical - Too Wet
+                                        </span>
+                                        @break
+                                @endswitch
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/da319abd-4cff-400c-bdef-640753e674f9/" alt="">
+                        </div>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="aws-stats-item-label">
+                                Soil Moisture
+                            </span>
+                            <i wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Soil Moisture' } })" class="ki-duotone ki-information-4 fs-2 cursor-pointer">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                            </i>
+                        </div>
+                    </div>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->barometric_pressure != null)
+                                        {{ formattedNumber($sensorLog->barometric_pressure) }}<span class="text-muted">hPa</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                                
+                                <span class="aws-stats-item-details-title-sub">
+                                    @if ($sensorLog->barometric_pressure > 1020)
+                                        <span class="text-xxsmall">Fair Weather (Clear Skies)</span>
+                                    @elseif ($sensorLog->barometric_pressure > 1010 && $sensorLog->barometric_pressure <= 1020)
+                                        <span class="text-xsmall">Mostly Clear or Mild</span>
+                                    @elseif ($sensorLog->barometric_pressure > 1000 && $sensorLog->barometric_pressure <= 1010)
+                                        <span class="text-xsmall">Cloudy or Unsettled</span>
+                                    @elseif ($sensorLog->barometric_pressure > 990 && $sensorLog->barometric_pressure <= 1000)
+                                        <span class="text-xxsmall">Rainy or Stormy Weather</span>
+                                    @else
+                                        <span class="text-xsmall">Severe Storm Warning</span>
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/9db71a54-1a47-43b5-ad9a-ad7877b5b410/" alt="">
+                        </div>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="aws-stats-item-label text-medium">
+                                Barometric Pressure
+                            </span>
+                            <i wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Barometric Pressure' } })" class="ki-duotone ki-information-4 fs-2 cursor-pointer">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                            </i>
+                        </div>
+                    </div>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->sea_level_pressure != null)
+                                        {{ formattedNumber($sensorLog->sea_level_pressure) }}<span class="text-muted">hPa</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/21a001c2-5f8a-4d86-8b43-2019c2929855/" alt="">
+                        </div>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="aws-stats-item-label">
+                                Sea Level Pressure
+                            </span>
+                            <i wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Sea Level Pressure' } })" class="ki-duotone ki-information-4 fs-2 cursor-pointer">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                            </i>
+                        </div>
+                    </div>
+                    <div class="aws-stats-item">
+                        <div class="aws-stats-item-details">
+                            <div class="aws-stats-item-details-title">
+                                <span class="aws-stats-item-details-title-main">
+                                    @if($sensorLog && $sensorLog->vapor_pressure != null)
+                                        {{ formattedNumber($sensorLog->vapor_pressure) }}<span class="text-muted">hPa</span>
+                                    @else
+                                        No data
+                                    @endif
+                                </span>
+                            </div>
+                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/7f8352ee-4727-439c-87a1-891ee90bd86e/" alt="">
+                        </div>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <span class="aws-stats-item-label">
+                                Vapor Pressure
+                            </span>
+                            <i wire:click="$dispatch('openModal', { component: 'sensor.statistics.explanation.explanation-modal', arguments: { title: 'Vapor Pressure' } })" class="ki-duotone ki-information-4 fs-2 cursor-pointer">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                                <span class="path3"></span>
+                            </i>
+                        </div>
                     </div>
                     <div class="aws-stats-item">
                         <div class="aws-stats-item-details">
@@ -228,78 +338,6 @@
                         <div class="aws-stats-item-details">
                             <div class="aws-stats-item-details-title">
                                 <span class="aws-stats-item-details-title-main">
-                                    @if($sensorLog && $sensorLog->barometric_pressure != null)
-                                        {{ formattedNumber($sensorLog->barometric_pressure) }}<span class="text-muted">hPa</span>
-                                    @else
-                                        No data
-                                    @endif
-                                </span>
-                                
-                                <span class="aws-stats-item-details-title-sub">
-                                    &nbsp;
-                                </span>
-                            </div>
-                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/9db71a54-1a47-43b5-ad9a-ad7877b5b410/" alt="">
-                        </div>
-                        <span class="aws-stats-item-label">
-                            Barometric Pressure
-                        </span>
-                    </div>
-                    <div class="aws-stats-item">
-                        <div class="aws-stats-item-details">
-                            <div class="aws-stats-item-details-title">
-                                <span class="aws-stats-item-details-title-main">
-                                    @if($sensorLog && $sensorLog->sea_level_pressure != null)
-                                        {{ formattedNumber($sensorLog->sea_level_pressure) }}<span class="text-muted">hPa</span>
-                                    @else
-                                        No data
-                                    @endif
-                                </span>
-                            </div>
-                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/21a001c2-5f8a-4d86-8b43-2019c2929855/" alt="">
-                        </div>
-                        <span class="aws-stats-item-label">
-                            Sea Level Pressure
-                        </span>
-                    </div>
-                    <div class="aws-stats-item">
-                        <div class="aws-stats-item-details">
-                            <div class="aws-stats-item-details-title">
-                                <span class="aws-stats-item-details-title-main">
-                                    @if($sensorLog && $sensorLog->vapor_pressure != null)
-                                        {{ formattedNumber($sensorLog->vapor_pressure) }}<span class="text-muted">hPa</span>
-                                    @else
-                                        No data
-                                    @endif
-                                </span>
-                            </div>
-                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/7f8352ee-4727-439c-87a1-891ee90bd86e/" alt="">
-                        </div>
-                        <span class="aws-stats-item-label">
-                            Vapor Pressure
-                        </span>
-                    </div>
-                    {{-- <div class="aws-stats-item">
-                        <div class="aws-stats-item-details">
-                            <div class="aws-stats-item-details-title">
-                                <span class="aws-stats-item-details-title-main">
-                                    @if($sensorLog && $sensorLog->altitude != null)
-                                        {{ formattedNumber($sensorLog->altitude) }}
-                                    @else
-                                        No data
-                                    @endif
-                                </span>
-                            </div>
-                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/23e0cf27-f9d0-4945-a8b9-f52cfd9b4246/" alt="">
-                        </div>
-                        <span class="aws-stats-item-label">
-                            Altitude
-                        </span>
-                    </div> --}}
-                    <div class="aws-stats-item">
-                        <div class="aws-stats-item-details">
-                            <div class="aws-stats-item-details-title">
-                                <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->lightning_event_count != null)
                                         {{ formattedNumber($sensorLog->lightning_event_count) }}
                                     @else
@@ -312,23 +350,6 @@
                         <span class="aws-stats-item-label">
                             Lightning Event Count
                         </span>
-                    </div>
-                    <div class="aws-stats-blank bg-gray-500">
-                        {{-- <div class="aws-stats-item-details">
-                            <div class="aws-stats-item-details-title">
-                                <span class="aws-stats-item-details-title-main">
-                                    @if($sensorLog && $sensorLog->lightning_event_count != null)
-                                        {{ formattedNumber($sensorLog->lightning_event_count) }}
-                                    @else
-                                        No data
-                                    @endif
-                                </span>
-                            </div>
-                            <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b7e53c75-b24b-40c8-9ad7-4f53d3baf6dd/" alt="">
-                        </div>
-                        <span class="aws-stats-item-label">
-                            Lightning Event Count
-                        </span> --}}
                     </div>
                 </div>
             </div>
@@ -409,7 +430,7 @@
         .aws-stats-item-details {
             width: 100%;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
             margin-bottom: 10px;
         }
@@ -440,12 +461,19 @@
             text-overflow: ellipsis;
         }
 
+        .text-medium {
+            font-size: 12px !important;
+        }
+
         .text-small {
             font-size: 11px !important;
         }
 
         .text-xsmall {
             font-size: 10px !important;
+        }
+        .text-xxsmall {
+            font-size: 9px !important;
         }
     </style>
 </div>
