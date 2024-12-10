@@ -29,7 +29,7 @@ class AwsStats extends Component
 
     public function render()
     {
-        $latestAwsData = $this->getAwsStats()->first();
+        $latestAwsData = $this->getAwsStats()->with('sensor')->first();
 
         return view('livewire.dashboard.aws-stats', compact('latestAwsData'));
     }
