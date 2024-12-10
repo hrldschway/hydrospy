@@ -29,6 +29,8 @@ class SensorLogController extends Controller
           'lightning_distance_km' => $request->input('lightning_distance'),
           'message' => json_encode($request->all()),
           'noise_count' => $request->input('noise_count'),
+          'precipitation_rate_mm_per_hour' => $request->input('precipitation_rate_mm_per_hour'),
+          'precipitation_percentage' => $request->input('precipitation_percentage'),
           'rainfall_label' => $request->input('rainfall_label'),
           'rainfall_mm' => $request->input('rainfall_mm'),
           'sea_level_pressure' => $request->input('sea_level_pressure'),
