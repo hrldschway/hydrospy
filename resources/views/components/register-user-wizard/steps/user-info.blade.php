@@ -1,14 +1,8 @@
 <div>
     @include('components.register-user-wizard.navigation')
 
-    <form class="form w-100" wire:submit="register">
+    <form class="form w-100 mt-8" wire:submit="register">
         @csrf
-        <div class="text-start mb-5">
-            <h1 class="text-gray-900 fs-3qx fw-bolder">
-                Register User
-            </h1>
-        </div>
-
         <div class="fv-row mb-8">
             <input wire:model="name" type="text" placeholder="Name" name="name" autocomplete="off"
                 class="form-control bg-transparent @if ($errors->has('name')) is-invalid @endif" required />
