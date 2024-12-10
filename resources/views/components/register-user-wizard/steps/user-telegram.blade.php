@@ -12,6 +12,9 @@
             <a href="{{ $telegramLink }}" target="_blank" class="btn btn-primary">
                 Subscribe to Telegram
             </a>
+            <a href={{ route('index') }} class="btn btn-primary">
+                <i class="fa fa-home"></i>Go Home
+            </a>
         </div>
     </div>
 </div>
