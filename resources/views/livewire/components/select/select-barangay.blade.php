@@ -34,7 +34,7 @@
                     minimumResultsForSearch: 3,
                     dropdownParent: $('#' + @this.get('dropdownParent')),
                     ajax: {
-                        url: "{{ route('barangays.index') }}",
+                        url: "{{ route('public.barangays.index') }}",
                         data: function(params) {
                             var query = {
                                 search: params.term,
