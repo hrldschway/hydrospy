@@ -16,6 +16,7 @@ class Kernel extends ConsoleKernel
   protected function schedule(Schedule $schedule)
   {
     $schedule->command('weather-report:generate')->everyFiveSeconds();
+    $schedule->command('notification:send')->everyMinute();
     $schedule->command('telegram:get-updates')->everyFiveSeconds();
   }
 
