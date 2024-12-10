@@ -1,4 +1,4 @@
-<div wire:poll.60s="refresh">
+<div wire:poll="refresh">
     <div class="d-flex flex-column justify-content-between h-100">
         <div class="d-flex align-items-center mb-3">
             <i class="fa-solid fa-cloud-sun-rain text-primary fs-4x ms-n1 me-3"></i>
