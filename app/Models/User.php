@@ -25,6 +25,7 @@ class User extends Authenticatable implements MustVerifyEmail
    * @var array<int, string>
    */
   protected $fillable = [
+    'pinned_sensor_id',
     'street',
     'barangay_id',
     'city_id',
@@ -112,5 +113,10 @@ class User extends Authenticatable implements MustVerifyEmail
   public function routeNotificationForTelegram()
   {
     return $this->telegram_id;
+  }
+
+  public function sensor()
+  {
+    return $this->belongsTo(Sensor::class);
   }
 }
