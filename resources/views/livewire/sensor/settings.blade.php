@@ -33,7 +33,7 @@
                         </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->wind_speed_kph) }} <span class="text-muted">kph</span>
+                            {{ formattedNumber($sensorSetting->wind_speed_kph) }}<span class="text-muted">kph</span>
                         </td>
                         <td class="text-end">
                         <div class="w-100 d-flex align-items-center justify-content-end pe-3">
@@ -56,7 +56,7 @@
                         </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->gust_kph) }} <span class="text-muted">kph</span>
+                            {{ formattedNumber($sensorSetting->gust_kph) }}<span class="text-muted">kph</span>
                         </td>
                         <td class="text-end">
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
@@ -79,11 +79,34 @@
                         </td>     
 
                         <td>
-                            {{ formattedNumber($sensorSetting->rainfall_mm) }} <span class="text-muted">mm</span>
+                            {{ formattedNumber($sensorSetting->rainfall_mm) }}<span class="text-muted">mm</span>
                         </td>
                         <td class="text-end">
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
                                 <a wire:click="$dispatch('openModal', { component: 'sensor-setting.sensor-setting-form-modal', arguments: { sensorSettingId: {{ $sensorSetting->id }}, column: 'rainfall_mm'} })"
+                                    class="app-engage-btn app-engage-btn-toggle-off text-hover-primary p-0" 
+                                    title="Update threshold" data-bs-toggle="tooltip">			
+                                    <i class="ki-duotone ki-notepad-edit fs-1 cursor-pointer">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>			
+                                </a>
+                            </div>
+                        </td>
+                    </tr>                    
+                @endif
+                @if ($sensorSetting->precipitation_percentage)              
+                    <tr>                       
+                        <td style="width: 25%">
+                            PRECIPITATION:
+                        </td>     
+
+                        <td>
+                            {{ formattedNumber($sensorSetting->precipitation_percentage) }}<span class="text-muted">%</span>
+                        </td>
+                        <td class="text-end">
+                            <div class="w-100 d-flex align-items-center justify-content-end pe-3">
+                                <a wire:click="$dispatch('openModal', { component: 'sensor-setting.sensor-setting-form-modal', arguments: { sensorSettingId: {{ $sensorSetting->id }}, column: 'precipitation_percentage'} })"
                                     class="app-engage-btn app-engage-btn-toggle-off text-hover-primary p-0" 
                                     title="Update threshold" data-bs-toggle="tooltip">			
                                     <i class="ki-duotone ki-notepad-edit fs-1 cursor-pointer">
@@ -102,7 +125,7 @@
                         </td>     
 
                         <td>
-                            {{ formattedNumber($sensorSetting->soil_moisture) }}
+                            {{ formattedNumber($sensorSetting->soil_moisture) }}<span class="text-muted">%</span>
                         </td>
                         <td class="text-end">
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
@@ -125,7 +148,7 @@
                         </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->temperature) }} <span class="text-muted">°C</span>
+                            {{ formattedNumber($sensorSetting->temperature) }}<span class="text-muted">°C</span>
                         </td>
                         <td class="text-end">
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
@@ -148,7 +171,7 @@
                         </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->humidity) }}
+                            {{ formattedNumber($sensorSetting->humidity) }}<span class="text-muted">%</span>
                         </td>
                         <td class="text-end"> 
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
@@ -171,7 +194,7 @@
                         </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->barometric_pressure) }}
+                            {{ formattedNumber($sensorSetting->barometric_pressure) }}<span class="text-muted">hPa</span>
                         </td>
                         <td class="text-end"> 
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
@@ -194,7 +217,7 @@
                     </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->sea_level_pressure) }}
+                            {{ formattedNumber($sensorSetting->sea_level_pressure) }}<span class="text-muted">hPa</span>
                         </td>
                         <td class="text-end"> 
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
@@ -217,34 +240,11 @@
                         </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->vapor_pressure) }}
+                            {{ formattedNumber($sensorSetting->vapor_pressure) }}<span class="text-muted">hPa</span>
                         </td>
                         <td class="text-end"> 
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
                                 <a wire:click="$dispatch('openModal', { component: 'sensor-setting.sensor-setting-form-modal', arguments: { sensorSettingId: {{ $sensorSetting->id }}, column: 'vapor_pressure'} })"
-                                    class="app-engage-btn app-engage-btn-toggle-off text-hover-primary p-0" 
-                                    title="Update threshold" data-bs-toggle="tooltip">			
-                                    <i class="ki-duotone ki-notepad-edit fs-1 cursor-pointer">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>			
-                                </a>
-                            </div>
-                        </td>
-                    </tr> 
-                @endif
-                @if ($sensorSetting->altitude)              
-                    <tr>                       
-                        <td style="width: 25%">
-                            Altitude:
-                        </td>    
-
-                        <td>
-                            {{ formattedNumber($sensorSetting->altitude) }}
-                        </td>
-                        <td class="text-end"> 
-                            <div class="w-100 d-flex align-items-center justify-content-end pe-3">
-                                <a wire:click="$dispatch('openModal', { component: 'sensor-setting.sensor-setting-form-modal', arguments: { sensorSettingId: {{ $sensorSetting->id }}, column: 'altitude'} })"
                                     class="app-engage-btn app-engage-btn-toggle-off text-hover-primary p-0" 
                                     title="Update threshold" data-bs-toggle="tooltip">			
                                     <i class="ki-duotone ki-notepad-edit fs-1 cursor-pointer">
@@ -263,7 +263,7 @@
                         </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->lightning_distance_km) }} <span class="text-muted">km</span>
+                            {{ formattedNumber($sensorSetting->lightning_distance_km) }}<span class="text-muted">km</span>
                         </td>
                         <td class="text-end"> 
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
@@ -309,7 +309,7 @@
                         </td>    
 
                         <td>
-                            {{ formattedNumber($sensorSetting->heat_index) }} <span class="text-muted">°C</span>
+                            {{ formattedNumber($sensorSetting->heat_index) }}<span class="text-muted">°C</span>
                         </td>
                         <td class="text-end"> 
                             <div class="w-100 d-flex align-items-center justify-content-end pe-3">
