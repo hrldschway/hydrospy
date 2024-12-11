@@ -90,4 +90,9 @@ class Sensor extends Model
   {
     static::addGlobalScope(new AddressScope);
   }
+
+  public function user()
+  {
+    return $this->hasOne(User::class);
+  }
 }

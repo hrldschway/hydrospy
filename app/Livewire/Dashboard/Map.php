@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Dashboard;
 
+use App\Models\Sensor;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
@@ -21,7 +22,7 @@ class Map extends Component
     {
         $this->sensors = $this->getSensors()->get();
         $this->incidentReports = $this->getIncidentReports()->get();
-        $this->sensor = $this->getSensors()->first();
+        $this->sensor = $this->getSensor()->first();
         $this->irIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ff003d&icon=exclamation&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
         $this->wrIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23ff003d&icon=cloud&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
         $this->awsIcon = 'https://api.geoapify.com/v1/icon/?type=material&color=%23538cd7&icon=cloud-sun-rain&iconType=awesome&apiKey=046c8912f4d542b8ba1ed307abd46028';
@@ -35,6 +36,35 @@ class Map extends Component
         $query = DB::table('sensors')
                 ->select('code', 'type', 'latitude', 'longitude')
                 ->orderBy('date_installed');
+
+        if ($user->barangay_id != null) {
+            $query->where('barangay_id', $user->barangay_id)
+                ->where('city_id', $user->city_id)
+                ->where('province_id', $user->province_id);
+        }
+
+        if ($user->city_id != null && $user->barangay_id == null) {
+            $query->where('city_id', $user->city_id)
+                ->where('province_id', $user->province_id);
+        }
+
+        if ($user->province_id != null && $user->city_id == null && $user->barangay_id == null) {
+            $query->where('province_id', $user->province_id);
+        }
+
+        return $query;
+    }
+
+    public function getSensor()
+    {
+        $user = Auth::user();
+        $query = DB::table('sensors')
+                ->select('code', 'type', 'latitude', 'longitude')
+                ->orderBy('date_installed');
+
+        if ($user->pinned_sensor_id) {
+            $query->where('id', $user->pinned_sensor_id);
+        }
 
         if ($user->barangay_id != null) {
             $query->where('barangay_id', $user->barangay_id)

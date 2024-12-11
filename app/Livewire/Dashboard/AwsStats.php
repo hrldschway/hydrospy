@@ -3,7 +3,6 @@
 namespace App\Livewire\Dashboard;
 
 use App\Enums\SensorTypeEnum;
-use App\Models\Sensor;
 use App\Models\SensorLog;
 use Livewire\Component;
 
@@ -11,13 +10,11 @@ class AwsStats extends Component
 {
     public function getAwsStats()
     {
-        $isPinnedSensor = Sensor::where('is_pinned', true)
-            ->where('type', SensorTypeEnum::AUTOMATED_WEATHER_STATION)
-            ->first();
+        $isPinnedSensorId = auth()->user()->pinned_sensor_id;
 
-        return SensorLog::whereHas('sensor', function ($query) use ($isPinnedSensor) {
-            $query->when($isPinnedSensor, function ($query) use ($isPinnedSensor) {
-                $query->where('id', $isPinnedSensor->id);
+        return SensorLog::whereHas('sensor', function ($query) use ($isPinnedSensorId) {
+            $query->when($isPinnedSensorId, function ($query) use ($isPinnedSensorId) {
+                $query->where('id', $isPinnedSensorId);
             })->where('type', SensorTypeEnum::AUTOMATED_WEATHER_STATION);
         })->orderByDesc('created_at');
     }

@@ -39,7 +39,6 @@ class GenerateReportTypes extends Command
             'Barometric Pressure',
             'Sea Level Pressure',
             'Vapor Pressure',
-            'Altitude',
             'Lightning Distance',
             'Lightning Event Count',
             'Solar Radiation',
