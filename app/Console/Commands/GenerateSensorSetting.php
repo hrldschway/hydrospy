@@ -28,7 +28,7 @@ class GenerateSensorSetting extends Command
      */
     public function handle()
     {
-        $sensors = Sensor::select('id', 'type')->whereDoesntHave('sensorSetting')->get();
+    $sensors = Sensor::select('id', 'type')->whereDoesntHave('sensorSetting')->get();
 
         if ($sensors->isEmpty()) {
             $this->info('No sensors found to generate settings for.');

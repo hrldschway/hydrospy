@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class SensorSetting extends Model
 {
-    use HasFactory;
+  use HasFactory;
 
     protected $fillable = [
         'sensor_id',

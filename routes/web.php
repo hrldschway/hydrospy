@@ -11,6 +11,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EvacuationController;
 use App\Http\Controllers\IncidentReportController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PublicController;
 use App\Http\Controllers\SensorController;
 use App\Http\Controllers\SensorGroupController;
 use App\Http\Controllers\TextMessageController;
@@ -35,18 +36,6 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
   Route::get('/map-fullscreen', [DashboardController::class, 'mapFullscreen'])->name('mapFullscreen');
   Route::get('/fullscreen-map/{modelType}/{modelId}', [DashboardController::class, 'fullscreenMap'])->name('fullscreenMap');
-
-  Route::name('provinces.')->group(function () {
-    Route::get('addresses/provinces', [AddressController::class, 'getProvinces'])->name('index');
-  });
-
-  Route::name('cities.')->group(function () {
-    Route::get('addresses/cities', [AddressController::class, 'getMunicipalities'])->name('index');
-  });
-
-  Route::name('barangays.')->group(function () {
-    Route::get('addresses/barangays', [AddressController::class, 'getBarangays'])->name('index');
-  });
 
   Route::name('notifications.')->group(function () {
     Route::get('notifications', [NotificationController::class, 'index'])->name('index');
@@ -117,6 +106,22 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('/user-management/users', UserManagementController::class);
     Route::resource('/user-management/roles', RoleManagementController::class);
     Route::resource('/user-management/permissions', PermissionManagementController::class);
+  });
+});
+
+Route::name('public.')->group(function () {
+  Route::get('hydrospy-app/register', [PublicController::class, 'registerAppUser'])->name('registerAppUser');
+
+  Route::name('provinces.')->group(function () {
+    Route::get('addresses/provinces', [AddressController::class, 'getProvinces'])->name('index');
+  });
+
+  Route::name('cities.')->group(function () {
+    Route::get('addresses/cities', [AddressController::class, 'getMunicipalities'])->name('index');
+  });
+
+  Route::name('barangays.')->group(function () {
+    Route::get('addresses/barangays', [AddressController::class, 'getBarangays'])->name('index');
   });
 });
 
