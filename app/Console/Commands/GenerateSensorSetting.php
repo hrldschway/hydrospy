@@ -46,13 +46,13 @@ class GenerateSensorSetting extends Command
                     $sensorSetting->wind_speed_kph = 20;
                     $sensorSetting->gust_kph = 20;
                     $sensorSetting->rainfall_mm = 25;
+                    $sensorSetting->precipitation_percentage = 50;
                     $sensorSetting->soil_moisture = 30;
                     $sensorSetting->temperature = 34;
                     $sensorSetting->humidity = 70;
                     $sensorSetting->barometric_pressure = 1013;
                     $sensorSetting->sea_level_pressure = 1013;
                     $sensorSetting->vapor_pressure = 20;
-                    $sensorSetting->altitude = 20;
                     $sensorSetting->lightning_distance_km = 2;
                     $sensorSetting->lightning_event_count = 4;
                     $sensorSetting->solar_radiation = 1000;
