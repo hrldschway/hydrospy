@@ -85,7 +85,7 @@
                         </td>    
 
                         <td>
-                            @if($sensor->is_pinned)
+                            @if(auth()->user()->pinned_sensor_id == $sensor->id)
                                 <i wire:click="unpin({{ $sensor->id }})" class="ki-duotone ki-toggle-on text-success fs-2x cursor-pointer">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
