@@ -3,6 +3,7 @@
 namespace App\Livewire\Sensor;
 
 use App\Models\Sensor;
+use App\Models\User;
 use Illuminate\Support\Arr;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
@@ -47,9 +48,9 @@ class Details extends Component
     public function pinSensor($data)
     {
         if ($sensor = Sensor::find(Arr::get($data, 'sensor'))) {
-            Sensor::where('is_pinned', true)->update(['is_pinned' => false]);
-            $sensor->is_pinned = true;
-            $sensor->save();
+            $user = User::find(auth()->user()->id);
+            $user->pinned_sensor_id = $sensor->id;
+            $user->save();
 
             $this->dispatch('refresh');
 
@@ -81,8 +82,9 @@ class Details extends Component
     public function unpinSensor($data)
     {
         if ($sensor = Sensor::find(Arr::get($data, 'sensor'))) {
-            $sensor->is_pinned = false;
-            $sensor->save();
+            $user = User::find(auth()->user()->id);
+            $user->pinned_sensor_id = null;
+            $user->save();
 
             $this->dispatch('refresh');
 
