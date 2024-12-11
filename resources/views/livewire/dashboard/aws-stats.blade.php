@@ -4,8 +4,7 @@
             <i class="fa-solid fa-cloud-sun-rain text-primary fs-4x ms-n1 me-3"></i>
             <div class="text-gray-900 fw-bolder fs-2x mb-1">
                 @if ($latestAwsData)
-                    {{ formattedNumber($latestAwsData->temperature) }}
-                    <span class="text-gray-500">°C</span>
+                    {{ formattedNumber($latestAwsData->temperature) }}<span class="text-gray-500">°C</span>
                 @else
                     No Data
                 @endif
@@ -17,8 +16,7 @@
                 <span class="text-gray-500">Precipitation:&nbsp;</span>
                 <span class="text-gray-800">
                     @if ($latestAwsData)
-                        {{ formattedNumber($latestAwsData->precipitation_percentage) }}
-                        <span class="text-gray-500">%</span>
+                        {{ formattedNumber($latestAwsData->precipitation_percentage) }}<span class="text-gray-500">%</span>
                     @else
                         No Data
                     @endif
@@ -28,8 +26,7 @@
                 <span class="text-gray-500">Humidity:&nbsp;</span>
                 <span class="text-gray-800">
                     @if ($latestAwsData)
-                        {{ formattedNumber($latestAwsData->humidity) }}
-                        <span class="text-gray-500">%</span>
+                        {{ formattedNumber($latestAwsData->humidity) }}<span class="text-gray-500">%</span>
                     @else
                         No Data
                     @endif
@@ -39,8 +36,7 @@
                 <span class="text-gray-500">Wind Speed:&nbsp;</span>
                 <span class="text-gray-800">
                     @if ($latestAwsData)
-                        {{ formattedNumber($latestAwsData->wind_speed_kph) }}
-                        <span class="text-gray-500">kph</span>
+                        {{ formattedNumber($latestAwsData->wind_speed_kph) }}<span class="text-gray-500">kph</span>
                     @else
                         No Data
                     @endif
