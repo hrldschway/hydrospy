@@ -29,23 +29,25 @@
             </i>			
         </a>
     @endif
-    @if(auth()->user()->pinned_sensor_id == $sensor->id)
-        <a wire:click="unpin({{ $sensor->id }})"
-            class="app-engage-btn app-engage-btn-toggle-off p-0 ms-3"
-            title="Unpin sensor" data-bs-toggle="tooltip">			
-            <i class="ki-duotone ki-pin fs-1 cursor-pointer text-primary">
-                <span class="path1"></span>
-                <span class="path2"></span>
-            </i>		
-        </a>
-    @else
-        <a wire:click="pin({{ $sensor->id }})"
-            class="app-engage-btn app-engage-btn-toggle-off p-0 ms-3"
-            title="Pin sensor" data-bs-toggle="tooltip">			
-            <i class="ki-duotone ki-pin fs-1 cursor-pointer">
-                <span class="path1"></span>
-                <span class="path2"></span>
-            </i>		
-        </a>
+    @if($sensor->type == App\Enums\SensorTypeEnum::AUTOMATED_WEATHER_STATION)
+        @if(auth()->user()->pinned_sensor_id == $sensor->id)
+            <a wire:click="unpin({{ $sensor->id }})"
+                class="app-engage-btn app-engage-btn-toggle-off p-0 ms-3"
+                title="Unpin sensor" data-bs-toggle="tooltip">			
+                <i class="ki-duotone ki-pin fs-1 cursor-pointer text-primary">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>		
+            </a>
+        @else
+            <a wire:click="pin({{ $sensor->id }})"
+                class="app-engage-btn app-engage-btn-toggle-off p-0 ms-3"
+                title="Pin sensor" data-bs-toggle="tooltip">			
+                <i class="ki-duotone ki-pin fs-1 cursor-pointer">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>		
+            </a>
+        @endif
     @endif
 </div>
