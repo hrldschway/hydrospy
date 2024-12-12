@@ -60,6 +60,11 @@
                         </span>
                     </span>
                 @endif
+                @if($sensorLog && $tabDisplay == 'logs')
+                    <a href="{{ route('sensors.download', $sensorLog->sensor->id) }}" target="_blank" class="btn btn-sm btn-primary">
+                        Download
+                    </a>
+                @endif
             </div>
         </div>
         <div class="card-body pt-0">
