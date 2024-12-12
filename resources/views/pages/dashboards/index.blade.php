@@ -18,7 +18,7 @@
                 <div class="card-header pt-5">
                     <div class="card-title d-flex flex-column">
                         <span class="fs-2hx fw-bold text-gray-900 me-2 lh-1 ls-n2">{{ number_format($usersCount) }}</span>
-                        <span class="text-gray-500 pt-1 fw-semibold fs-6">HydroSpy App Users</span>
+                        <span class="text-gray-500 pt-1 fw-semibold fs-6">HydroSpy Users</span>
                     </div>
                 </div>
                 <div class="card-body d-flex flex-column justify-content-end pe-0">
