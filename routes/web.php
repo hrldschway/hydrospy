@@ -54,6 +54,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('sensors/select', [SensorController::class, 'select'])->name('select');
     Route::get('sensors/{sensor}', [SensorController::class, 'show'])->name('show');
+    Route::get('sensors/{sensor}/sensor-logs-download', [SensorController::class, 'download'])->name('download');
   });
 
   Route::name('text-messages.')->group(function () {
