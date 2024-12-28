@@ -34,10 +34,10 @@
                         <div class="aws-stats-item-details">
                             <div class="aws-stats-item-details-title">
                                 <span class="aws-stats-item-details-title-main">
-                                    @if($sensorLog && $sensorLog->precipitation_percentage != null)
-                                        {{ formattedNumber($sensorLog->precipitation_percentage) }}<span class="text-muted">%</span>
+                                    @if($sensorLog && $sensorLog->precipitation_rate_mm_per_hour != null)
+                                        {{ formattedNumber($sensorLog->precipitation_rate_mm_per_hour) }}<span class="text-muted">%</span>
                                     @else
-                                        No data
+                                        0<span class="text-muted">%</span>
                                     @endif
                                 </span>
                             </div>
@@ -117,6 +117,8 @@
                                 <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->temperature != null)
                                         {{ formattedNumber($sensorLog->temperature) }}<span class="text-muted">&deg;C</span>
+                                    @elseif($dummySensorLog && $dummySensorLog->temperature != null)
+                                        {{ formattedNumber($dummySensorLog->temperature) }}<span class="text-muted">&deg;C</span>
                                     @else
                                         No data
                                     @endif
@@ -134,6 +136,8 @@
                                 <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->humidity != null)
                                         {{ formattedNumber($sensorLog->humidity) }}<span class="text-muted">%</span>
+                                    @elseif($dummySensorLog && $dummySensorLog->humidity != null)
+                                        {{ formattedNumber($dummySensorLog->humidity) }}<span class="text-muted">%</span>
                                     @else
                                         No data
                                     @endif
@@ -154,6 +158,8 @@
                                 <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->heat_index != null)
                                         {{ formattedNumber($sensorLog->heat_index) }}<span class="text-muted">&deg;C</span>
+                                    @elseif($dummySensorLog && $dummySensorLog->heat_index != null)
+                                        {{ formattedNumber($dummySensorLog->heat_index) }}<span class="text-muted">&deg;C</span>
                                     @else
                                         No data
                                     @endif
@@ -237,6 +243,8 @@
                                 <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->barometric_pressure != null)
                                         {{ formattedNumber($sensorLog->barometric_pressure) }}<span class="text-muted">hPa</span>
+                                    @elseif($dummySensorLog && $dummySensorLog->barometric_pressure != null)
+                                        {{ formattedNumber($dummySensorLog->barometric_pressure) }}<span class="text-muted">hPa</span>
                                     @else
                                         No data
                                     @endif
@@ -275,6 +283,8 @@
                                 <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->sea_level_pressure != null)
                                         {{ formattedNumber($sensorLog->sea_level_pressure) }}<span class="text-muted">hPa</span>
+                                    @elseif($dummySensorLog && $dummySensorLog->sea_level_pressure != null)
+                                        {{ formattedNumber($dummySensorLog->sea_level_pressure) }}<span class="text-muted">hPa</span>
                                     @else
                                         No data
                                     @endif
@@ -299,6 +309,8 @@
                                 <span class="aws-stats-item-details-title-main">
                                     @if($sensorLog && $sensorLog->vapor_pressure != null)
                                         {{ formattedNumber($sensorLog->vapor_pressure) }}<span class="text-muted">hPa</span>
+                                    @elseif($dummySensorLog && $dummySensorLog->vapor_pressure != null)
+                                        {{ formattedNumber($dummySensorLog->vapor_pressure) }}<span class="text-muted">hPa</span>
                                     @else
                                         No data
                                     @endif

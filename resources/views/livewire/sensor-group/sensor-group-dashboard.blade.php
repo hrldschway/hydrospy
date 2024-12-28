@@ -59,6 +59,23 @@
                                 <div class="weather-stats-item-details">
                                     <div class="weather-stats-item-details-title">
                                         <span class="weather-stats-item-details-title-main">
+                                            @if($sensorLog && $sensorLog->precipitation_rate_mm_per_hour != null)
+                                                {{ formattedNumber($sensorLog->precipitation_rate_mm_per_hour) }}<span class="text-muted">%</span>
+                                            @else
+                                                0<span class="text-muted">%</span>
+                                            @endif
+                                        </span>
+                                    </div>
+                                    <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/6a77366f-ffd0-4a4d-8da5-a95df94618d4/" alt="">
+                                </div>
+                                <span class="weather-stats-item-label">
+                                    Precipitation
+                                </span>
+                            </div>
+                            <div class="weather-stats-item">
+                                <div class="weather-stats-item-details">
+                                    <div class="weather-stats-item-details-title">
+                                        <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->wind_direction_degrees != null)
                                                 {{ formattedNumber($sensorLog->wind_direction_degrees) }}<span class="text-muted">&deg;</span>
                                             @else
@@ -116,25 +133,10 @@
                                 <div class="weather-stats-item-details">
                                     <div class="weather-stats-item-details-title">
                                         <span class="weather-stats-item-details-title-main">
-                                            @if($sensorLog && $sensorLog->soil_moisture != null)
-                                                {{ formattedNumber($sensorLog->soil_moisture) }}<span class="text-muted">%</span>
-                                            @else
-                                                No data
-                                            @endif
-                                        </span>
-                                    </div>
-                                    <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/da319abd-4cff-400c-bdef-640753e674f9/" alt="">
-                                </div>
-                                <span class="weather-stats-item-label">
-                                    Soil Moisture
-                                </span>
-                            </div>
-                            <div class="weather-stats-item">
-                                <div class="weather-stats-item-details">
-                                    <div class="weather-stats-item-details-title">
-                                        <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->temperature != null)
                                                 {{ formattedNumber($sensorLog->temperature) }}<span class="text-muted">&deg;C</span>
+                                            @elseif($dummySensorLog && $dummySensorLog->temperature != null)
+                                                {{ formattedNumber($dummySensorLog->temperature) }}<span class="text-muted">&deg;C</span>
                                             @else
                                                 No data
                                             @endif
@@ -152,6 +154,8 @@
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->humidity != null)
                                                 {{ formattedNumber($sensorLog->humidity) }}<span class="text-muted">%</span>
+                                            @elseif($dummySensorLog && $dummySensorLog->humidity != null)
+                                                {{ formattedNumber($dummySensorLog->humidity) }}<span class="text-muted">%</span>
                                             @else
                                                 No data
                                             @endif
@@ -169,6 +173,8 @@
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->heat_index != null)
                                                 {{ formattedNumber($sensorLog->heat_index) }}<span class="text-muted">&deg;C</span>
+                                            @elseif($dummySensorLog && $dummySensorLog->heat_index != null)
+                                                {{ formattedNumber($dummySensorLog->heat_index) }}<span class="text-muted">&deg;C</span>
                                             @else
                                                 No data
                                             @endif
@@ -197,17 +203,17 @@
                                 <div class="weather-stats-item-details">
                                     <div class="weather-stats-item-details-title">
                                         <span class="weather-stats-item-details-title-main">
-                                            @if($sensorLog && $sensorLog->lightning_distance_km != null)
-                                                {{ formattedNumber($sensorLog->lightning_distance_km) }}<span class="text-muted">km</span>
+                                            @if($sensorLog && $sensorLog->soil_moisture != null)
+                                                {{ formattedNumber($sensorLog->soil_moisture) }}<span class="text-muted">%</span>
                                             @else
                                                 No data
                                             @endif
                                         </span>
                                     </div>
-                                    <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/0d825905-d6ec-48ac-905d-2b8423f77446/" alt="">
+                                    <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/da319abd-4cff-400c-bdef-640753e674f9/" alt="">
                                 </div>
                                 <span class="weather-stats-item-label">
-                                    Lightning Distance
+                                    Soil Moisture
                                 </span>
                             </div>
                             <div class="weather-stats-item">
@@ -216,6 +222,8 @@
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->barometric_pressure != null)
                                                 {{ formattedNumber($sensorLog->barometric_pressure) }}<span class="text-muted">hPa</span>
+                                            @elseif($dummySensorLog && $dummySensorLog->barometric_pressure != null)
+                                                {{ formattedNumber($dummySensorLog->barometric_pressure) }}<span class="text-muted">hPa</span>
                                             @else
                                                 No data
                                             @endif
@@ -233,6 +241,8 @@
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->sea_level_pressure != null)
                                                 {{ formattedNumber($sensorLog->sea_level_pressure) }}<span class="text-muted">hPa</span>
+                                            @elseif($dummySensorLog && $dummySensorLog->sea_level_pressure != null)
+                                                {{ formattedNumber($dummySensorLog->sea_level_pressure) }}<span class="text-muted">hPa</span>
                                             @else
                                                 No data
                                             @endif
@@ -250,6 +260,8 @@
                                         <span class="weather-stats-item-details-title-main">
                                             @if($sensorLog && $sensorLog->vapor_pressure != null)
                                                 {{ formattedNumber($sensorLog->vapor_pressure) }}<span class="text-muted">hPa</span>
+                                            @elseif($dummySensorLog && $dummySensorLog->vapor_pressure != null)
+                                                {{ formattedNumber($dummySensorLog->vapor_pressure) }}<span class="text-muted">hPa</span>
                                             @else
                                                 No data
                                             @endif
@@ -259,6 +271,23 @@
                                 </div>
                                 <span class="weather-stats-item-label">
                                     Vapor Pressure
+                                </span>
+                            </div>
+                            <div class="weather-stats-item">
+                                <div class="weather-stats-item-details">
+                                    <div class="weather-stats-item-details-title">
+                                        <span class="weather-stats-item-details-title-main">
+                                            @if($sensorLog && $sensorLog->lightning_distance_km != null)
+                                                {{ formattedNumber($sensorLog->lightning_distance_km) }}<span class="text-muted">km</span>
+                                            @else
+                                                No data
+                                            @endif
+                                        </span>
+                                    </div>
+                                    <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/0d825905-d6ec-48ac-905d-2b8423f77446/" alt="">
+                                </div>
+                                <span class="weather-stats-item-label">
+                                    Lightning Distance
                                 </span>
                             </div>
                             <div class="weather-stats-item">

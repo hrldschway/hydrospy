@@ -61,6 +61,11 @@ class Sensor extends Model
     return $this->hasMany(SensorLog::class);
   }
 
+  public function dummySensorLogs()
+  {
+    return $this->hasMany(DummySensorLog::class);
+  }
+
   public function notifications()
   {
     return $this->morphToMany(Notification::class, 'notificationable');

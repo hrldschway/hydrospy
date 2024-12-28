@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Sensor\Statistics;
 
+use App\Models\DummySensorLog;
 use App\Models\Sensor;
 use App\Models\SensorLog;
 use Livewire\Component;
@@ -246,6 +247,12 @@ class Aws extends Component
             ->orderByDesc('created_at');
     }
 
+    public function getDummySensorLog()
+    {
+        return DummySensorLog::where('sensor_id', $this->sensor->id)
+            ->orderByDesc('created_at');
+    }
+
     public function refresh()
     {
         $this->getSensorLog();
@@ -262,6 +269,7 @@ class Aws extends Component
         $awsSix = $this->awsSix();
 
         $sensorLog = $this->getSensorLog()->first();
+        $dummySensorLog = $this->getDummySensorLog()->first();
 
         return view('livewire.sensor.statistics.aws', 
             compact(
@@ -271,7 +279,8 @@ class Aws extends Component
                 'awsFour',
                 'awsFive',
                 'awsSix',
-                'sensorLog'
+                'sensorLog',
+                'dummySensorLog'
             )
         );
     }

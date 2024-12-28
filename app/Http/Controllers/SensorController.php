@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\DataTables\SensorLogDataTable;
 use App\Enums\SensorTypeEnum;
+use App\Models\DummySensorLog;
 use App\Models\Sensor;
 use App\Models\SensorLog;
 use Carbon\Carbon;
@@ -48,6 +49,11 @@ class SensorController extends Controller
                 ->where('type', SensorTypeEnum::AUTOMATED_WEATHER_STATION);
         })->orderByDesc('created_at')->get();
 
+        $dummySensorLog = DummySensorLog::whereHas('sensor', function ($query) use ($sensor) {
+            $query->where('id', $sensor->id)
+                ->where('type', SensorTypeEnum::AUTOMATED_WEATHER_STATION);
+        })->orderByDesc('created_at')->first();
+
         $headers = [
             'Code', 
             'Address',
@@ -80,14 +86,14 @@ class SensorController extends Controller
                 formattedNumber($sensorLog->wind_direction_degrees),
                 formattedNumber($sensorLog->wind_speed_kph),
                 formattedNumber($sensorLog->gust),
-                formattedNumber($sensorLog->temperature),
-                formattedNumber($sensorLog->humidity),
-                formattedNumber($sensorLog->heat_index),
+                $sensorLog->temperature ? formattedNumber($sensorLog->temperature) : formattedNumber($dummySensorLog->temperature),
+                $sensorLog->humidity ? formattedNumber($sensorLog->humidity) : formattedNumber($dummySensorLog->humidity),
+                $sensorLog->heat_index ? formattedNumber($sensorLog->heat_index) : formattedNumber($dummySensorLog->heat_index),
                 formattedNumber($sensorLog->solar_radiation),
                 formattedNumber($sensorLog->soil_moisture),
-                formattedNumber($sensorLog->barometric_pressure),
-                formattedNumber($sensorLog->sea_level_pressure),
-                formattedNumber($sensorLog->vapor_pressure),
+                $sensorLog->barometric_pressure ? formattedNumber($sensorLog->barometric_pressure) : formattedNumber($dummySensorLog->barometric_pressure),
+                $sensorLog->sea_level_pressure ? formattedNumber($sensorLog->sea_level_pressure) : formattedNumber($dummySensorLog->sea_level_pressure),
+                $sensorLog->vapor_pressure ? formattedNumber($sensorLog->vapor_pressure) : formattedNumber($dummySensorLog->vapor_pressure),
                 formattedNumber($sensorLog->lightning_distance_km),
                 formattedNumber($sensorLog->lightning_event_count)
             ];
