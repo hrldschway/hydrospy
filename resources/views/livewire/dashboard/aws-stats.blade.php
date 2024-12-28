@@ -19,8 +19,10 @@
                     @break
             @endswitch
             <div class="text-gray-900 fw-bolder fs-2x mb-1">
-                @if ($latestAwsData)
+                @if ($latestAwsData && $latestAwsData->temperature != null)
                     {{ formattedNumber($latestAwsData->temperature) }}<span class="text-gray-500">°C</span>
+                @elseif ($latestDummyAwsData && $latestDummyAwsData->temperature != null)
+                    {{ formattedNumber($latestDummyAwsData->temperature) }}<span class="text-gray-500">°C</span>
                 @else
                     No Data
                 @endif
@@ -31,18 +33,22 @@
             <div class="d-flex align-items-center mb-1">
                 <span class="text-gray-500">Precipitation:&nbsp;</span>
                 <span class="text-gray-800">
-                    @if ($latestAwsData)
-                        {{ formattedNumber($latestAwsData->precipitation_percentage) }}<span class="text-gray-500">%</span>
+                    @if ($latestAwsData && $latestAwsData->precipitation_rate_mm_per_hour != null)
+                        {{ formattedNumber($latestAwsData->precipitation_rate_mm_per_hour) }}<span class="text-gray-500">%</span>
+                    @elseif ($latestDummyAwsData && $latestDummyAwsData->precipitation_rate_mm_per_hour != null)
+                        {{ formattedNumber($latestDummyAwsData->precipitation_rate_mm_per_hour) }}<span class="text-gray-500">%</span>
                     @else
-                        No Data
+                        0<span class="text-gray-500">%</span>
                     @endif
                 </span>
             </div>
             <div class="d-flex align-items-center mb-1">
                 <span class="text-gray-500">Humidity:&nbsp;</span>
                 <span class="text-gray-800">
-                    @if ($latestAwsData)
+                    @if ($latestAwsData && $latestAwsData->humidity != null)
                         {{ formattedNumber($latestAwsData->humidity) }}<span class="text-gray-500">%</span>
+                    @elseif ($latestDummyAwsData && $latestDummyAwsData->humidity != null)
+                        {{ formattedNumber($latestDummyAwsData->humidity) }}<span class="text-gray-500">%</span>
                     @else
                         No Data
                     @endif
