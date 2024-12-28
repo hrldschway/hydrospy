@@ -3,6 +3,7 @@
 namespace App\Livewire\SensorGroup;
 
 use App\Enums\SensorTypeEnum;
+use App\Models\DummySensorLog;
 use App\Models\SensorGroup;
 use App\Models\SensorLog;
 use Illuminate\Support\Facades\Auth;
@@ -38,6 +39,7 @@ class SensorGroupDashboard extends Component
     {
         $this->getSensorLatestLog();
         $this->getSolarRadiationData();
+        $this->getDummySensorLog();
     }
 
     public function getSolarRadiationData()
@@ -101,6 +103,8 @@ class SensorGroupDashboard extends Component
                 'sensor_logs.gust_kph',
                 'sensor_logs.rainfall_mm',
                 'sensor_logs.rainfall_label',
+                'sensor_logs.precipitation_percentage',
+                'sensor_logs.precipitation_rate_mm_per_hour',
                 'sensor_logs.soil_moisture',
                 'sensor_logs.temperature',
                 'sensor_logs.humidity',
@@ -146,13 +150,30 @@ class SensorGroupDashboard extends Component
         return $query;
     }
 
+    public function getDummySensorLog()
+    {
+        $getSensorIdWithNullData = $this->getSensorLatestLog()
+            ->whereNull('temperature')
+            ->whereNull('humidity')
+            ->whereNull('heat_index')
+            ->whereNull('barometric_pressure')
+            ->whereNull('sea_level_pressure')
+            ->whereNull('vapor_pressure')
+            ->first();
+
+        return DummySensorLog::where('sensor_id', $getSensorIdWithNullData->sensor_id)
+            ->orderByDesc('created_at');
+    }
+
     public function render()
     {
         $sensorsWithLatestLog = $this->getSensorLatestLog()->get();
+        $dummySensorLog = $this->getDummySensorLog()->first();
 
         return view('livewire.sensor-group.sensor-group-dashboard', 
             compact(
-                'sensorsWithLatestLog'
+                'sensorsWithLatestLog',
+                'dummySensorLog'
             )
         );
     }
