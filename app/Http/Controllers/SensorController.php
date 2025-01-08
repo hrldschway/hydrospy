@@ -43,11 +43,17 @@ class SensorController extends Controller
         ]);
     }
 
-    public function download(Sensor $sensor) {
+    public function download(Sensor $sensor, Request $request) 
+    {
+        $start = $request->start;
+        $end = $request->end;
+
         $sensorLogs = SensorLog::whereHas('sensor', function ($query) use ($sensor) {
             $query->where('id', $sensor->id)
                 ->where('type', SensorTypeEnum::AUTOMATED_WEATHER_STATION);
-        })->orderByDesc('created_at')->get();
+        })
+        ->whereBetween('created_at', [$start, $end])
+        ->orderByDesc('created_at')->get();
 
         $dummySensorLog = DummySensorLog::whereHas('sensor', function ($query) use ($sensor) {
             $query->where('id', $sensor->id)
@@ -100,7 +106,7 @@ class SensorController extends Controller
         }
         
         header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="' . $sensor->code . '-logs.csv' . '";');
+        header('Content-Disposition: attachment; filename="' . $sensor->code . '-logs' . '-from-' . strtoupper(Carbon::parse($start)->format('M-d-Y')) . '-to-' . strtoupper(Carbon::parse($end)->format('M-d-Y')) . '.csv' . '";');
 
         $maxColumnWidths = [];
         foreach ($headers as $header) {
