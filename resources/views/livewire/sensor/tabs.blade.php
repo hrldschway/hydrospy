@@ -61,7 +61,7 @@
                     </span>
                 @endif
                 @if($sensorLog && $tabDisplay == 'logs')
-                    <a href="{{ route('sensors.download', $sensorLog->sensor->id) }}" target="_blank" class="btn btn-sm btn-primary">
+                    <a wire:click="$dispatch('openModal', { component: 'sensor.sensor-logs-download-modal', arguments: { sensorId: {{ $sensor->id }}} })" class="btn btn-sm btn-primary cursor-pointer">
                         Download
                     </a>
                 @endif
