@@ -52,7 +52,7 @@ class SensorController extends Controller
             $query->where('id', $sensor->id)
                 ->where('type', SensorTypeEnum::AUTOMATED_WEATHER_STATION);
         })
-        ->whereBetween('created_at', [$start . ' 00:00:00', $end . ' 11:59:59'])
+        ->whereBetween('created_at', [$start . ' 00:00:00', $end . ' 23:59:59'])
         ->orderByDesc('created_at')->get();
 
         $dummySensorLog = DummySensorLog::whereHas('sensor', function ($query) use ($sensor) {
