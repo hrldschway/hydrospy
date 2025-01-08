@@ -91,7 +91,7 @@ class SensorController extends Controller
                 formattedNumber($sensorLog->precipitation_percentage),
                 formattedNumber($sensorLog->wind_direction_degrees),
                 formattedNumber($sensorLog->wind_speed_kph),
-                formattedNumber($sensorLog->gust),
+                formattedNumber($sensorLog->gust_kph),
                 $sensorLog->temperature ? formattedNumber($sensorLog->temperature) : formattedNumber($dummySensorLog->temperature),
                 $sensorLog->humidity ? formattedNumber($sensorLog->humidity) : formattedNumber($dummySensorLog->humidity),
                 $sensorLog->heat_index ? formattedNumber($sensorLog->heat_index) : formattedNumber($dummySensorLog->heat_index),
