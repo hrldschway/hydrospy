@@ -161,8 +161,9 @@ class SensorGroupDashboard extends Component
             ->whereNull('vapor_pressure')
             ->first();
 
-        return DummySensorLog::where('sensor_id', $getSensorIdWithNullData->sensor_id)
-            ->orderByDesc('created_at');
+        return DummySensorLog::when($getSensorIdWithNullData, function ($query) use ($getSensorIdWithNullData) {
+            $query->where('sensor_id', $getSensorIdWithNullData->sensor_id);
+        })->orderByDesc('created_at');
     }
 
     public function render()
