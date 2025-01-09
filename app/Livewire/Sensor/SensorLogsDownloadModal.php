@@ -33,7 +33,6 @@ class SensorLogsDownloadModal extends ModalComponent
     {
         $this->validate();
 
-        dd(Carbon::parse($this->startDate)->format('Y-m-d'), Carbon::parse($this->endDate)->format('Y-m-d'));
         $start = Carbon::parse($this->startDate)->format('Y-m-d');
         $end = Carbon::parse($this->endDate)->format('Y-m-d');
         $this->closeModal();
