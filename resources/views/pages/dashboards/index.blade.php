@@ -14,7 +14,7 @@
                 </div>
             </div>
 
-            <div class="card card-flush h-md-50 mb-5 mb-xl-5">
+            <div class="card card-flush h-md-50">
                 <div class="card-header pt-5">
                     <div class="card-title d-flex flex-column">
                         <span class="fs-2hx fw-bold text-gray-900 me-2 lh-1 ls-n2">{{ number_format($usersCount) }}</span>
