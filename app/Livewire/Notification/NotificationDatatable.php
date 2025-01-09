@@ -62,8 +62,8 @@ class NotificationDatatable extends DataTableComponent
   public function columns(): array
   {
     return [
-      Column::make('ID', 'id')->hideIf(true),
-      Column::make('Title', 'title')->searchable()->sortable(),
+      Column::make('ID', 'id')->hideIf(false)->sortable(),
+      Column::make('Title', 'title')->searchable(),
       Column::make('Message', 'message'),
       Column::make('')
         ->label(function ($row, Column $column) {
