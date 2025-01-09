@@ -25,11 +25,15 @@ class SensorLogsDownloadModal extends ModalComponent
     public function mount($sensorId)
     {
         $this->sensor = Sensor::find($sensorId);
+        $this->startDate = Carbon::parse(now())->subDays(6)->format('Y-m-d');
+        $this->endDate = Carbon::parse(now())->format('Y-m-d');
     }
 
     public function download()
     {
         $this->validate();
+
+        dd(Carbon::parse($this->startDate)->format('Y-m-d'), Carbon::parse($this->endDate)->format('Y-m-d'));
         $start = Carbon::parse($this->startDate)->format('Y-m-d');
         $end = Carbon::parse($this->endDate)->format('Y-m-d');
         $this->closeModal();
