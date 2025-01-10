@@ -111,6 +111,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::name('public.')->group(function () {
+  Route::get('privacy', [PublicController::class, 'privacyPolicy'])->name('privacy');
   Route::get('hydrospy-app/register', [PublicController::class, 'registerAppUser'])->name('registerAppUser');
 
   Route::name('provinces.')->group(function () {
