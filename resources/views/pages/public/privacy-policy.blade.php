@@ -215,7 +215,7 @@
                         following information if you choose to provide us with access or permission:
                     </p>
 
-                    <ul class="list-group list-group-flush my-5">
+                    <ul class="list-group list-group-flush rounded my-5">
                         <li class="list-group-item">
                             <span class="mr-1">•</span>
                             Geolocation Information. We may request access or permission to track location based
