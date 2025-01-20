@@ -1,0 +1,87 @@
+<?php
+
+namespace App\Livewire\Sensor;
+
+use App\Enums\WeatherParameterType;
+use App\Models\Sensor;
+use App\Models\WeatherConfiguration;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
+use Livewire\Component;
+
+class Configurations extends Component
+{
+    use LivewireAlert;
+
+    public $sensor;
+
+    protected function getListeners()
+    {
+        return [
+            'refresh' => '$refresh',
+            'check',
+            'uncheck'
+        ];
+    }
+
+    public function mount($sensorId)
+    {
+        $this->sensor = Sensor::find($sensorId);
+    }
+
+    public function generate()
+    {
+        $weatherParameterTypes = WeatherParameterType::getValues();
+
+        foreach ($weatherParameterTypes as $key => $weatherParameterType) {
+            $weatherConfiguration = new WeatherConfiguration();
+            $weatherConfiguration->sensor_id = $this->sensor->id;
+            $weatherConfiguration->name = $weatherParameterType;
+            $weatherConfiguration->is_displayed = true;
+            $weatherConfiguration->order = $key + 1;
+            $weatherConfiguration->save();
+        }
+    }
+
+    public function check(WeatherConfiguration $weatherConfiguration)
+    {
+        $weatherConfiguration->is_displayed = true;
+        $weatherConfiguration->save();
+    }
+
+    public function uncheck(WeatherConfiguration $weatherConfiguration)
+    {
+        $weatherConfiguration->is_displayed = false;
+        $weatherConfiguration->save();
+    }
+
+    public function moveUp(WeatherConfiguration $weatherConfiguration)
+    {
+        if ($upperWeatherConfiguration = WeatherConfiguration::where('order', $weatherConfiguration->order - 1)->first()) {
+            $currentWeatherConfigurationOrder = $weatherConfiguration->order;
+            $weatherConfiguration->order = $currentWeatherConfigurationOrder - 1;
+            $weatherConfiguration->save();
+
+            $upperWeatherConfiguration->order = $currentWeatherConfigurationOrder;
+            $upperWeatherConfiguration->save();
+        }
+    }
+
+    public function moveDown(WeatherConfiguration $weatherConfiguration)
+    {
+        if ($upperWeatherConfiguration = WeatherConfiguration::where('order', $weatherConfiguration->order + 1)->first()) {
+            $currentWeatherConfigurationOrder = $weatherConfiguration->order;
+            $weatherConfiguration->order = $currentWeatherConfigurationOrder + 1;
+            $weatherConfiguration->save();
+
+            $upperWeatherConfiguration->order = $currentWeatherConfigurationOrder;
+            $upperWeatherConfiguration->save();
+        }
+    }
+
+    public function render()
+    {
+        $weatherConfigurations = WeatherConfiguration::orderBy('order')->get();
+
+        return view('livewire.sensor.configurations', compact('weatherConfigurations'));
+    }
+}

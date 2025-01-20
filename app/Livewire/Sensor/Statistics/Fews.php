@@ -24,6 +24,11 @@ class Fews extends Component
             });
     }
 
+    public function refresh()
+    {
+        $this->getSensorLatestLog();
+    }
+
     public function levelOne()
     {
         return app()->chartjs

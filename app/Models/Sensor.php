@@ -91,6 +91,11 @@ class Sensor extends Model
     return $this->hasMany(IncidentReport::class);
   }
 
+  public function weatherConfigurations()
+  {
+    return $this->hasMany(WeatherConfiguration::class);
+  }
+
   protected static function booted()
   {
     static::addGlobalScope(new AddressScope);
