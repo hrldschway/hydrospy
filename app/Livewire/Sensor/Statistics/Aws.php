@@ -5,6 +5,7 @@ namespace App\Livewire\Sensor\Statistics;
 use App\Models\DummySensorLog;
 use App\Models\Sensor;
 use App\Models\SensorLog;
+use App\Models\WeatherConfiguration;
 use Livewire\Component;
 
 class Aws extends Component
@@ -271,6 +272,10 @@ class Aws extends Component
         $sensorLog = $this->getSensorLog()->first();
         $dummySensorLog = $this->getDummySensorLog()->first();
 
+        $weatherConfigurations = WeatherConfiguration::where('is_displayed', true)
+            ->orderBy('order')
+            ->get();
+
         return view('livewire.sensor.statistics.aws', 
             compact(
                 'awsOne',
@@ -280,7 +285,8 @@ class Aws extends Component
                 'awsFive',
                 'awsSix',
                 'sensorLog',
-                'dummySensorLog'
+                'dummySensorLog',
+                'weatherConfigurations'
             )
         );
     }
