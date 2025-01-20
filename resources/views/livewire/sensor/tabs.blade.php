@@ -42,14 +42,26 @@
                 </li>
 
                 <li class="nav-item" role="presentation">
-                    <a wire:click="changeTabDisplay('settings')" class="nav-link btn bnt-color-gray-600 btn-active-color-primary d-flex justify-content-center w-100 border-0 h-100 px-0 @if ($tabDisplay == 'settings') active @endif">                   
+                    <a wire:click="changeTabDisplay('thresholds')" class="nav-link btn bnt-color-gray-600 btn-active-color-primary d-flex justify-content-center w-100 border-0 h-100 px-0 @if ($tabDisplay == 'thresholds') active @endif">                   
                         <span class="nav-text text-gray-600 fw-bold fs-6 mb-0">
-                            SETTINGS
+                            THRESHOLD
                         </span> 
                         
                         <span class="bullet-custom position-absolute z-index-2 bottom-0 w-100 h-1px bg-primary rounded"></span>
                     </a>
                 </li>
+
+                @if(auth()->user()->hasAnyRole(['Super Admin']))
+                    <li class="nav-item" role="presentation">
+                        <a wire:click="changeTabDisplay('configurations')" class="nav-link btn bnt-color-gray-600 btn-active-color-primary d-flex justify-content-center w-100 border-0 h-100 px-0 @if ($tabDisplay == 'configurations') active @endif">                   
+                            <span class="nav-text text-gray-600 fw-bold fs-6 mb-0">
+                                CONFIGURATION
+                            </span> 
+                            
+                            <span class="bullet-custom position-absolute z-index-2 bottom-0 w-100 h-1px bg-primary rounded"></span>
+                        </a>
+                    </li>
+                @endif
             </ul>
             <div class="card-toolbar">
                 @if($sensorLog && $tabDisplay == 'statistics')
@@ -81,8 +93,11 @@
                 @case('map')
                     @livewire('maps.one-pinned-map', ['modelId' => $sensor->id, 'modelType' => get_class($sensor)])
                     @break
-                @case('settings')
+                @case('thresholds')
                     @livewire('sensor.settings', ['sensorId' => $sensor->id])
+                    @break
+                @case('configurations')
+                    @livewire('sensor.configurations', ['sensorId' => $sensor->id])
                     @break
             @endswitch
         </div>
