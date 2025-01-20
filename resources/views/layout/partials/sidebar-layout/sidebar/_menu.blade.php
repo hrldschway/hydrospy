@@ -185,15 +185,26 @@
                     <span class="menu-arrow"></span>
                 </span>
                 <div class="menu-sub menu-sub-accordion">
-                    <div class="menu-item">
-                        <a class="menu-link {{ request()->routeIs('user-management.users.*') ? 'active' : '' }}"
-                            href="{{ route('user-management.users.index') }}">
-                            <span class="menu-bullet">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">Users</span>
-                        </a>
-                    </div>
+                    @if(auth()->user()->hasAnyRole(['Super Admin']))
+                        <div class="menu-item">
+                            <a class="menu-link {{ request()->routeIs('user-management.users.*') ? 'active' : '' }}"
+                                href="{{ route('user-management.users.index') }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Users</span>
+                            </a>
+                        </div>
+                    @else
+                        <div class="menu-item">
+                            <a class="menu-link cursor-not-allowed" title="Only Super Administrators can access user management.">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Users</span>
+                            </a>
+                        </div>
+                    @endif
 
                     
                     @if(auth()->user()->hasAnyRole(['Super Admin']))
