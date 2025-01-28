@@ -21,13 +21,13 @@
                             </td>    
                             <td>
                                 @if($weatherConfiguration->is_displayed)
-                                    <i wire:click="uncheck({{ $weatherConfiguration->id }})" 
+                                    <i wire:click="uncheck({{ $weatherConfiguration->id }}, {{ $sensor->id }})" 
                                         class="ki-duotone ki-toggle-on text-success fs-2x cursor-pointer">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                 @else
-                                    <i wire:click="check({{ $weatherConfiguration->id }})" 
+                                    <i wire:click="check({{ $weatherConfiguration->id }}, {{ $sensor->id }})" 
                                         class="ki-duotone ki-toggle-off fs-2x cursor-pointer">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -37,13 +37,13 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     @if ($weatherConfiguration->order != 1)
-                                        <i wire:click="moveUp({{ $weatherConfiguration->id }})" 
+                                        <i wire:click="moveUp({{ $weatherConfiguration->id }}, {{ $sensor->id }})" 
                                             class="ki-duotone ki-up fs-2x text-hover-primary cursor-pointer me-1 mt-1"></i>
                                     @else
                                         <i class="ki-duotone ki-up fs-2x text-hover-primary cursor-not-allowed ms-1 mt-1"></i>
                                     @endif
                                     @if ($weatherConfiguration->order != 15)
-                                        <i wire:click="moveDown({{ $weatherConfiguration->id }})" 
+                                        <i wire:click="moveDown({{ $weatherConfiguration->id }}, {{ $sensor->id }})" 
                                             class="ki-duotone ki-down fs-2x text-hover-primary cursor-pointer ms-1 mb-1"></i>
                                     @else
                                         <i class="ki-duotone ki-down fs-2x text-hover-primary cursor-not-allowed me-1 mb-1"></i>
@@ -56,7 +56,7 @@
             </table>
         </div> 
     @else
-        <button wire:click="generate" class="btn btn-sm btn-primary">
+        <button wire:click="generate({{ $sensor->id }})" class="btn btn-sm btn-primary">
             Generate Configurations
         </button>
     @endif
