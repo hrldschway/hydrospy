@@ -105,7 +105,10 @@
 </head>
 <body>
     <div class="w-100 text-center mb-5">
-        <span class="w-100 title">SITUATIONAL REPORT SUMMARY</span>
+        <span class="w-100 title">SITUATIONAL REPORT SUMMARY</span><br/>
+        @if($minDate && $maxDate)
+            <span>Date Period: {{ date('F j, Y', strtotime($minDate)) }} - {{ date('F j, Y', strtotime($maxDate)) }}</span>
+        @endif
     </div>
     <table class="w-100 m-0 p-0">
         <thead>

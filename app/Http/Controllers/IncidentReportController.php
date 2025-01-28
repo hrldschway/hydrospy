@@ -49,6 +49,8 @@ class IncidentReportController extends Controller
 
     public function incidentReportSummary(Request $request)
     {
+        $minDate = $request->min_date;
+        $maxDate = $request->max_date;
         $incidentReports = IncidentReport::when($request->min_date && $request->max_date, function ($query) use ($request) {
                 $query->whereBetween('report_at', [$request->min_date, $request->max_date]);
             })
@@ -58,7 +60,7 @@ class IncidentReportController extends Controller
             ->orderByDesc('report_at')->get();
 
         $dompdf = new Dompdf();
-        $dompdf->loadHtml(view('pages.PDF.incident-report-summary', compact('incidentReports')));
+        $dompdf->loadHtml(view('pages.PDF.incident-report-summary', compact('incidentReports', 'minDate', 'maxDate')));
         $dompdf->render();
         return $dompdf->stream('file_name.pdf', ['Attachment' => 0, 'Inline' => true]);
     }
