@@ -5,6 +5,25 @@
                 <div class="aws-stats">
                     @foreach ($weatherConfigurations as $weatherConfiguration)
                         @switch($weatherConfiguration->name)
+                            @case('Water Level')
+                                <div class="aws-stats-item">
+                                    <div class="aws-stats-item-details">
+                                        <div class="aws-stats-item-details-title">
+                                            <span class="aws-stats-item-details-title-main">
+                                                @if($sensorLog && $sensorLog->water_level != null)
+                                                    {{ formattedNumber($sensorLog->water_level) }}<span class="text-muted"></span>
+                                                @else
+                                                    0
+                                                @endif
+                                            </span>
+                                        </div>
+                                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/3bd05d4a-df01-41b5-b272-56d48e78575a/" alt="">
+                                    </div>
+                                    <span class="aws-stats-item-label">
+                                        Water Level
+                                    </span>
+                                </div>
+                                @break
                             @case('Rainfall')
                                 <div class="aws-stats-item">
                                     <div class="aws-stats-item-details">
@@ -44,6 +63,9 @@
                                                 @else
                                                     0<span class="text-muted">%</span>
                                                 @endif
+                                            </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
                                             </span>
                                         </div>
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/6a77366f-ffd0-4a4d-8da5-a95df94618d4/" alt="">
@@ -115,6 +137,9 @@
                                                     No data
                                                 @endif
                                             </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
+                                            </span>
                                         </div>
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/5b82db0c-f272-4b23-9a06-bf74169f5f02/" alt="">
                                     </div>
@@ -181,6 +206,9 @@
                                                     No data
                                                 @endif
                                             </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
+                                            </span>
                                         </div>
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/75bac159-fa7e-4998-8737-22cbdbf31ef8/" alt="">
                                     </div>
@@ -203,11 +231,38 @@
                                             <span class="aws-stats-item-details-title-main">
                                                 {{ formattedNumber($solarRadiation) }}<span class="text-muted">W/m&sup2;</span>
                                             </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
+                                            </span>
                                         </div>
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b35cdce1-f8a8-4a59-a5d2-84cce372f8b9/" alt="">
                                     </div>
                                     <span class="aws-stats-item-label">
                                         Solar Radiation
+                                    </span>
+                                </div>
+                                @break
+                            @case('UV Radiation')
+                                <div class="aws-stats-item">
+                                    <div class="aws-stats-item-details">
+                                        <div class="aws-stats-item-details-title">
+                                            <span class="aws-stats-item-details-title-main">
+                                                @if($sensorLog && $sensorLog->uv_radiation != null)
+                                                    {{ formattedNumber($sensorLog->uv_radiation) }}<span class="text-muted">W/m&sup2;</span>
+                                                @elseif($dummySensorLog && $dummySensorLog->uv_radiation != null)
+                                                    {{ formattedNumber($dummySensorLog->uv_radiation) }}<span class="text-muted">W/m&sup2;</span>
+                                                @else
+                                                    No data
+                                                @endif
+                                            </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
+                                            </span>
+                                        </div>
+                                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/249e6b7c-7359-45aa-802b-c8c65df2b79c/" alt="">
+                                    </div>
+                                    <span class="aws-stats-item-label">
+                                        UV Radiation
                                     </span>
                                 </div>
                                 @break
@@ -314,6 +369,9 @@
                                                     No data
                                                 @endif
                                             </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
+                                            </span>
                                         </div>
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/21a001c2-5f8a-4d86-8b43-2019c2929855/" alt="">
                                     </div>
@@ -342,6 +400,9 @@
                                                     No data
                                                 @endif
                                             </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
+                                            </span>
                                         </div>
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/7f8352ee-4727-439c-87a1-891ee90bd86e/" alt="">
                                     </div>
@@ -368,6 +429,9 @@
                                                     No data
                                                 @endif
                                             </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
+                                            </span>
                                         </div>
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/0d825905-d6ec-48ac-905d-2b8423f77446/" alt="">
                                     </div>
@@ -386,6 +450,9 @@
                                                 @else
                                                     No data
                                                 @endif
+                                            </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
                                             </span>
                                         </div>
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/b7e53c75-b24b-40c8-9ad7-4f53d3baf6dd/" alt="">
