@@ -31,14 +31,20 @@ class Configurations extends Component
     public function generate($sensorId)
     {
         $weatherParameterTypes = WeatherParameterType::getValues();
+        $order = 1;
 
-        foreach ($weatherParameterTypes as $key => $weatherParameterType) {
+        foreach ($weatherParameterTypes as $weatherParameterType) {
             $weatherConfiguration = new WeatherConfiguration();
             $weatherConfiguration->sensor_id = $sensorId;
-            $weatherConfiguration->name = $weatherParameterType;
-            $weatherConfiguration->is_displayed = true;
-            $weatherConfiguration->order = $key + 1;
+            $weatherConfiguration->name = $weatherParameterType;    
+            $weatherConfiguration->is_displayed = !in_array($weatherParameterType, [
+                WeatherParameterType::WATER_LEVEL,
+                WeatherParameterType::UV_RADIATION
+            ]);
+            $weatherConfiguration->order = $order;
             $weatherConfiguration->save();
+
+            $order++;
         }
     }
 
@@ -82,12 +88,33 @@ class Configurations extends Component
         }
     }
 
+    public function default($sensorId)
+    {
+        WeatherConfiguration::where('sensor_id', $sensorId)->delete();
+        $weatherParameterTypes = WeatherParameterType::getValues();
+        $order = 1;
+        foreach ($weatherParameterTypes as $weatherParameterType) {
+            $weatherConfiguration = new WeatherConfiguration();
+            $weatherConfiguration->sensor_id = $sensorId;
+            $weatherConfiguration->name = $weatherParameterType;
+            $weatherConfiguration->is_displayed = !in_array($weatherParameterType, [
+                WeatherParameterType::WATER_LEVEL,
+                WeatherParameterType::UV_RADIATION
+            ]);
+            $weatherConfiguration->order = $order;
+            $weatherConfiguration->save();
+
+            $order++;
+        }
+    }
+
     public function render()
     {
         $weatherConfigurations = WeatherConfiguration::where('sensor_id', $this->sensor->id)
             ->orderBy('order')
             ->get();
 
-        return view('livewire.sensor.configurations', compact('weatherConfigurations'));
+        return view('livewire.sensor.configurations', 
+            compact('weatherConfigurations'));
     }
 }

@@ -41,6 +41,28 @@
                             @endphp
                             @foreach ($weatherConfigurations as $weatherConfiguration)
                                 @switch($weatherConfiguration->name)
+                                    @case('Water Level')
+                                        <div class="weather-stats-item">
+                                            <div class="weather-stats-item-details">
+                                                <div class="weather-stats-item-details-title">
+                                                    <span class="weather-stats-item-details-title-main">
+                                                        @if($sensorLog && $sensorLog->water_level != null)
+                                                            {{ formattedNumber($sensorLog->water_level) }}
+                                                        @else
+                                                            No data
+                                                        @endif
+                                                    </span>
+                                                    <span class="weather-stats-item-details-title-sub">
+                                                        &nbsp;
+                                                    </span>
+                                                </div>
+                                                <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/3bd05d4a-df01-41b5-b272-56d48e78575a/" alt="">
+                                            </div>
+                                            <span class="weather-stats-item-label">
+                                                Water Level
+                                            </span>
+                                        </div>
+                                        @break
                                     @case('Rainfall')
                                         <div class="weather-stats-item">
                                             <div class="weather-stats-item-details">
@@ -205,6 +227,25 @@
                                             </div>
                                             <span class="weather-stats-item-label">
                                                 Heat Index
+                                            </span>
+                                        </div>
+                                        @break
+                                    @case('UV Radiation')
+                                        <div class="weather-stats-item">
+                                            <div class="weather-stats-item-details">
+                                                <div class="weather-stats-item-details-title">
+                                                    <span class="weather-stats-item-details-title-main">
+                                                        @if($sensorLog && $sensorLog->uv_radiation != null)
+                                                            {{ formattedNumber($sensorLog->uv_radiation) }}<span class="text-muted">W/m&sup2;</span>
+                                                        @else
+                                                            No data
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                                <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/249e6b7c-7359-45aa-802b-c8c65df2b79c/" alt="">
+                                            </div>
+                                            <span class="weather-stats-item-label">
+                                                UV Radiation
                                             </span>
                                         </div>
                                         @break

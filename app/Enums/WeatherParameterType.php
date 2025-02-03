@@ -5,6 +5,7 @@ namespace App\Enums;
 use BenSampo\Enum\Enum;
 
 /**
+ * @method static static WATER_LEVEL()
  * @method static static RAINFALL()
  * @method static static PRECIPITATION()
  * @method static static WIND_DIRECTION()
@@ -14,6 +15,7 @@ use BenSampo\Enum\Enum;
  * @method static static HUMIDITY()
  * @method static static HEAT_INDEX()
  * @method static static SOLAR_RADIATION()
+ * @method static static UV_RADIATION()
  * @method static static SOIL_MOISTURE()
  * @method static static BAROMETRIC_PRESSURE()
  * @method static static SEA_LEVEL_PRESSURE()
@@ -23,6 +25,7 @@ use BenSampo\Enum\Enum;
  */
 final class WeatherParameterType extends Enum
 {
+    const WATER_LEVEL           = 'Water Level';
     const RAINFALL              = 'Rainfall';
     const PRECIPITATION         = 'Precipitation';
     const WIND_DIRECTION        = 'Wind Direction';
@@ -32,6 +35,7 @@ final class WeatherParameterType extends Enum
     const HUMIDITY              = 'Humidity';
     const HEAT_INDEX            = 'Heat Index';
     const SOLAR_RADIATION       = 'Solar Radiation';
+    const UV_RADIATION          = 'UV Radiation';
     const SOIL_MOISTURE         = 'Soil Moisture';
     const BAROMETRIC_PRESSURE   = 'Barometric Pressure';
     const SEA_LEVEL_PRESSURE    = 'Sea Level Pressure';

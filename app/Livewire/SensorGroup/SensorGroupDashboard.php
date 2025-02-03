@@ -114,6 +114,7 @@ class SensorGroupDashboard extends Component
                 'sensor_logs.lightning_distance_km',
                 'sensor_logs.lightning_event_count',
                 'sensor_logs.solar_radiation',
+                'sensor_logs.uv_radiation',
                 'sensor_logs.heat_index',
                 'sensor_logs.log_at',
                 'sensor_logs.created_at'

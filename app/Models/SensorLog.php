@@ -33,6 +33,7 @@ class SensorLog extends Model
     'lightning_distance_km',
     'lightning_event_count',
     'solar_radiation',
+    'uv_radiation',
     'heat_index',
     'has_checked'
   ];

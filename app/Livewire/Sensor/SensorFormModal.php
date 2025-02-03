@@ -4,9 +4,11 @@ namespace App\Livewire\Sensor;
 
 use App\Enums\FeaturesType;
 use App\Enums\SensorTypeEnum;
+use App\Enums\WeatherParameterType;
 use App\Livewire\Components\Select\SelectBarangay;
 use App\Livewire\Components\Select\SelectMunicipality;
 use App\Models\Sensor;
+use App\Models\WeatherConfiguration;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
@@ -97,7 +99,7 @@ class SensorFormModal extends ModalComponent
       'The sensor was successfully updated.' :
       'The sensor was successfully created.';
 
-    Sensor::updateOrCreate(['id' => $this->sensorId], [
+    $sensor = Sensor::updateOrCreate(['id' => $this->sensorId], [
       'code' => $validated['code'],
       'type' => $validated['type'],
       'end_user' => $validated['endUser'],
@@ -111,6 +113,25 @@ class SensorFormModal extends ModalComponent
       'latitude' => $validated['latitude'],
       'longitude' => $validated['longitude'],
     ]);
+
+    if (!$this->sensorId && $validated['type'] == SensorTypeEnum::AUTOMATED_WEATHER_STATION) {
+      $weatherParameterTypes = WeatherParameterType::getValues();
+      $order = 1;
+
+      foreach ($weatherParameterTypes as $weatherParameterType) {
+        $weatherConfiguration = new WeatherConfiguration();
+        $weatherConfiguration->sensor_id = $sensor->id;
+        $weatherConfiguration->name = $weatherParameterType;    
+        $weatherConfiguration->is_displayed = !in_array($weatherParameterType, [
+          WeatherParameterType::WATER_LEVEL,
+          WeatherParameterType::UV_RADIATION
+        ]);
+        $weatherConfiguration->order = $order;
+        $weatherConfiguration->save();
+
+        $order++;
+      }
+    }
 
     $this->dispatch('refreshDatatable')->to(SensorDatatable::class);
     $this->closeModal();
