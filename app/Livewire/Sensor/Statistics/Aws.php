@@ -272,7 +272,8 @@ class Aws extends Component
         $sensorLog = $this->getSensorLog()->first();
         $dummySensorLog = $this->getDummySensorLog()->first();
 
-        $weatherConfigurations = WeatherConfiguration::where('is_displayed', true)
+        $weatherConfigurations = WeatherConfiguration::where('sensor_id', $this->sensor->id)
+            ->where('is_displayed', true)
             ->orderBy('order')
             ->get();
 
