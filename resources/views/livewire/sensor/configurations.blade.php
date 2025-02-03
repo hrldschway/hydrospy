@@ -54,6 +54,9 @@
                     @endforeach                
                 </tbody>
             </table>
+            <div class="d-flex justify-content-end">
+                <button wire:click="default({{ $sensor->id }})" class="btn btn-sm btn-primary mt-5">Reset Configuration</button>
+            </div>
         </div> 
     @else
         <button wire:click="generate({{ $sensor->id }})" class="btn btn-sm btn-primary">
