@@ -25,7 +25,7 @@ class PublicController extends Controller
     // Insert the data into the sensor_logs table.
     // Make sure your sensor_logs table has at least "sensor_code" and "message" columns.
     DB::table('sensor_logs')->insert([
-        'sensor_code' => $sensor->id,
+        'sensor_id' => $sensor->id,
         'message'     => $payload,
         'created_at'  => now(),
         'updated_at'  => now(),
