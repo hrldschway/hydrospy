@@ -1,23 +1,32 @@
 <div wire:poll="refresh">
     <div class="d-flex flex-column justify-content-between h-100">
         <div class="d-flex align-items-center mb-3">
-            @if($latestAwsData)
+            @if ($latestAwsData)
                 @switch($latestAwsData->barometric_pressure)
                     @case($latestAwsData->barometric_pressure > 1020)
-                        <img src="https://ucarecdn.com/0554c6cd-3073-434c-aa4a-c49fcce631ab/" class="me-3" alt="" style="height: 57px">
-                        @break
+                        <img src="https://ucarecdn.com/0554c6cd-3073-434c-aa4a-c49fcce631ab/" class="me-3" alt=""
+                            style="height: 57px">
+                    @break
+
                     @case($latestAwsData->barometric_pressure > 1010 && $latestAwsData->barometric_pressure <= 1020)
-                        <img src="https://ucarecdn.com/beb2b771-1d3c-4bf8-b928-108bae8de8ff/" class="me-3" alt="" style="height: 57px">
-                        @break
+                        <img src="https://ucarecdn.com/beb2b771-1d3c-4bf8-b928-108bae8de8ff/" class="me-3" alt=""
+                            style="height: 57px">
+                    @break
+
                     @case($latestAwsData->barometric_pressure > 1000 && $latestAwsData->barometric_pressure <= 1010)
-                        <img src="https://ucarecdn.com/a9169ff8-2b1d-46c3-a9d6-ac7e4bfa76fa/" class="me-3" alt="" style="height: 57px">
-                        @break
+                        <img src="https://ucarecdn.com/a9169ff8-2b1d-46c3-a9d6-ac7e4bfa76fa/" class="me-3" alt=""
+                            style="height: 57px">
+                    @break
+
                     @case($latestAwsData->barometric_pressure > 990 && $latestAwsData->barometric_pressure <= 1000)
-                        <img src="https://ucarecdn.com/b0bf9697-4775-47be-becd-23ff42af64e9/" class="me-3" alt="" style="height: 57px">
-                        @break
+                        <img src="https://ucarecdn.com/b0bf9697-4775-47be-becd-23ff42af64e9/" class="me-3" alt=""
+                            style="height: 57px">
+                    @break
+
                     @case($latestAwsData->barometric_pressure < 990)
-                        <img src="https://ucarecdn.com/52f1e2cb-e0b7-43c6-8550-b2cf269d9835/" class="me-3" alt="" style="height: 57px">
-                        @break
+                        <img src="https://ucarecdn.com/52f1e2cb-e0b7-43c6-8550-b2cf269d9835/" class="me-3" alt=""
+                            style="height: 57px">
+                    @break
                 @endswitch
             @endif
             <div class="text-gray-900 fw-bolder fs-2x mb-1">
@@ -36,9 +45,11 @@
                 <span class="text-gray-500">Precipitation:&nbsp;</span>
                 <span class="text-gray-800">
                     @if ($latestAwsData && $latestAwsData->precipitation_rate_mm_per_hour != null)
-                        {{ formattedNumber($latestAwsData->precipitation_rate_mm_per_hour) }}<span class="text-gray-500">%</span>
+                        {{ formattedNumber($latestAwsData->precipitation_rate_mm_per_hour) }}<span
+                            class="text-gray-500">%</span>
                     @elseif ($latestDummyAwsData && $latestDummyAwsData->precipitation_rate_mm_per_hour != null)
-                        {{ formattedNumber($latestDummyAwsData->precipitation_rate_mm_per_hour) }}<span class="text-gray-500">%</span>
+                        {{ formattedNumber($latestDummyAwsData->precipitation_rate_mm_per_hour) }}<span
+                            class="text-gray-500">%</span>
                     @else
                         No data
                     @endif

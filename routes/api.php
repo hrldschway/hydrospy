@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\SensorController;
 use App\Http\Controllers\Api\SensorLogController;
 use App\Http\Controllers\Api\TextMessageController;
 use App\Http\Controllers\Api\{CourseController, LessonController, CardController, QuizController, QuestionController, OptionController, PublicController};
+use App\Http\Controllers\Api\SensorMonitoringController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -79,6 +80,11 @@ Route::prefix('v1')->group(function () {
 
       Route::post('sensors/{sensor}/subscribe', [SensorController::class, 'subscribeToSensor'])->name('subscribeToSensor');
       Route::post('sensors/{sensor}/unsubscribe', [SensorController::class, 'unsubscribeFromSensor'])->name('unsubscribeFromSensor');
+    });
+
+    Route::name('sensor-monitoring.')->group(function () {
+      Route::get('sensor-monitoring/list', [SensorMonitoringController::class, 'index'])->name('index');
+      Route::get('sensor-monitoring/{sensor}/latest', [SensorMonitoringController::class, 'latest'])->name('latest');
     });
 
     Route::name('notifications.')->group(function () {
