@@ -13,7 +13,7 @@ use App\Http\Controllers\Api\PinnedSensorController;
 use App\Http\Controllers\Api\SensorController;
 use App\Http\Controllers\Api\SensorLogController;
 use App\Http\Controllers\Api\TextMessageController;
-use App\Http\Controllers\Api\{CourseController, LessonController, CardController, QuizController, QuestionController, OptionController, PublicController};
+use App\Http\Controllers\Api\{CourseController, LessonController, CardController, QuizController, QuestionController, OptionController, PublicController, SensorLogDataController};
 use App\Http\Controllers\Api\SensorMonitoringController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -65,6 +65,10 @@ Route::prefix('v1')->group(function () {
 
   Route::name('sensor-logs.')->group(function () {
     Route::post('sensor-logs', [SensorLogController::class, 'create'])->name('create');
+  });
+
+  Route::name('sensor-logs-data.')->group(function () {
+    Route::post('aws-v1-sensor-logs-data', [SensorLogDataController::class, 'create'])->name('create');
   });
 
   Route::name('public.')->group(function () {
