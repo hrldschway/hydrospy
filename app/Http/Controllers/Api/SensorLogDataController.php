@@ -15,7 +15,6 @@ class SensorLogDataController extends Controller
         $data = json_decode($payload, true);
         $sensorCode = isset($data['config']['code']) ? $data['config']['code'] : null;
         $sensor = Sensor::where('code', $sensorCode)->first();
-        
         DB::table('sensor_logs')->insert([
             'sensor_id' => $sensor->id,
             'message'     => $payload,
@@ -38,7 +37,7 @@ class SensorLogDataController extends Controller
             'lightning_distance_km' => null,
             'lightning_event_count' => null,
             'solar_radiation' => null,
-            'uv_radiation' => $data['uv']['solar_radiation'],
+            'uv_radiation' => $data['uv']['index'],
             'heat_index' => $data['environment']['heat_index_C'],
             'log_at' => $data['config']['datetime'],
             'created_at'  => now(),
