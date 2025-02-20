@@ -144,6 +144,13 @@ class WeatherConfigurationService
             'image' => "https://ucarecdn.com/b7e53c75-b24b-40c8-9ad7-4f53d3baf6dd/"
           ]);
           break;
+        case 'UV Radiation':
+          $sensorData->push([
+            'label' => $weatherConfiguration,
+            'value' => formatWeatherData($latestLog->uv_radiation),
+            'image' => "https://ucarecdn.com/249e6b7c-7359-45aa-802b-c8c65df2b79c/"
+          ]);
+          break;
       }
     }
     return $sensorData;
