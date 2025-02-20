@@ -15,7 +15,8 @@ use BenSampo\Enum\Enum;
  * @method static static HUMIDITY()
  * @method static static HEAT_INDEX()
  * @method static static SOLAR_RADIATION()
- * @method static static UV_RADIATION()
+ * @method static static SOLAR_IRRADIANCE()
+ * @method static static UV_INDEX()
  * @method static static SOIL_MOISTURE()
  * @method static static BAROMETRIC_PRESSURE()
  * @method static static SEA_LEVEL_PRESSURE()
@@ -35,7 +36,8 @@ final class WeatherParameterType extends Enum
     const HUMIDITY              = 'Humidity';
     const HEAT_INDEX            = 'Heat Index';
     const SOLAR_RADIATION       = 'Solar Radiation';
-    const UV_RADIATION          = 'UV Radiation';
+    const SOLAR_IRRADIANCE      = 'Solar Irradiance';
+    const UV_INDEX              = 'UV Index';
     const SOIL_MOISTURE         = 'Soil Moisture';
     const BAROMETRIC_PRESSURE   = 'Barometric Pressure';
     const SEA_LEVEL_PRESSURE    = 'Sea Level Pressure';
