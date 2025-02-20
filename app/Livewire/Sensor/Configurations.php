@@ -39,7 +39,8 @@ class Configurations extends Component
             $weatherConfiguration->name = $weatherParameterType;    
             $weatherConfiguration->is_displayed = !in_array($weatherParameterType, [
                 WeatherParameterType::WATER_LEVEL,
-                WeatherParameterType::UV_RADIATION
+                WeatherParameterType::UV_INDEX,
+                WeatherParameterType::SOLAR_IRRADIANCE,
             ]);
             $weatherConfiguration->order = $order;
             $weatherConfiguration->save();
@@ -99,7 +100,8 @@ class Configurations extends Component
             $weatherConfiguration->name = $weatherParameterType;
             $weatherConfiguration->is_displayed = !in_array($weatherParameterType, [
                 WeatherParameterType::WATER_LEVEL,
-                WeatherParameterType::UV_RADIATION
+                WeatherParameterType::UV_INDEX,
+                WeatherParameterType::SOLAR_IRRADIANCE,
             ]);
             $weatherConfiguration->order = $order;
             $weatherConfiguration->save();
