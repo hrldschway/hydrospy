@@ -25,7 +25,7 @@ class SensorSetting extends Model
         'lightning_distance_km',
         'lightning_event_count',
         'solar_radiation',
-        'uv_radiation',
+        'uv_index',
         'heat_index'
     ];
 
