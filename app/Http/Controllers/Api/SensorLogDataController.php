@@ -34,35 +34,4 @@ class SensorLogDataController extends Controller
       'data' => $sensorLog
     ], 201);
   }
-
-  protected function getWindSpeedLabel($windSpeed)
-  {
-    if ($windSpeed < 1) {
-      return "Calm";
-    } elseif ($windSpeed <= 5) {
-      return "Light Air";
-    } elseif ($windSpeed <= 11) {
-      return "Light Breeze";
-    } elseif ($windSpeed <= 19) {
-      return "Gentle Breeze";
-    } elseif ($windSpeed <= 28) {
-      return "Moderate Breeze";
-    } elseif ($windSpeed <= 38) {
-      return "Fresh Breeze";
-    } elseif ($windSpeed <= 49) {
-      return "Strong Breeze";
-    } elseif ($windSpeed <= 61) {
-      return "Near Gale";
-    } elseif ($windSpeed <= 74) {
-      return "Gale";
-    } elseif ($windSpeed <= 88) {
-      return "Severe Gale";
-    } elseif ($windSpeed <= 102) {
-      return "Storm";
-    } elseif ($windSpeed <= 117) {
-      return "Violent Storm";
-    } else {
-      return "Hurricane Force";
-    }
-  }
 }
