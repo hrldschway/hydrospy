@@ -242,15 +242,33 @@
                                     </span>
                                 </div>
                                 @break
-                            @case('UV Radiation')
+                            @case('Solar Irradiance')
                                 <div class="aws-stats-item">
                                     <div class="aws-stats-item-details">
                                         <div class="aws-stats-item-details-title">
                                             <span class="aws-stats-item-details-title-main">
-                                                @if($sensorLog && $sensorLog->uv_radiation != null)
-                                                    {{ formattedNumber($sensorLog->uv_radiation) }}<span class="text-muted">W/m&sup2;</span>
-                                                @elseif($dummySensorLog && $dummySensorLog->uv_radiation != null)
-                                                    {{ formattedNumber($dummySensorLog->uv_radiation) }}<span class="text-muted">W/m&sup2;</span>
+                                                {{ formattedNumber($sensorLog->irradiance_wm2) }}<span class="text-muted">W/m&sup2;</span>
+                                            </span>
+                                            <span class="aws-stats-item-details-title-sub">
+                                                &nbsp;
+                                            </span>
+                                        </div>
+                                        <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/64f51c69-acb4-49dc-a789-d8893745f61f/" alt="">
+                                    </div>
+                                    <span class="aws-stats-item-label">
+                                        Solar Irradiance
+                                    </span>
+                                </div>
+                                @break
+                            @case('UV Index')
+                                <div class="aws-stats-item">
+                                    <div class="aws-stats-item-details">
+                                        <div class="aws-stats-item-details-title">
+                                            <span class="aws-stats-item-details-title-main">
+                                                @if($sensorLog && $sensorLog->uv_index != null)
+                                                    {{ formattedNumber($sensorLog->uv_index) }}<span class="text-muted">W/m&sup2;</span>
+                                                @elseif($dummySensorLog && $dummySensorLog->uv_index != null)
+                                                    {{ formattedNumber($dummySensorLog->uv_index) }}<span class="text-muted">W/m&sup2;</span>
                                                 @else
                                                     No data
                                                 @endif
@@ -262,7 +280,7 @@
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/249e6b7c-7359-45aa-802b-c8c65df2b79c/" alt="">
                                     </div>
                                     <span class="aws-stats-item-label">
-                                        UV Radiation
+                                        UV Index
                                     </span>
                                 </div>
                                 @break
