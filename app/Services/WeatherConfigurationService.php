@@ -95,6 +95,14 @@ class WeatherConfigurationService
             'image' => "https://ucarecdn.com/b35cdce1-f8a8-4a59-a5d2-84cce372f8b9/"
           ]);
           break;
+        case 'Solar Irradiance':
+          $sensorData->push([
+            'label' => $weatherConfiguration,
+            'value' => formatWeatherData($latestLog->irradiance_wm2),
+            'measurement' => 'W/m²',
+            'image' => "https://ucarecdn.com/64f51c69-acb4-49dc-a789-d8893745f61f/"
+          ]);
+          break;
         case 'Soil Moisture':
           $sensorData->push([
             'label' => $weatherConfiguration,
@@ -144,10 +152,10 @@ class WeatherConfigurationService
             'image' => "https://ucarecdn.com/b7e53c75-b24b-40c8-9ad7-4f53d3baf6dd/"
           ]);
           break;
-        case 'UV Radiation':
+        case 'UV Index':
           $sensorData->push([
             'label' => $weatherConfiguration,
-            'value' => formatWeatherData($latestLog->uv_radiation),
+            'value' => formatWeatherData($latestLog->uv_index),
             'image' => "https://ucarecdn.com/249e6b7c-7359-45aa-802b-c8c65df2b79c/"
           ]);
           break;
