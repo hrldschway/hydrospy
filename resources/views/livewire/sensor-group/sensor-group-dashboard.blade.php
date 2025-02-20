@@ -230,13 +230,13 @@
                                             </span>
                                         </div>
                                         @break
-                                    @case('UV Radiation')
+                                    @case('UV Index')
                                         <div class="weather-stats-item">
                                             <div class="weather-stats-item-details">
                                                 <div class="weather-stats-item-details-title">
                                                     <span class="weather-stats-item-details-title-main">
-                                                        @if($sensorLog && $sensorLog->uv_radiation != null)
-                                                            {{ formattedNumber($sensorLog->uv_radiation) }}<span class="text-muted">W/m&sup2;</span>
+                                                        @if($sensorLog && $sensorLog->uv_index != null)
+                                                            {{ formattedNumber($sensorLog->uv_index) }}<span class="text-muted">W/m&sup2;</span>
                                                         @else
                                                             No data
                                                         @endif
@@ -245,7 +245,7 @@
                                                 <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/249e6b7c-7359-45aa-802b-c8c65df2b79c/" alt="">
                                             </div>
                                             <span class="weather-stats-item-label">
-                                                UV Radiation
+                                                UV Index
                                             </span>
                                         </div>
                                         @break
@@ -261,6 +261,25 @@
                                             </div>
                                             <span class="weather-stats-item-label">
                                                 Solar Radiation
+                                            </span>
+                                        </div>
+                                        @break
+                                    @case('Solar Irradiance')
+                                        <div class="weather-stats-item">
+                                            <div class="weather-stats-item-details">
+                                                <div class="weather-stats-item-details-title">
+                                                    <span class="weather-stats-item-details-title-main">
+                                                        @if($sensorLog && $sensorLog->irradiance_wm2 != null)
+                                                            {{ formattedNumber($sensorLog->irradiance_wm2) }}<span class="text-muted">W/m&sup2;</span>
+                                                        @else
+                                                            No data
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                                <img class="weather-stats-item-details-icon" src="https://ucarecdn.com/64f51c69-acb4-49dc-a789-d8893745f61f/" alt="">
+                                            </div>
+                                            <span class="weather-stats-item-label">
+                                                Solar Irradiance
                                             </span>
                                         </div>
                                         @break
