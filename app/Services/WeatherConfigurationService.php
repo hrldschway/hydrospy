@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Sensor;
+use Illuminate\Support\Carbon;
 
 class WeatherConfigurationService
 {
@@ -161,7 +162,10 @@ class WeatherConfigurationService
           break;
       }
     }
-    return $sensorData;
+    return [
+      'weatherData' =>  $sensorData,
+      'recordedDate' => Carbon::parse($latestLog->log_at)->toIso8601String()
+    ];
   }
 
   protected function getSoilMoistureStatus(float $soilMoisture): string
