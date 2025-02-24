@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Sensor;
 use App\Services\WeatherConfigurationService;
+use Illuminate\Support\Arr;
 
 class SensorMonitoringController extends Controller
 {
@@ -24,6 +25,9 @@ class SensorMonitoringController extends Controller
   public function latest(WeatherConfigurationService $weatherConfigurationService, Sensor $sensor)
   {
     $sensorData = $weatherConfigurationService->getSensorMonitoringData($sensor);
-    return response()->json(['data' => $sensorData]);
+    return response()->json([
+      'data' => Arr::get($sensorData, 'weatherData'),
+      'recorded_at' => Arr::get($sensorData, 'recordedDate')
+    ]);
   }
 }
