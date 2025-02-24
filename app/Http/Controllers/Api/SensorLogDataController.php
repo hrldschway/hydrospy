@@ -13,14 +13,12 @@ class SensorLogDataController extends Controller
   {
     $validator = Validator::make($request->all(), [
       'code' => ['required_without_all:config.code', 'exists:sensors,code'],
-      'config.code' => ['required_without_all:code', 'exists:sensors,code'],
-      'config.datetime' => ['unique:sensor_logs,log_at']
+      'config.code' => ['required_without_all:code', 'exists:sensors,code']
     ], [
       'code.required_without_all' => 'Provide the sensor code.',
       'config.code.required_without_all' => 'Provide the sensor code.',
       'code.exists' => 'The sensor code does not exist in the records.',
-      'config.code.exists' => 'The sensor code does not exist in the records.',
-      'config.datetime.unique' => 'A sensor log already exists for that date and time.'
+      'config.code.exists' => 'The sensor code does not exist in the records.'
     ]);
 
     if ($validator->fails()) {
