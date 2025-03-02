@@ -69,7 +69,7 @@ class WeatherConfigurationService
             'label' => $weatherConfiguration,
             'value' => formatWeatherData($latestLog->temperature),
             'measurement' => '°C',
-            'image' => "https://ucarecdn.com/6a77366f-ffd0-4a4d-8da5-a95df94618d4/"
+            'image' => "https://ucarecdn.com/b8809796-f623-44ab-9a65-f3a83f6e3de5/"
           ]);
           break;
         case 'Humidity':
@@ -77,7 +77,7 @@ class WeatherConfigurationService
             'label' => $weatherConfiguration,
             'value' => formatWeatherData($latestLog->humidity),
             'measurement' => '%',
-            'image' => "https://ucarecdn.com/6a77366f-ffd0-4a4d-8da5-a95df94618d4/"
+            'image' => "https://ucarecdn.com/d39f0e37-f77b-4310-816f-a9c62b6152f2/"
           ]);
           break;
         case 'Heat Index':
@@ -164,7 +164,7 @@ class WeatherConfigurationService
     }
     return [
       'weatherData' =>  $sensorData,
-      'recordedDate' => Carbon::parse($latestLog->log_at)->toIso8601String()
+      'recordedDate' => Carbon::parse($latestLog->created_at)->toIso8601String()
     ];
   }
 
