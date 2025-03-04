@@ -3,13 +3,15 @@
 namespace App\Livewire\Sensor;
 
 use App\Models\Sensor;
-use App\Models\SensorSetting;
+use App\Services\SensorSettingService;
 use Livewire\Component;
 
 class Settings extends Component
 {
-  public $sensor;
-  public $sensorSetting;
+  protected SensorSettingService $sensorSettingService;
+
+  public Sensor $sensor;
+  public $sensorSettingId, $sensorSetting;
 
   protected function getListeners()
   {
@@ -18,12 +20,21 @@ class Settings extends Component
     ];
   }
 
+  protected function getDisplayedSensorSettings()
+  {
+    $this->sensorSettingId = $this->sensor->sensorSetting()->select('id')->pluck('id')->first();
+    $this->sensorSetting = $this->sensorSettingService->getSensorSettingsData($this->sensor);
+  }
+
+  public function boot(SensorSettingService $sensorSettingService)
+  {
+    $this->sensorSettingService = $sensorSettingService;
+  }
+
   public function mount($sensorId)
   {
     $this->sensor = Sensor::find($sensorId);
-    $this->sensorSetting = SensorSetting::firstOrNew([
-      'sensor_id' => $sensorId
-    ]);
+    $this->getDisplayedSensorSettings();
   }
 
   public function render()
