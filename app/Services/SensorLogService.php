@@ -18,6 +18,47 @@ class SensorLogService
 
   protected function saveSensorLog(Sensor $sensor, array $sensorLogData)
   {
+    // Use default values of 0 if a value is not provided
+    $uva_raw = (float) Arr::get($sensorLogData, 'uv.uva', 0);
+    $uvb_raw = (float) Arr::get($sensorLogData, 'uv.uvb', 0);
+    $uvc_raw = (float) Arr::get($sensorLogData, 'uv.uvc', 0);
+
+    // Conversion factor: 1 µW/cm² = 0.01 W/m²
+    $conversionFactor = 0.01;
+
+    // Convert each UV component to W/m²
+    $uva_wm2 = $uva_raw * $conversionFactor;
+    $uvb_wm2 = $uvb_raw * $conversionFactor;
+    $uvc_wm2 = $uvc_raw * $conversionFactor;
+
+    // Calculate total UV irradiance in W/m²
+    $total_uv_wm2 = $uva_wm2 + $uvb_wm2 + $uvc_wm2;
+
+    // Define measurement duration in seconds (e.g., 1 hour = 3600 seconds)
+    $duration = 3600; // seconds
+
+    // Calculate solar radiation (energy in J/m²) over the given duration
+    // (Energy = Power (W/m²) * Time (s))
+    $solar_radiation = $total_uv_wm2 * $duration;
+
+    // Sample erythemal weighting factors for each channel (these values are illustrative)
+    // Weighting factors convert spectral irradiance to "effective" irradiance (erythemally weighted)
+    // Typically, UVC is ignored for UV index calculations because it is largely absorbed by the atmosphere.
+    $weight_UVA = 0.0029;
+    $weight_UVB = 0.22;
+    $weight_UVC = 0; // UVC contribution is usually not considered
+
+    // Calculate the effective (weighted) irradiance for each channel using the correctly cased variables
+    $effective_UVA = $uva_wm2 * $weight_UVA;
+    $effective_UVB = $uvb_wm2 * $weight_UVB;
+    $effective_UVC = $uvc_wm2 * $weight_UVC;
+
+    // Sum the effective irradiance (in W/m²)
+    $effective_irradiance = $effective_UVA + $effective_UVB + $effective_UVC;
+
+    // According to the standard, 1 UV Index unit corresponds to 0.025 W/m² of effective (erythemally weighted) UV irradiance.
+    $uv_index = $effective_irradiance / 0.025;
+
     $sensorLog = new SensorLog([
       'sensor_id' => $sensor->id,
       'message'     => json_encode($sensorLogData),
@@ -39,11 +80,11 @@ class SensorLogService
       'vapor_pressure' => Arr::get($sensorLogData, 'pressure.vapor_hPa'),
       'lightning_distance_km' => null,
       'lightning_event_count' => null,
-      'solar_radiation' => null,
-      'irradiance_wm2' => Arr::get($sensorLogData, 'pyranometer.irradiance_wm2'), 
-      'uv_index' => null,
-      'uva' => Arr::get($sensorLogData, 'uv.uva'),
-      'uvb' => Arr::get($sensorLogData, 'uv.uvb'),
+      'solar_radiation' => $solar_radiation,
+      'irradiance_wm2' => $effective_irradiance, 
+      'uv_index' => $uv_index,
+      'uva' => $uva_wm2,
+      'uvb' => $uvb_wm2,
       'heat_index' => Arr::get($sensorLogData, 'environment.heat_index_C'),
       'log_at' => Arr::get($sensorLogData, 'config.datetime'),
     ]);
