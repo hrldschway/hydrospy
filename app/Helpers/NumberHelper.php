@@ -3,10 +3,9 @@
 if (!function_exists('formatWeatherData')) {
   function formatWeatherData(?float $value)
   {
-    if (!$value) return null;
-    $formattedValue = number_format($value, 2, '.', '');
+    $formattedValue = number_format($value ?? 0, 2, '.', '');
     if (strpos($formattedValue, '.00') !== false) {
-      return (int) $value;
+      return (string) ((int) $value);
     } else {
       return $formattedValue;
     }
