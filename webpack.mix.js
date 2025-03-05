@@ -50,17 +50,18 @@ mix.sass(`${dir}/sass/style.scss`, `public/assets/css/style.bundle.css`, { sassO
   // .options({processCssUrls: false})
   .scripts(require(`./resources/mix/scripts.js`), `public/assets/js/scripts.bundle.js`);
 
+
 // Build custom 3rd party plugins
 (glob.sync(`resources/mix/vendors/**/*.js`) || []).forEach(file => {
-  mix.scripts(require('./' + file), `public/assets/${file.replace(path.normalize('resources/mix/vendors/'), 'plugins/custom/')}`);
+  mix.scripts(require('./' + file), `public/assets/${file.replace('resources/mix/vendors/', 'plugins/custom/')}`);
 });
 (glob.sync(`resources/mix/vendors/**/*.scss`) || []).forEach(file => {
-  mix.sass(file, `public/assets/${file.replace(path.normalize('resources/mix/vendors/'), 'plugins/custom/').replace('scss', 'css')}`);
+  mix.sass(file, `public/assets/${file.replace('resources/mix/vendors/', 'plugins/custom/').replace('scss', 'css')}`);
 });
 
 // JS pages (single page use)
 (glob.sync(`${dir}/js/custom/**/*.js`) || []).forEach(file => {
-  var output = `public/assets/${file.replace(path.normalize(dir), '')}`;
+  var output = `public/assets/${file.replace(`${dir}/`, '')}`;
   mix.scripts(file, output);
 });
 
