@@ -255,8 +255,8 @@
                                         </div>
                                         <img class="aws-stats-item-details-icon" src="https://ucarecdn.com/64f51c69-acb4-49dc-a789-d8893745f61f/" alt="">
                                     </div>
-                                    <span class="aws-stats-item-label">
-                                        Solar Irradiance
+                                    <span class="aws-stats-item-label cursor-pointer" title="Total Effective Irradiance" toggle="tooltip">
+                                        Total Effective Irradiance
                                     </span>
                                 </div>
                                 @break
