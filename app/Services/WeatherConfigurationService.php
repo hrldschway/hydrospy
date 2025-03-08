@@ -46,23 +46,19 @@ class WeatherConfigurationService
 
     $sensorData = collect();
 
-    foreach ($weatherConfigurations as $configName) {
-      $enumKey = WeatherParameterType::tryFrom($configName);
-      if (!$enumKey || !isset($parameterMapping[$enumKey])) continue;
-
-      $param = $parameterMapping[$enumKey];
+    foreach ($weatherConfigurations as $weatherParameterName) {
+      $param = $parameterMapping[$weatherParameterName];
       $value = formatWeatherData($latestLog->{$param['key']} ?? null);
-
       $data = [
-        'label' => $configName,
+        'label' => $weatherParameterName,
         'value' => $value,
         'measurement' => $param['measurement'] ?? null,
         'image' => $param['image']
       ];
 
-      if ($enumKey === WeatherParameterType::SOIL_MOISTURE) {
+      if ($weatherParameterName === WeatherParameterType::SOIL_MOISTURE) {
         $data['description'] = $this->getSoilMoistureStatus($latestLog->soil_moisture ?? 0);
-      } elseif ($enumKey === WeatherParameterType::BAROMETRIC_PRESSURE) {
+      } elseif ($weatherParameterName === WeatherParameterType::BAROMETRIC_PRESSURE) {
         $data['description'] = $this->getBarometricPressureStatus($latestLog->barometric_pressure ?? 0);
       }
 
