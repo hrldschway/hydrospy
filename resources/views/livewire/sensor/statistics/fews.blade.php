@@ -1,25 +1,31 @@
 <div wire:poll.60s="refresh">
-    @if ($sensorLog)
-        <div class="flood">
-            <div class="flood-container">
-                @for ($i = 6; $i >= 1; $i--)
-                    @php
-                        $classes = 'text-dark bg-secondary';
-                        if ($sensorLog->water_level >= $i) {
-                            $classes = match (true) {
-                                $sensorLog->water_level <= 2 => 'text-white bg-primary',
-                                $sensorLog->water_level <= 4 => 'text-white bg-warning',
-                                default => 'text-white bg-danger',
-                            };
+    <div class="flood">
+        <div class="flood-container">
+            @foreach (array_reverse($sensorLog->getAttributes()) as $column => $value)
+                @php
+                    $i = match ($column) {
+                        'level_one' => 1,
+                        'level_two' => 2,
+                        'level_three' => 3,
+                        'level_four' => 4,
+                        'level_five' => 5,
+                        'level_six' => 6,
+                    };
+                    $classes = $value
+                        ? match (true) {
+                            $i <= 2 => 'text-white bg-primary',
+                            $i <= 4 => 'text-white bg-warning',
+                            default => 'text-white bg-danger',
                         }
-                    @endphp
-                    <div class="flood-container-level {{ $classes }}">
-                        LEVEL {{ $i }}
-                    </div>
-                @endfor
-            </div>
+                        : 'text-dark bg-secondary';
+                @endphp
+
+                <div class="flood-container-level {{ $classes }}">
+                    LEVEL {{ $i }}
+                </div>
+            @endforeach
         </div>
-    @endif
+    </div>
 
     {{-- Uncomment these when you want to show charts --}}
     {{-- <div class="row mb-6">
