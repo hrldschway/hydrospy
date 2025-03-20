@@ -49,4 +49,9 @@ class SensorLog extends Model
   {
     return $this->belongsTo(Sensor::class);
   }
+
+  public function waterData()
+  {
+    return $this->hasMany(WaterData::class);
+  }
 }
