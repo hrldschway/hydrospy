@@ -62,7 +62,7 @@ class SensorLogService
     $sensorLog = new SensorLog([
       'sensor_id' => $sensor->id,
       'message'     => json_encode($sensorLogData),
-      'water_level' => null,
+      'water_level' => (int) Arr::get($sensorLogData, 'water.level'),
       'wind_direction_degrees' => Arr::get($sensorLogData, 'wind.direction_deg'),
       'wind_direction_label' => Arr::get($sensorLogData, 'wind.direction_cardinal'),
       'wind_speed_kph' => Arr::get($sensorLogData, 'wind.speed_current_kph'),
@@ -81,7 +81,7 @@ class SensorLogService
       'lightning_distance_km' => null,
       'lightning_event_count' => null,
       'solar_radiation' => $solar_radiation,
-      'irradiance_wm2' => $effective_irradiance, 
+      'irradiance_wm2' => $effective_irradiance,
       'uv_index' => $uv_index,
       'uva' => $uva_wm2,
       'uvb' => $uvb_wm2,
