@@ -2,8 +2,10 @@
 
 namespace App\Services;
 
+use App\Enums\SensorTypeEnum;
 use App\Models\Sensor;
 use App\Models\SensorLog;
+use App\Models\WaterData;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -62,7 +64,7 @@ class SensorLogService
     $sensorLog = new SensorLog([
       'sensor_id' => $sensor->id,
       'message'     => json_encode($sensorLogData),
-      'water_level' => (int) Arr::get($sensorLogData, 'water.level'),
+      'water_level' => null,
       'wind_direction_degrees' => Arr::get($sensorLogData, 'wind.direction_deg'),
       'wind_direction_label' => Arr::get($sensorLogData, 'wind.direction_cardinal'),
       'wind_speed_kph' => Arr::get($sensorLogData, 'wind.speed_current_kph'),
@@ -89,6 +91,19 @@ class SensorLogService
       'log_at' => Arr::get($sensorLogData, 'config.datetime'),
     ]);
     $sensorLog->save();
+
+    if ($sensor->type === SensorTypeEnum::FLOOD_EARLY_WARNING_SYSTEM) {
+      $waterData = new WaterData([
+        'sensor_log_id' => $sensorLog->id,
+        'level_one' => Arr::get($sensorLogData, 'water.levels.one'),
+        'level_two' => Arr::get($sensorLogData, 'water.levels.two'),
+        'level_three' => Arr::get($sensorLogData, 'water.levels.three'),
+        'level_four' => Arr::get($sensorLogData, 'water.levels.four'),
+        'level_five' => Arr::get($sensorLogData, 'water.levels.five'),
+        'level_six' => Arr::get($sensorLogData, 'water.levels.six'),
+      ]);
+      $waterData->save();
+    }
     return $sensorLog;
   }
 
