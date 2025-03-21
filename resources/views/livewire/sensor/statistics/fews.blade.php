@@ -11,6 +11,15 @@
                         'level_five' => 5,
                         'level_six' => 6,
                     };
+                    $label = match ($i) {
+                        1 => 'Level One',
+                        2 => 'Level Two',
+                        3 => 'Level Three',
+                        4 => 'Level Four',
+                        5 => 'Level Five',
+                        6 => 'Level Six',
+                    };
+                    $threshold = $sensorThresholds[$label]->value ?? 'N/A';
                     $classes = $value
                         ? match (true) {
                             $i <= 2 => 'text-white bg-primary',
@@ -20,27 +29,13 @@
                         : 'text-dark bg-secondary';
                 @endphp
 
-                <div class="flood-container-level {{ $classes }}">
+                <div class="flood-container-level {{ $classes }}" data-bs-toggle="popover" data-bs-trigger="hover"
+                    data-bs-placement="top" data-bs-content="Threshold: {{ $threshold }}">
                     LEVEL {{ $i }}
                 </div>
             @endforeach
         </div>
     </div>
-
-    {{-- Uncomment these when you want to show charts --}}
-    {{-- <div class="row mb-6">
-      @foreach (array_chunk($charts, 3, true) as $chartGroup)
-          <div class="row mb-6">
-              @foreach ($chartGroup as $chart)
-                  <div class="col-md-4">
-                      <div style="width:100%;">
-                          {!! $chart->render() !!}
-                      </div>
-                  </div>
-              @endforeach
-          </div>
-      @endforeach
-  </div> --}}
 
     <style>
         .flood {
