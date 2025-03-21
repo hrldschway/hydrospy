@@ -2,15 +2,23 @@
 
 namespace App\Livewire\Sensor\Statistics;
 
-use App\Enums\SensorTypeEnum;
 use App\Models\Sensor;
 use App\Models\SensorLog;
 use App\Models\WaterData;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class Fews extends Component
 {
   public $sensor;
+  public $waterLevels = [
+    'Level One',
+    'Level Two',
+    'Level Three',
+    'Level Four',
+    'Level Five',
+    'Level Six',
+  ];
 
   public function mount($sensorId)
   {
@@ -36,9 +44,12 @@ class Fews extends Component
   public function render()
   {
     $sensorLog = $this->getSensorLogWaterData();
+    $sensorThresholds = $this->sensor->thresholds()
+      ->select('label', DB::raw("CONCAT(threshold_value, ' ', unit) AS value"))
+      ->whereIn('label', $this->waterLevels)
+      ->get()
+      ->keyBy('label');
 
-    return view('livewire.sensor.statistics.fews', compact(
-      'sensorLog'
-    ));
+    return view('livewire.sensor.statistics.fews', compact('sensorLog', 'sensorThresholds'));
   }
 }
