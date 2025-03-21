@@ -4,11 +4,11 @@ namespace App\Livewire\Sensor;
 
 use App\Enums\FeaturesType;
 use App\Enums\SensorTypeEnum;
-use App\Enums\WeatherParameterType;
 use App\Livewire\Components\Select\SelectBarangay;
 use App\Livewire\Components\Select\SelectMunicipality;
 use App\Models\Sensor;
-use App\Models\WeatherConfiguration;
+use App\Services\SensorService;
+use BenSampo\Enum\Rules\EnumValue;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
@@ -20,33 +20,44 @@ class SensorFormModal extends ModalComponent
 {
   use LivewireAlert, WithPagination;
 
-  public $sensorId, $modalId = 'sensor-form-modal';
-  public $code, $type, $provinceId, $cityId, $barangayId, $endUser,
-    $street, $dateInstalled, $warranty, $features, $latitude, $longitude;
+  public ?int $sensorId = null;
+  public string $modalId = 'sensor-form-modal';
 
-  protected function rules()
+  public ?string $code = null;
+  public ?string $type = null;
+  public ?int $provinceId = null;
+  public ?int $cityId = null;
+  public ?int $barangayId = null;
+  public ?string $endUser = null;
+  public ?string $street = null;
+  public ?string $dateInstalled = null;
+  public ?int $warranty = null;
+  public $features = null;
+  public float|int|null $latitude = null;
+  public float|int|null $longitude = null;
+
+  protected function rules(): array
   {
     return [
-      'code' => ['bail', 'required', Rule::unique('sensors', 'code')
-        ->ignore($this->sensorId ?? null)],
-      'type' => ['bail', 'required'],
+      'code' => ['bail', 'required', Rule::unique('sensors', 'code')->ignore($this->sensorId)],
+      'type' => ['bail', 'required', new EnumValue(SensorTypeEnum::class)],
       'endUser' => ['bail', 'required'],
       'street' => ['bail', 'required'],
       'dateInstalled' => ['bail', 'required', 'date'],
       'warranty' => ['bail', 'required', 'numeric', 'gt:0'],
       'features' => ['bail', 'required'],
       'latitude' => ['bail', 'nullable', 'numeric', 'between:-90,90'],
-      'longitude' => ['bail', 'nullable', 'numeric', 'between:-180,180']
+      'longitude' => ['bail', 'nullable', 'numeric', 'between:-180,180'],
     ];
   }
 
-  protected function getListeners()
+  protected function getListeners(): array
   {
     return [
       'refresh' => '$refresh',
       'selectedProvinceChanged' => 'getSelectedProvince',
       'selectedCityChanged' => 'getSelectedCity',
-      'selectedBarangayChanged' => 'getSelectedBarangay'
+      'selectedBarangayChanged' => 'getSelectedBarangay',
     ];
   }
 
@@ -55,51 +66,46 @@ class SensorFormModal extends ModalComponent
     return '4xl';
   }
 
-  public function getSelectedProvince($value)
+  public function getSelectedProvince(array $value): void
   {
-    $this->provinceId = Arr::get($value, 'selectedProvince');
-    $this->dispatch('updateProvinceId', ['provinceId' => Arr::get($value, 'selectedProvince')])
+    $this->provinceId = (int) Arr::get($value, 'selectedProvince');
+    $this->dispatch('updateProvinceId', ['provinceId' => $this->provinceId])
       ->to(SelectMunicipality::class);
   }
 
-  public function getSelectedCity($value)
+  public function getSelectedCity(array $value): void
   {
-    $this->cityId = Arr::get($value, 'selectedCity');
-    $this->dispatch('updateCityId', ['cityId' => Arr::get($value, 'selectedCity')])
+    $this->cityId = (int) Arr::get($value, 'selectedCity');
+    $this->dispatch('updateCityId', ['cityId' => $this->cityId])
       ->to(SelectBarangay::class);
   }
 
-  public function getSelectedBarangay($value)
+  public function getSelectedBarangay(array $value): void
   {
-    if ($this->barangayId !== Arr::get($value, 'selectedBarangay')) {
-      $this->reset(['street']);
+    $selectedBarangay = (int) Arr::get($value, 'selectedBarangay');
+
+    if ($this->barangayId !== $selectedBarangay) {
+      $this->reset('street');
     }
-    $this->barangayId = Arr::get($value, 'selectedBarangay');
+
+    $this->barangayId = $selectedBarangay;
   }
 
-  public function updatedLatitude($value)
+  public function updatedLatitude($value): void
   {
-    if ($value == '') {
-      $this->latitude = 0;
-    }
+    $this->latitude = $value === '' ? 0 : (float) $value;
   }
 
-  public function updatedLongitude($value)
+  public function updatedLongitude($value): void
   {
-    if ($value == '') {
-      $this->longitude = 0;
-    }
+    $this->longitude = $value === '' ? 0 : (float) $value;
   }
 
-  public function save()
+  public function save(SensorService $sensorService): void
   {
     $validated = $this->validate();
 
-    $statusMessage = $this->sensorId ?
-      'The sensor was successfully updated.' :
-      'The sensor was successfully created.';
-
-    $sensor = Sensor::updateOrCreate(['id' => $this->sensorId], [
+    $attributes = [
       'code' => $validated['code'],
       'type' => $validated['type'],
       'end_user' => $validated['endUser'],
@@ -112,65 +118,50 @@ class SensorFormModal extends ModalComponent
       'features' => $validated['features'],
       'latitude' => $validated['latitude'],
       'longitude' => $validated['longitude'],
-    ]);
+    ];
 
-    if (!$this->sensorId && $validated['type'] == SensorTypeEnum::AUTOMATED_WEATHER_STATION) {
-      $weatherParameterTypes = WeatherParameterType::getValues();
-      $order = 1;
-
-      foreach ($weatherParameterTypes as $weatherParameterType) {
-        $weatherConfiguration = new WeatherConfiguration();
-        $weatherConfiguration->sensor_id = $sensor->id;
-        $weatherConfiguration->name = $weatherParameterType;    
-        $weatherConfiguration->is_displayed = !in_array($weatherParameterType, [
-          WeatherParameterType::WATER_LEVEL,
-          WeatherParameterType::UV_INDEX,
-          WeatherParameterType::SOLAR_IRRADIANCE,
-        ]);
-        $weatherConfiguration->order = $order;
-        $weatherConfiguration->save();
-
-        $order++;
-      }
-    }
+    $sensorService->createOrUpdateSensor($attributes, $this->sensorId);
 
     $this->dispatch('refreshDatatable')->to(SensorDatatable::class);
     $this->closeModal();
+
     $this->alert('success', '', [
       'position' => 'center',
       'timer' => 3000,
       'toast' => false,
-      'text' => $statusMessage,
+      'text' => $this->sensorId
+        ? 'The sensor was successfully updated.'
+        : 'The sensor was successfully created.',
     ]);
   }
 
-  public function mount($sensorId = null)
+  public function mount(?int $sensorId = null): void
   {
     $this->sensorId = $sensorId;
-    if ($sensor = Sensor::find($this->sensorId)) {
-      $this->code = $sensor->code;
-      $this->type = $sensor->type;
-      $this->provinceId = $sensor->province_id;
-      $this->cityId = $sensor->city_id;
-      $this->barangayId = $sensor->barangay_id;
-      $this->endUser = $sensor->end_user;
-      $this->street = $sensor->street;
-      $this->dateInstalled = $sensor->date_installed;
-      $this->warranty = $sensor->warranty;
-      $this->features = $sensor->features;
-      $this->latitude = $sensor->latitude;
-      $this->longitude = $sensor->longitude;
+
+    if (!$sensorId || !$sensor = Sensor::find($sensorId)) {
+      return;
     }
+
+    $this->code = $sensor->code;
+    $this->type = $sensor->type;
+    $this->provinceId = $sensor->province_id;
+    $this->cityId = $sensor->city_id;
+    $this->barangayId = $sensor->barangay_id;
+    $this->endUser = $sensor->end_user;
+    $this->street = $sensor->street;
+    $this->dateInstalled = $sensor->date_installed;
+    $this->warranty = $sensor->warranty;
+    $this->features = $sensor->features;
+    $this->latitude = $sensor->latitude;
+    $this->longitude = $sensor->longitude;
   }
 
   public function render()
   {
-    $sensorTypes = SensorTypeEnum::getValues();
-    $featuresTypes = FeaturesType::getValues();
-
-    return view('livewire.sensor.sensor-form-modal', compact(
-      'sensorTypes',
-      'featuresTypes'
-    ));
+    return view('livewire.sensor.sensor-form-modal', [
+      'sensorTypes' => SensorTypeEnum::getValues(),
+      'featuresTypes' => FeaturesType::getValues(),
+    ]);
   }
 }
