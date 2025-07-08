@@ -15,8 +15,8 @@ class SensorLogsSeeder extends Seeder
      */
     public function run(): void
     {
-        $awsId = 16;
-        $armsId = 17;
+        $awsId = 18;
+        $armsId = 19;
         $now = Carbon::now();
 
         // Helper function for wind direction label
