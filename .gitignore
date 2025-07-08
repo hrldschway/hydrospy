@@ -3,7 +3,6 @@
 /public/hot
 /public/storage
 /public/mix-manifest.json
-/public/assets/media
 /storage/*.key
 /vendor
 .env
