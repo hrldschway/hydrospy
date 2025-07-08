@@ -6,6 +6,9 @@
         @case(App\Enums\SensorTypeEnum::AUTOMATED_WEATHER_STATION)
                 @livewire('sensor.statistics.aws', ['sensorId' => $sensor->id])
             @break
+        @case(App\Enums\SensorTypeEnum::AUTOMATED_RAINFALL_MONITORING_SYSTEM)
+                @livewire('sensor.statistics.arms', ['sensorId' => $sensor->id])
+            @break
         @case(App\Enums\SensorTypeEnum::STORM_SURGE_EARLY_WARNING_SYSTEM)
                 @livewire('sensor.statistics.ssews', ['sensorId' => $sensor->id])
             @break
