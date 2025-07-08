@@ -18,4 +18,5 @@ final class SensorTypeEnum extends Enum
   const AUTOMATED_WEATHER_STATION = 'Automated Weather Station';
   const STORM_SURGE_EARLY_WARNING_SYSTEM = 'Storm Surge Early Warning System';
   const LANDSLIDE_EARLY_WARNING_SYSTEM = 'Landslide Early Warning System';
+  const AUTOMATED_RAINFALL_MONITORING_SYSTEM = 'Automated Rainfall Monitoring System';
 }
